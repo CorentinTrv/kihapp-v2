@@ -1,0 +1,2193 @@
+/* Kihapp, styles.css (lot K1, fondations refondues au lot R2). Lot fond N1 du 27/10 : fond de page bleu piscine en clair
+   (--k-page et --k-onglets), textes presque noirs, 8 % plus grands et plus gras. Nunito est servie par l'app
+   (polices/, licence OFL dans polices/OFL.txt), aucune police distante.
+   Les jetons --k-* viennent de la maquette (maquette/kit/KIT.md §3 et §5) : clair dans :root,
+   sombre sous prefers-color-scheme. Les anciennes variables (--bg, --ink...) ont disparu
+   au lot R10 : tout le fichier parle en jetons. */
+
+/* Un seul fichier variable : l'axe de graisse couvre 600 à 900. Pas de unicode-range : le
+   hangeul, absent du fichier, tombe glyphe par glyphe sur la pile suivante de --k-police. */
+@font-face {
+  font-family: Nunito;
+  src: url("polices/nunito-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* fonds et texte */
+  --k-fond: #FFFFFF; --k-surface: #95C4EE; --k-trait: #7FB4E4; --k-texte: #0B0F19; --k-texte2: #1F2633;
+  /* lot fond N1 : --k-page peint la page ; --k-fond reste blanc, c'est la couleur des cartes. --k-onglets peint les deux bandes,
+     l'en-tête de l'accueil et la barre du bas (blanches en clair) ; --k-haut-trait est le trait sous l'en-tête de l'accueil */
+  --k-page: #A8D8FF; --k-onglets: #FFFFFF; --k-haut-trait: var(--k-trait);
+  /* la barre d'onglets : texte, onglet actif (texte, pastille, icône, bord de la pastille) ; le mode sombre redéclare les cinq */
+  --k-onglet-texte: var(--k-texte); --k-onglet-actif-texte: var(--k-texte);
+  --k-onglet-pastille: var(--k-id); --k-onglet-icone: var(--k-id-sur); --k-onglet-bord: var(--k-id-relief);
+  /* identité, mandarine */
+  --k-id: #E65F00; --k-id-relief: #B34A00; --k-id-sur: #FFFFFF; --k-id-doux: #FFF1E6; --k-id-texte: #983F00; --k-id-bord: #FFC79A;
+  --k-banniere: #B34A00; --k-banniere-relief: #8A3900; --k-banniere-texte: #FFFFFF;
+  --k-banniere-bouton: rgba(255,255,255,0.14); --k-banniere-bord: rgba(255,255,255,0.55);
+  /* correction */
+  --k-juste: #1B9A55; --k-juste-relief: #137A42; --k-juste-sur: #FFFFFF; --k-juste-doux: #DDF5E6; --k-juste-texte: #13723F;
+  --k-faux: #D02A6B; --k-faux-relief: #A61D53; --k-faux-sur: #FFFFFF; --k-faux-doux: #FBE0EA; --k-faux-texte: #A61D53;
+  /* côtés du corps : jamais pour autre chose (apparence_test.js garde la liste des sélecteurs) */
+  --k-gauche: #1D5BBD; --k-droite: #C62F3B; --k-gauche-doux: #DBE6F8; --k-droite-doux: #F8DFE1; --k-torse: #2A3447;
+  /* les flèches sur le dobok, cernées de blanc : les côtés du jour, même la nuit (une teinte claire s'y perdrait) */
+  --k-fleche-gauche: #1D5BBD; --k-fleche-droite: #C62F3B;
+  /* étiquettes, maîtrise, verrou */
+  --k-nouveau-fond: #EFE9FC; --k-nouveau-texte: #6A3FD0; --k-revoir-fond: #FFEFC7; --k-revoir-texte: #7A4A00;
+  --k-verrou: #F2F4F7; --k-verrou-relief: #D5DAE1; --k-verrou-icone: #8C94A3;
+  --k-or: #F2B705; --k-or-relief: #C28E00; --k-or-sur: #1F2430; --k-or-doux: #FFF4CC; --k-or-texte: #7A5A00;
+  /* lot D2 : le fond des pastilles de médaille des Défis ; leur texte est --k-or-sur (4,5:1 au moins, gardé par apparence_test.js) */
+  --k-medaille-bronze: #E8A66B; --k-medaille-argent: #D5DCE6; --k-medaille-or: #FFC933;
+  /* Ti : la couleur de la ceinture de l'élève */
+  --k-ti: #FFFFFF; --k-ti-trait: #AEB5C0; --k-ti-noeud: #FFFFFF; --k-ti-yeux: #1F2430;
+  /* tapis du poomsae, pointillés au sol (sans jeton dans la maquette : les valeurs d'avant), voile */
+  --k-tapis: #F2F4F7; --k-tapis-grille: #E3E6EB; --k-marque: #b9c3d1; --k-voile: rgba(31,36,48,0.45);
+  /* les carrés (V2) : le ciel et son rond derrière l'élève ; la planche, crème, et son texte gardent les mêmes la nuit */
+  --k-ciel: #7FB9EE; --k-rond: #A9D5FB; --k-planche: #FFF0CF; --k-planche-texte: #231838;
+  /* les étapes : le ciel derrière l'élève, son bord, les deux ronds de la fenêtre, le cercle de la première ouverture, le cadenas */
+  --k-etape-ciel: #BFE2FF; --k-etape-ciel-bord: #7FB4E4; --k-etape-rond-1: #DDF0FF; --k-etape-rond-2: #C2E4FF; --k-etape-halo: #EAF6FF; --k-etape-sombre: #231838; --k-etape-soleil: #FFD35E;
+
+  /* ceintures : chemin, sections et Ti */
+  --k-ceinture-blanche: #FFFFFF; --k-ceinture-jaune: #F5C400; --k-ceinture-verte: #2E9E4F;
+  --k-ceinture-bleue: #2F6FDB; --k-ceinture-rouge: #D23A3A; --k-ceinture-noire: #1F2430;
+  /* forme */
+  --k-rayon-tuile: 14px; --k-rayon-carte: 20px; --k-relief: 4px; --k-tactile: 44px;
+  /* texte : 37 mot, 26 titre, 21 bouton, 17 courant, 14 étiquette (lot fond N1 : les tailles de KIT §4 x 1,08, une graisse de plus) */
+  --k-police: Nunito, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --k-t-mot: 900 37px/1.05 var(--k-police);
+  --k-t-titre: 900 26px/1.1 var(--k-police);
+  --k-t-bouton: 900 21px/1 var(--k-police);
+  --k-t-courant: 800 17px/1.4 var(--k-police);
+  --k-t-etiquette: 900 14px/1 var(--k-police);
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --k-fond: #14121C; --k-surface: #1F1C2B; --k-trait: #34304A; --k-texte: #F3F1FA; --k-texte2: #A9A3BD;
+    --k-page: #14121C; --k-onglets: #14121C; --k-haut-trait: var(--k-surface);
+    --k-onglet-texte: var(--k-texte2); --k-onglet-actif-texte: var(--k-id-texte);
+    --k-onglet-pastille: var(--k-id-doux); --k-onglet-icone: var(--k-id); --k-onglet-bord: var(--k-id-bord);
+    --k-id: #FF8A3D; --k-id-relief: #C2620F; --k-id-sur: #14121C; --k-id-doux: #3A2416; --k-id-texte: #FFA366; --k-id-bord: #7A3E14;
+    --k-banniere: #FF8A3D; --k-banniere-relief: #C2620F; --k-banniere-texte: #14121C;
+    --k-banniere-bouton: rgba(20,18,28,0.10); --k-banniere-bord: rgba(20,18,28,0.55);
+    --k-juste: #3DDC97; --k-juste-relief: #23A76E; --k-juste-sur: #14121C; --k-juste-doux: #163329; --k-juste-texte: #3DDC97;
+    --k-faux: #FF7AAE; --k-faux-relief: #C94F80; --k-faux-sur: #14121C; --k-faux-doux: #3A1A2A; --k-faux-texte: #FF7AAE;
+    --k-gauche: #6E9FF2; --k-droite: #F06C76; --k-gauche-doux: #1C2A42; --k-droite-doux: #3A1D22; --k-torse: #C9D2E0;
+    --k-nouveau-fond: #2A2540; --k-nouveau-texte: #C9B8FF; --k-revoir-fond: #3A3016; --k-revoir-texte: #FFD23F;
+    --k-verrou: #1F1C2B; --k-verrou-relief: #34304A; --k-verrou-icone: #A9A3BD;
+    --k-or: #FFD23F; --k-or-relief: #C99D00; --k-or-sur: #14121C; --k-or-doux: #3A3016; --k-or-texte: #FFD23F;
+    --k-medaille-bronze: #E0A06A; --k-medaille-argent: #C3CCD9; --k-medaille-or: #FFD23F;
+    --k-ti: #F3F1FA; --k-ti-trait: #B9B1D6; --k-ti-noeud: #FFFFFF; --k-ti-yeux: #14121C;
+    --k-tapis: #1F1C2B; --k-tapis-grille: #34304A; --k-marque: #334052; --k-voile: rgba(0,0,0,0.6);
+    --k-ciel: #443C78; --k-rond: #5F559C;
+    --k-etape-ciel: #5A4E94; --k-etape-ciel-bord: #8579B8; --k-etape-rond-1: #342D55; --k-etape-rond-2: #231F38; --k-etape-halo: #5A4E94; --k-etape-sombre: #0B0911; --k-etape-soleil: #7B5AA6;
+  }
+}
+
+* { box-sizing: border-box; }
+
+/* R7a : la barre d'onglets (74 px et la zone sûre) est fixée en bas ; le corps lui réserve sa place pour que rien ne reste dessous.
+   Pendant une leçon et sur la fin la barre est cachée, le corps ne réserve rien (ces deux écrans gardent leur mise en page). */
+body {
+  --hauteur-barre: calc(74px + env(safe-area-inset-bottom));
+  margin: 0;
+  padding-bottom: var(--hauteur-barre);
+  background: var(--k-page);
+  color: var(--k-texte);
+  font: var(--k-t-courant);
+}
+body[data-ecran="lecon"], body[data-ecran="fin"], body[data-ecran="defi"], body[data-ecran="defi-fin"], body[data-ecran="examen-blanc"], body[data-ecran="et-apres"], body[data-ecran="dictee"], body[data-ecran="seance"], body[data-ecran="nom"] { padding-bottom: 0; }
+
+/* Une règle display posée sur .ecran écraserait l'attribut hidden. */
+[hidden] { display: none !important; }
+
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* R7b : plus de bande « Kihapp » en haut de page. Le titre reste dans le document pour les lecteurs d'écran
+   (VoiceOver le lit), réduit à 1 px et rogné : rien n'est visible, aucune place n'est prise. */
+.entete, .entete h1, .img-annonce, #poomsae .annonce {
+  position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+.ecran { padding: 16px 0; }
+.ecran h2 { margin: 0 0 12px; font-size: 21px; color: var(--k-texte); }
+
+
+/* ---------------------------------------------------------------------------
+   Écran #poomsae (lot K13, habillé au lot R9, allégé à la V2-2) : la scène et ses commandes, la bande des mouvements,
+   la carte du mouvement en cours, trois entrées en images. Chaque sélecteur sous #poomsae. Bleu = gauche, rouge =
+   droite, nulle part ailleurs. La coquille est une colonne de 40 rem : l'écran reste sur une seule colonne. Les
+   panneaux sont des cartes (trait de 2 px, 5 px en bas, rayon de 20 px), les boutons des tuiles à relief, « Lecture »
+   le bouton principal mandarine. Les couleurs du tapis et du bonhomme sont sur :root.
+   --------------------------------------------------------------------------- */
+
+#poomsae { display: grid; gap: 12px; padding-top: 10px; }
+
+/* Le h2 générique de la coquille est gris et petit ; ceux de l'écran ont leur propre taille. */
+#poomsae h2, #poomsae h3 { margin: 0; color: var(--k-texte); }
+/* Lot v24 : pas de flèche retour (Poomsae est un onglet). Le titre et les deux côtés tiennent sur une ligne, la carte suit
+   à 7 px. En affichage agrandi (320), les côtés passent sous le titre plutôt que de sortir de l'écran. */
+#poomsae .ligne-poom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: -5px; }
+#poomsae .ligne-poom .titre { font-size: 24px; white-space: nowrap; }
+#poomsae .ligne-poom .legend { flex-wrap: nowrap; gap: 6px; margin: 0; }
+@media (max-width: 379px) { #poomsae .ligne-poom .titre { font-size: 22px; } }
+#poomsae .main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; }
+
+#poomsae .titre { margin: 0; font: 900 29px/1.1 var(--k-police); text-wrap: balance; }
+/* Le trigramme ☰ (déjà masqué aux lecteurs d'écran) est retiré de l'oeil : la maquette ne le montre pas. */
+#poomsae .titre .tri { display: none; }
+#poomsae .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 4px; font: 800 14px/1.3 var(--k-police); color: var(--k-texte2); }
+#poomsae .legend span { display: inline-flex; align-items: center; gap: 6px; }
+/* Gauche et Droite : les puces de la maquette (le bleu et le rouge ne servent qu'ici et sur le bonhomme). Le rouge de
+   « Droite » sur son fond doux n'atteint que 4,3:1 en clair : on le tire de 25 % vers la couleur du texte (même geste que
+   .reponse.faux .cote-droite) pour passer 4,5:1 sans changer de teinte. */
+#poomsae .legend .cote-gauche, #poomsae .legend .cote-droite { padding: 4px 8px; font: var(--k-t-etiquette); letter-spacing: .06em; text-transform: uppercase; border-radius: 8px; }
+#poomsae .legend .cote-gauche { background: var(--k-gauche-doux); }
+#poomsae .legend .cote-droite { color: color-mix(in srgb, var(--k-droite) 75%, var(--k-texte)); background: var(--k-droite-doux); }
+/* Écart assumé du 27/10 (fond de page bleu piscine) : en clair seulement, les étiquettes portent un contour intérieur de 2 px à leur couleur,
+   pour ne pas se confondre avec le fond. Le mode sombre garde les étiquettes d'avant. */
+@media (prefers-color-scheme: light) {
+  #poomsae .legend .cote-gauche { box-shadow: inset 0 0 0 2px var(--k-gauche); }
+  #poomsae .legend .cote-droite { box-shadow: inset 0 0 0 2px var(--k-droite); }
+}
+/* Les cartes. */
+#poomsae .panel { min-width: 0; overflow: hidden; background: var(--k-fond); border: 2px solid var(--k-trait); border-bottom-width: 5px; border-radius: var(--k-rayon-carte); }
+#poomsae .stagehead { padding: 12px 16px 0; }
+#poomsae .mvtitle { font: 900 24px/1.25 var(--k-police); }
+#poomsae .mvtitle .n { margin-right: 6px; color: var(--k-texte2); font-variant-numeric: tabular-nums; }
+#poomsae .mvtitle .ko { font-size: 18px; font-weight: 500; color: var(--k-texte2); word-break: keep-all; }
+/* La position, puis le tour, sur deux lignes. */
+#poomsae .mvsub { font: 800 15px/1.35 var(--k-police); color: var(--k-texte2); white-space: pre-line; }
+#poomsae #stage { display: block; width: 100%; height: auto; background: var(--k-tapis); overflow: hidden; touch-action: pan-y; }
+/* La scène : les bâtons, et la toile du personnage posée dessus par ecrans/figure.js. Carrée quand le personnage est choisi ;
+   les bâtons se calent alors en bas, et la bande du haut reçoit le message « trop lent » sans toucher leur tête. */
+#poomsae .scene { position: relative; }
+#poomsae .scene.carre { aspect-ratio: 1; background: var(--k-tapis); }
+#poomsae .scene.carre #stage { position: absolute; left: 0; bottom: 0; }
+#poomsae .scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#poomsae .stills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 12px 16px 0; }
+#poomsae .still { margin: 0; display: grid; align-content: start; gap: 4px; min-width: 0; }
+#poomsae .still button { position: relative; display: block; width: 100%; aspect-ratio: 1; padding: 0; overflow: hidden; background: var(--k-tapis); border: 2px solid var(--k-trait); border-radius: var(--k-rayon-tuile); }
+#poomsae .still button[aria-current="true"] { border-color: var(--k-id); box-shadow: 0 0 0 2px var(--k-id); }
+#poomsae .still svg { display: block; width: 100%; height: auto; }
+/* L'élève dans une petite image : sa toile, et ses flèches par-dessus (personnage/fleches.js). Le bouton est carré, sinon
+   les flèches tombent à côté. */
+#poomsae .still canvas, #poomsae .still .fleches { position: absolute; inset: 0; width: 100%; height: 100%; }
+#poomsae svg .fleche-l { stroke: var(--k-fleche-gauche); } #poomsae svg .pointe-l { fill: var(--k-fleche-gauche); }
+#poomsae svg .fleche-r { stroke: var(--k-fleche-droite); } #poomsae svg .pointe-r { fill: var(--k-fleche-droite); }
+#poomsae .still figcaption { padding: 0 2px; font: 900 16px/1.3 var(--k-police); color: var(--k-texte); text-align: center; }
+/* Les trois temps : le mot, ce qui se fait, le texte. Le temps joué est allumé ; la hauteur ne change qu'ici, sous la
+   scène et la bande, qui ne bougent pas. */
+#poomsae .temps { list-style: none; margin: 0; padding: 10px 12px 0; display: grid; gap: 2px; }
+#poomsae .temps li { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 2px 10px; align-content: start; padding: 6px 8px 7px; border: 2px solid transparent; border-radius: var(--k-rayon-tuile); }
+#poomsae .temps li.on { background: var(--k-id-doux); border-color: var(--k-id-bord); }
+#poomsae .temps .mot { grid-row: 1 / span 2; align-self: start; padding: 5px 0; font: 900 16px/1 var(--k-police); text-align: center; color: var(--k-fond); background: var(--k-texte); border-radius: 8px; }
+#poomsae .temps .mot.creux { grid-row: auto; padding: 3px 0; font-size: 14px; line-height: 1.1; color: var(--k-texte); background: none; border: 2px solid var(--k-texte2); }
+#poomsae .temps p { grid-column: 2; margin: 0; font: 800 16px/1.42 var(--k-police); text-wrap: pretty; }
+#poomsae .temps .quoi { font: 900 17px/1.3 var(--k-police); }
+#poomsae .temps b, #poomsae .depart b { font-weight: 900; }
+#poomsae .insecable { white-space: nowrap; }
+#poomsae .depart { display: grid; gap: 8px; padding: 8px 16px 0; }
+#poomsae .depart p { margin: 0; font: 800 17px/1.45 var(--k-police); text-wrap: pretty; }
+#poomsae .plus { margin: 8px 12px 0; }
+#poomsae .plus summary { display: flex; align-items: center; justify-content: space-between; min-height: var(--k-tactile); padding: 0 12px; font: 900 16px/1.2 var(--k-police); list-style: none; cursor: pointer; border: 2px solid var(--k-trait); border-bottom-width: 5px; border-radius: var(--k-rayon-tuile); }
+#poomsae .plus summary::-webkit-details-marker { display: none; }
+#poomsae .plus summary::after { content: ""; width: 9px; height: 9px; margin: -4px 4px 0 0; border-right: 3px solid var(--k-texte2); border-bottom: 3px solid var(--k-texte2); transform: rotate(45deg); }
+#poomsae .plus[open] summary::after { margin-top: 4px; transform: rotate(225deg); }
+#poomsae .plus p { margin: 10px 4px 0; font: 700 16px/1.5 var(--k-police); }
+#poomsae .carte { padding-bottom: 4px; }
+#poomsae .prof { margin: 8px 16px 10px; font: 800 14px/1.35 var(--k-police); color: var(--k-texte2); text-wrap: balance; }
+/* La bande des mouvements : le numéro au-dessus de l'image, jamais dessus (à cette taille il cacherait la tête ou le
+   poing levé). Elle défile de gauche à droite, sous le doigt ou seule (poomsae.js). */
+#poomsae .bande { position: relative; display: flex; gap: 6px; margin: 10px 0; padding: 2px 12px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+#poomsae .bande::-webkit-scrollbar { display: none; }
+#poomsae .pas { display: flex; flex: none; flex-direction: column; align-items: stretch; width: 58px; height: 74px; padding: 0; overflow: hidden; background: linear-gradient(#A8D8FF, #EAF6FF); border-bottom-width: 4px; }
+#poomsae .pas .num { order: -1; padding: 2px 0 1px; font: 900 15px/1 var(--k-police); text-align: center; color: var(--k-texte); background: var(--k-fond); }
+#poomsae .pas .geste-image { flex: none; width: 50px; height: 50px; margin: 0 2px; background: none; border-radius: 0; }
+#poomsae .pas[aria-current="true"] { border-color: var(--k-id); box-shadow: 0 0 0 2px var(--k-id); }
+#poomsae .pas[aria-current="true"] .num { color: var(--k-id-sur); background: var(--k-id-relief); }
+@media (prefers-color-scheme: dark) {
+  #poomsae .pas { background: linear-gradient(#5A4E94, #8579B8); }
+  #poomsae .pas .geste-image { background: none; }
+  #poomsae .pas[aria-current="true"] .num { background: var(--k-id); } /* de nuit, le relief ne ressort pas assez */
+}
+/* Les trois entrées en images, sous la carte. */
+#poomsae .entrees { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+#poomsae .entree { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 6px; min-width: 0; padding: 6px 4px 8px; font-size: 15px; text-align: center; text-wrap: balance; }
+#poomsae .dessin { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px; height: 78px; }
+#poomsae .dessin .geste-image { aspect-ratio: auto; min-height: 0; background: linear-gradient(#A8D8FF, #EAF6FF); border-radius: 9px; }
+#poomsae .dessin img { object-fit: cover; }
+@media (prefers-color-scheme: dark) { #poomsae .dessin .geste-image, #poomsae .feuille .photo { background: linear-gradient(#5A4E94, #8579B8); } }
+/* iPhone en affichage agrandi (320) : « mouvements » tient dans sa case. */
+@media (max-width: 359px) { #poomsae .entree { padding: 6px 2px 8px; font-size: 13px; } }
+/* Sous la scène, sans défiler (v19) : « Temps, Regarder, Temps », puis la ligne des vitesses. La colonne du
+   milieu est fixe (v24) : rien ne bouge entre « Regarder », « Pause » et « Revoir ». */
+#poomsae .controls { display: grid; grid-template-columns: minmax(0, 1fr) 134px minmax(0, 1fr); gap: 10px 8px; align-items: center; padding: 10px 12px 0; }
+@media (max-width: 379px) { #poomsae .controls { grid-template-columns: minmax(0, 1fr) 130px minmax(0, 1fr); column-gap: 6px; } }
+/* La ligne des vitesses : les trois mots collés, et « Répéter » à côté (enfoncé : le mouvement reboucle). */
+#poomsae .ligne-vitesse { grid-column: 1 / -1; display: flex; gap: 8px; min-width: 0; }
+#poomsae .ligne-vitesse .seg { flex: 1; }
+#poomsae .ligne-vitesse .seg button { flex: 1 1 auto; padding: 6px 5px; font-size: 15px; white-space: nowrap; }
+#poomsae .bascule { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 4px 8px; font-size: 15px; }
+#poomsae .bascule span { display: grid; text-align: left; line-height: 1.1; }
+#poomsae .bascule small { font: 800 13px/1.1 var(--k-police); white-space: nowrap; }
+#poomsae .bascule svg { flex: none; width: 18px; height: 18px; }
+#poomsae .bascule[aria-pressed="true"] { color: var(--k-id-texte); background: var(--k-id-doux); border-color: var(--k-id-bord); }
+@media (max-width: 379px) {
+  #poomsae .bascule svg { display: none; }
+  #poomsae .bascule span { text-align: center; }
+}
+/* iPhone en affichage agrandi (320) : « Répéter » passe à la ligne au lieu de sortir. */
+@media (max-width: 359px) {
+  #poomsae .ligne-vitesse { flex-wrap: wrap; }
+  #poomsae .ligne-vitesse .bascule { flex: 1 1 100%; }
+}
+#poomsae .controls > button { padding-left: 2px; padding-right: 2px; white-space: nowrap; } /* « ← Temps » tient sur une ligne à 375 */
+#poomsae .fig-message { position: absolute; top: 54px; left: 0; right: 0; z-index: 1; margin: 0; padding: 8px 12px; text-align: center; font: 800 14px/1.35 var(--k-police); color: var(--k-texte); }
+#poomsae .fig-message:empty { padding: 0; }
+/* Au coin haut gauche, « Vue et voix » ; le message « trop lent » passe dessous. Le coin droit porte « En grand ». */
+#poomsae .coin { position: absolute; top: 8px; left: 8px; z-index: 1; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; font-size: 15px; }
+#poomsae .coin svg { flex: none; width: 18px; height: 18px; }
+/* « Vue et voix » ouverte, surtout couché : le bouton passerait sur la tête de l'élève. */
+#poomsae:has(#vue-feuille[open]) :is(.coin, .engrand) { visibility: hidden; }
+
+/* Les boutons : des tuiles à relief (44 px de haut au moins). « Regarder » est le bouton principal mandarine, au gabarit de la
+   leçon, sans capitales : « Pause » et « Revoir » prennent sa place et banc-hors-ligne lit « Pause » par innerText. */
+#poomsae button { min-height: var(--k-tactile); padding: 6px 14px; font: 900 16px/1.2 var(--k-police); color: var(--k-texte); background: var(--k-fond); border: 2px solid var(--k-trait); border-bottom-width: 5px; border-radius: var(--k-rayon-tuile); cursor: pointer; }
+#poomsae button:focus-visible, #poomsae input:focus-visible, #poomsae summary:focus-visible { outline: 2px solid var(--k-id); outline-offset: 2px; }
+#poomsae button.primary { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-width: 0; min-height: 54px; font: var(--k-t-bouton); color: var(--k-id-sur); background: var(--k-id); border: 0; box-shadow: 0 var(--k-relief) 0 var(--k-id-relief); }
+#poomsae button.primary svg { flex: none; width: 19px; height: 19px; pointer-events: none; }
+/* iPhone en affichage agrandi (320) : sans icône, colonne du milieu étroite et trois boutons à 15 px, sinon « Temps » déborde. */
+@media (max-width: 359px) {
+  #poomsae .controls { grid-template-columns: minmax(0, 1fr) 94px minmax(0, 1fr); }
+  #poomsae .controls > button { font-size: 15px; }
+  #poomsae .controls > button.primary svg { display: none; }
+}
+#poomsae button.primary:active { transform: translateY(var(--k-relief)); box-shadow: none; }
+/* Les segments (vitesses, points de vue) : trois tuiles collées, le trait de 2 px recouvert, le bouton pressé en mandarine douce. */
+#poomsae .seg { display: inline-flex; }
+#poomsae .seg button { position: relative; min-width: var(--k-tactile); padding: 6px 12px; border-radius: 0; font-variant-numeric: tabular-nums; }
+#poomsae .seg button + button { margin-left: -2px; }
+#poomsae .seg button:first-child { border-radius: var(--k-rayon-tuile) 0 0 var(--k-rayon-tuile); }
+#poomsae .seg button:last-child { border-radius: 0 var(--k-rayon-tuile) var(--k-rayon-tuile) 0; }
+#poomsae .seg button[aria-pressed="true"] { color: var(--k-id-texte); background: var(--k-id-doux); border-color: var(--k-id-bord); }
+/* « En grand » (V2-1) : en haut à droite de la scène. Debout, son mot d'aide se pose en bas, sous le visage, sans prendre
+   de hauteur. */
+#poomsae .engrand { position: absolute; top: 8px; right: 8px; z-index: 1; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; font-size: 15px; }
+#poomsae .engrand svg { flex: none; width: 18px; height: 18px; }
+/* À la souris, « couche ton téléphone » n'a pas de sens : le bouton ne reste que fenêtre basse, où il rouvre. */
+@media (pointer: fine) { #poomsae .engrand { display: none; } }
+@media (pointer: fine) and (orientation: landscape) and (max-height: 500px) { #poomsae .engrand { display: inline-flex; } }
+#poomsae .grand-aide { position: absolute; right: 8px; bottom: 8px; left: 8px; z-index: 2; margin: 0; padding: 8px 12px; text-align: center; font: 800 14px/1.35 var(--k-police); color: var(--k-texte); background: var(--k-fond); border: 2px solid var(--k-trait); border-radius: 14px; }
+#poomsae .grand-aide:empty { display: none; }
+
+/* Le grand écran, téléphone couché : la même scène, sur toute la fenêtre. Le reste de la page est invisible et
+   inatteignable (doigt, clavier, VoiceOver) et ne défile plus. */
+#poomsae .grand { display: none; }
+body.grand-ecran { visibility: hidden; overflow: hidden; overscroll-behavior: none; }
+body.grand-ecran #poomsae .scene { visibility: visible; position: fixed; inset: 0; z-index: 30; width: 100%; height: 100vh; height: 100dvh; margin: 0; background: var(--k-tapis); touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+body.grand-ecran #poomsae #stage { position: absolute; inset: 0; height: 100%; touch-action: none; }
+body.grand-ecran #poomsae :is(.coin, .engrand, .grand-aide) { display: none; }
+/* Les boutons : la couche laisse passer le doigt, eux le prennent. Effacés en lecture, ils restent là pour VoiceOver et
+   le clavier. */
+body.grand-ecran #poomsae .grand { display: block; position: absolute; inset: 0; z-index: 2; pointer-events: none; transition: opacity .2s; }
+#poomsae .grand > * { pointer-events: auto; }
+body.grand-ecran #poomsae .grand.efface { opacity: 0; }
+#poomsae .grand.efface > * { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { body.grand-ecran #poomsae .grand { transition: none; } }
+#poomsae .grand button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 44px; padding: 0; font: 900 13px/1.1 var(--k-police); background: none; border: 0; }
+#poomsae .grand small { font: 900 13px/1 var(--k-police); }
+#poomsae .grand svg { flex: none; pointer-events: none; }
+#poomsae .grand-barre { position: absolute; top: max(60px, calc(50% - 127px)); right: max(8px, env(safe-area-inset-right)); display: flex; flex-direction: column; align-items: stretch; width: 56px; padding: 4px 0; background: var(--k-fond); border: 2px solid var(--k-trait); border-radius: 25px; }
+#poomsae .grand .grand-jeu { align-self: center; width: 44px; height: 44px; margin: 2px 0; color: var(--k-id-sur); background: var(--k-id); border-radius: 50%; }
+#poomsae .grand-jeu svg { width: 21px; height: 21px; }
+#poomsae .grand [aria-disabled="true"] { opacity: .35; }
+#poomsae #grand-num { text-align: center; font: 900 17px/20px var(--k-police); color: var(--k-texte); }
+#poomsae .grand .grand-croix { position: absolute; top: 10px; right: calc(max(8px, env(safe-area-inset-right)) + 6px); width: 44px; height: 44px; background: var(--k-fond); border: 2px solid var(--k-trait); border-radius: 50%; }
+#poomsae .grand-nom { position: absolute; bottom: calc(env(safe-area-inset-bottom) + 10px); left: max(8px, env(safe-area-inset-left)); max-width: 110px; margin: 0; padding: 3px 10px; font: 900 16px/1.2 var(--k-police); color: var(--k-texte); background: var(--k-fond); border: 2px solid var(--k-trait); border-radius: 14px; }
+/* Les noms longs : la case s'élargit. Plus encore aux 7 et 9, en français sur une ligne de moins, pour laisser lire
+   « avant de la salle » en bâtons ; à cette largeur, la case du 14 passait sur le corps de l'élève. Au-delà de 170, celle du
+   9 passait sur son bras à 667 x 375. */
+#poomsae .grand-nom.long { width: 138px; max-width: 138px; }
+#poomsae .grand-nom.francais { width: 170px; max-width: 170px; }
+/* Le message « trop lent » en grand : en bas, entre le nom et la colonne, sous les pieds. En haut, il cachait le poing levé
+   des bâtons dans les vues De dos et 3/4. */
+body.grand-ecran #poomsae .fig-message { top: auto; bottom: calc(env(safe-area-inset-bottom) + 10px); right: calc(max(8px, env(safe-area-inset-right)) + 66px); left: calc(max(8px, env(safe-area-inset-left)) + 206px); z-index: 2; width: fit-content; margin-inline: auto; padding: 3px 12px; font-size: 13px; line-height: 1.25; background: var(--k-fond); border: 2px solid var(--k-trait); border-radius: 14px; }
+body.grand-ecran #poomsae .fig-message:empty { display: none; }
+/* Fenêtre basse (le cadre où s'ouvre la page d'essai, peut-être) : la croix passe à gauche, la colonne se centre. */
+@media (max-height: 339px) {
+  #poomsae .grand-barre { top: 50%; transform: translateY(-50%); }
+  #poomsae .grand .grand-croix { right: auto; left: max(8px, env(safe-area-inset-left)); }
+}
+/* La carte du sol, en vignette sous « Le tracé au sol ». */
+#poomsae #map { display: block; width: 100%; height: 78px; background: var(--k-tapis); border-radius: 9px; }
+/* En petit, les chiffres et les mots du sol font 4 px : on les garde pour la grande carte. */
+#poomsae #map text, #poomsae #map .mk { display: none; }
+
+/* Les quatre feuilles (V2-2, poomsae_volets.js), sur le modèle de la feuille du guide : en bas, le titre et « Fermer »
+   restent, le contenu défile dessous. « Vue et voix » a un voile transparent : la scène reste visible et vivante. */
+#poomsae .feuille[open] {
+  display: flex; flex-direction: column;
+  width: 100%; max-width: 40rem; margin: auto auto 0; padding: 0; overflow: hidden;
+  max-height: calc(100vh - 44px); max-height: calc(100dvh - 44px);
+  color: var(--k-texte); background: var(--k-page);
+  border: 0; border-top: 2px solid var(--k-trait); border-radius: 22px 22px 0 0; box-shadow: 0 -6px 24px rgba(11,15,25,.22);
+}
+#poomsae .feuille::backdrop { background: var(--k-voile); }
+#poomsae #vue-feuille::backdrop { background: transparent; }
+body:has(#poomsae dialog[open]) { overflow: hidden; }
+#poomsae .feuille-tete { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px 8px; }
+#poomsae .feuille-tete h3 { font: 900 22px/1.15 var(--k-police); }
+#poomsae .feuille-corps { flex: 1 1 auto; min-height: 0; padding: 2px 16px calc(18px + env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; }
+#poomsae .feuille-corps h4 { margin: 14px 0 8px; font: 900 16px/1.2 var(--k-police); }
+#poomsae .feuille-corps h4:first-child { margin-top: 2px; }
+#poomsae .feuille-corps h4 small { font: 800 15px/1.2 var(--k-police); color: var(--k-texte2); }
+#poomsae .feuille-corps > p { margin: 0 0 10px; font: 800 15px/1.45 var(--k-police); }
+/* La grille des vues et celle des mouvements : trois tuiles par rang, l'image puis le nom ; la tuile en cours cernée. */
+#poomsae .grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 8px; }
+#poomsae .tuile { display: grid; align-content: start; gap: 6px; min-width: 0; padding: 0; font: 900 14px/1.2 var(--k-police); text-align: center; background: none; border: 0; }
+#poomsae .tuile small { display: block; margin-top: 3px; font: 800 13px/1.25 var(--k-police); color: var(--k-texte2); text-wrap: balance; }
+#poomsae .photo { position: relative; display: block; width: 100%; aspect-ratio: 1; overflow: hidden; background: linear-gradient(#A8D8FF, #EAF6FF); border: 2px solid var(--k-trait); border-bottom-width: 5px; border-radius: var(--k-rayon-tuile); }
+#poomsae .photo .geste-image { width: 100%; height: 100%; background: none; border-radius: 0; }
+#poomsae .photo img { object-fit: cover; }
+#poomsae .photo canvas, #poomsae .photo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#poomsae .photo .geste-image svg, #poomsae .photo .geste-image img { position: static; }
+#poomsae .photo .num { position: absolute; top: 4px; left: 4px; z-index: 1; min-width: 22px; padding: 2px 4px; font: 900 17px/1 var(--k-police); text-align: center; color: var(--k-texte); background: var(--k-fond); border-radius: 8px; }
+/* Aux 14 et 16, deux élèves : la pastille, serrée dans le coin, couvrait une tête. Ils descendent dessous. */
+#poomsae .tuile .photo:has(img[data-poses], .deux-dessins) .num { top: 1px; left: 1px; padding: 1px 3px; font-size: 15px; }
+/* Sous 360, la pastille pleine touche la manche d'un bras levé : serrée au coin sur toutes les tuiles. */
+@media (max-width: 359px) { #poomsae .tuile .photo .num { top: 1px; left: 1px; padding: 1px 3px; font-size: 15px; } }
+#poomsae .tuile .photo img[data-poses] { box-sizing: border-box; padding-top: 16px; }
+#poomsae .tuile[aria-current="true"] .photo, #poomsae .tuile[aria-pressed="true"] .photo { border-color: var(--k-id); box-shadow: 0 0 0 2px var(--k-id); }
+#poomsae .tuile[aria-current="true"] .num { color: var(--k-id-sur); background: var(--k-id-relief); }
+#poomsae .vues .photo { aspect-ratio: 1.12; }
+#poomsae .vues .photo canvas, #poomsae .vues .photo svg { inset: -6% 0; height: 112%; }
+/* Petit écran : les cinq vues sur une rangée qui glisse. */
+@media (max-height: 699px) {
+  #poomsae .vues { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 92px; overflow-x: auto; padding: 3px; }
+}
+/* La voix et la caméra : une ligne entière à toucher, l'interrupteur au bout (piste de 52 x 32 dans 60 x 44). */
+#poomsae .regle { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 50px; margin-top: 8px; padding: 0 6px 0 14px; font: 900 16px/1.2 var(--k-police); background: var(--k-fond); border: 2px solid var(--k-trait); border-radius: var(--k-rayon-tuile); cursor: pointer; }
+#poomsae .regle[hidden] { display: none; }
+#poomsae .vues + .regle, #poomsae .vues + .regle[hidden] + .regle { margin-top: 14px; }
+#poomsae input[role="switch"] {
+  appearance: none; flex: none; width: 52px; height: 32px; margin: 0 4px; border: 2px solid var(--k-trait); border-radius: 16px; cursor: pointer;
+  background: radial-gradient(circle at 14px 50%, var(--k-verrou-icone) 10px, transparent 11px) var(--k-verrou);
+}
+#poomsae input[role="switch"]:checked { background: radial-gradient(circle at 34px 50%, var(--k-id-sur) 10px, transparent 11px) var(--k-id); border-color: var(--k-id-relief); }
+/* Le mode d'emploi. */
+#poomsae .etapes { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+#poomsae .etapes > li { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 4px 12px; align-content: start; padding: 10px; background: var(--k-fond); border: 2px solid var(--k-trait); border-radius: var(--k-rayon-carte); }
+#poomsae .etapes > li.large { grid-template-columns: minmax(0, 1fr); padding: 12px 14px; }
+#poomsae .etapes .photo { border-bottom-width: 2px; align-self: start; }
+#poomsae .etapes p { margin: 0; font: 800 16px/1.42 var(--k-police); }
+#poomsae .etapes p b:first-child { font-size: 18px; font-weight: 900; }
+#poomsae .etapes ul { grid-column: 1 / -1; display: grid; gap: 4px; margin: 6px 0 2px; padding-left: 20px; font: 800 15px/1.4 var(--k-police); }
+#poomsae .feuille-corps ul { list-style-type: disc; } /* la base met des listes sans puce */
+#poomsae .feuille .plus { margin: 12px 0 0; }
+#poomsae .feuille .plus summary { background: var(--k-fond); }
+/* La carte du sol, en grand. */
+/* Couché, la carte cède un peu de hauteur : la phrase « où finir » dessous se lit sans défiler. */
+#poomsae #map-feuille { display: block; width: 100%; max-height: min(55vh, 100vh - 180px); margin-bottom: 8px; background: var(--k-fond); border: 2px solid var(--k-trait); border-radius: var(--k-rayon-carte); }
+
+/* Téléphone couché (v25) : la scène à gauche, les commandes à sa droite, la bande dessous, dans la même carte. Le côté de
+   la scène est la hauteur libre au-dessus de la barre d'onglets, moins 40 points pour le titre et les marges : l'élève est
+   entier à l'arrivée, sans défiler. 276 au plus (la hauteur libre à 844 x 390) : sur un grand téléphone, la colonne des
+   commandes s'arrête à 640, une scène plus grande les ferait déborder. --pom-bandeau : la place d'un bandeau posé
+   au-dessus de l'écran (page d'essai). V2 : rien de ce bloc n'atteint le grand écran ; :where n'ajoute aucun
+   poids, chaque règle garde sa force. Sur les règles
+   « .carre », il est en fin de sélecteur : reviser_test.js les veut commençant par « #poomsae .scene ». */
+@media (orientation: landscape) and (max-height: 500px) {
+  :where(body:not(.grand-ecran)) #poomsae { --pom-cote: min(276px, max(150px, calc(100dvh - var(--hauteur-barre) - 40px - var(--pom-bandeau, 0px)))); gap: 8px; padding-top: 4px; }
+  :where(body:not(.grand-ecran)) #poomsae .panel:not(.carte) { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; align-items: start; }
+  :where(body:not(.grand-ecran)) #poomsae .panel:not(.carte) > * { grid-column: 1 / -1; }
+  :where(body:not(.grand-ecran)) #poomsae .panel:not(.carte) > .scene { grid-area: 1 / 1; }
+  :where(body:not(.grand-ecran)) #poomsae .scene { width: var(--pom-cote); }
+  :where(body:not(.grand-ecran)) #poomsae .panel:not(.carte) > .controls { grid-area: 1 / 2; padding: 62px 8px 8px; }
+  /* La colonne est étroite : « Répéter » sans son icône, comme sur les petits écrans. */
+  :where(body:not(.grand-ecran)) #poomsae .bascule svg { display: none; }
+  :where(body:not(.grand-ecran)) #poomsae .bascule span { text-align: center; }
+  /* « Vue et voix » sort de la scène, en tête des commandes : il ne cache pas le visage. */
+  :where(body:not(.grand-ecran)) #poomsae .coin { left: calc(100% + 10px); white-space: nowrap; }
+  /* « En grand » (V2) le suit : posé sur la scène, il couvrait la tête ou le poing. En mots avec l'élève ; avec les bâtons,
+     dont la colonne est étroite, l'icône seule, son nom reste lu. 151 : la marge de 10, « Vue et voix » (133) et 8 d'écart. */
+  :where(body:not(.grand-ecran)) #poomsae .engrand { right: auto; left: calc(100% + 151px); justify-content: center; width: 44px; height: 44px; padding: 0; }
+  :where(body:not(.grand-ecran)) #poomsae .engrand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #poomsae .scene.carre:where(body:not(.grand-ecran) *) .engrand { width: auto; padding: 6px 12px; }
+  #poomsae .scene.carre:where(body:not(.grand-ecran) *) .engrand span { position: static; width: auto; height: auto; clip-path: none; }
+  :where(body:not(.grand-ecran)) #poomsae .fig-message { top: 0; }
+  /* Les bâtons : 3 sur 2, à la même hauteur, en laissant 210 points aux commandes (246 : les marges de la page et la
+     bordure de la carte en plus). La colonne est plus étroite : les commandes passent sur quatre rangées. */
+  #poomsae .scene:not(.carre):where(body:not(.grand-ecran) *) { width: min(var(--pom-cote) * 1.5, min(100vw, 40rem) - 246px); }
+  #poomsae .scene:not(.carre) ~ .controls:where(body:not(.grand-ecran) *) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  #poomsae .scene:not(.carre) ~ .controls #play:where(body:not(.grand-ecran) *) { grid-area: 1 / 1 / auto / -1; }
+  #poomsae .scene:not(.carre) ~ .controls .ligne-vitesse:where(body:not(.grand-ecran) *) { flex-wrap: wrap; }
+  #poomsae .scene:not(.carre) ~ .controls .ligne-vitesse > *:where(body:not(.grand-ecran) *) { flex: 1 1 100%; }
+  #poomsae .scene:not(.carre) ~ .controls .seg button:where(body:not(.grand-ecran) *) { padding: 6px 3px; font-size: 14px; }
+}
+
+/* Le bonhomme, la scène et la carte du sol. Les règles écrites sous :is(#poomsae, #lecon) sont partagées avec la leçon
+   (un seul exemplaire, apparence_test.js le garde) ; R9 y a seulement remplacé les anciennes variables par leurs jetons. */
+:is(#poomsae, #lecon) svg .grid { stroke: var(--k-tapis-grille); stroke-width: 1; }
+:is(#poomsae, #lecon) svg .mark { stroke: var(--k-marque); stroke-linecap: round; fill: none; }
+:is(#poomsae, #lecon) svg .l { stroke: var(--k-gauche); stroke-linecap: round; }
+:is(#poomsae, #lecon) svg .r { stroke: var(--k-droite); stroke-linecap: round; }
+:is(#poomsae, #lecon) svg .k { stroke: var(--k-texte); stroke-linecap: round; }
+:is(#poomsae, #lecon) svg .fl { fill: var(--k-gauche); }
+:is(#poomsae, #lecon) svg .fr { fill: var(--k-droite); }
+:is(#poomsae, #lecon) svg .fist { stroke: var(--k-fond); stroke-width: 2.5; }
+:is(#poomsae, #lecon) svg .torso { fill: var(--k-torse); stroke: var(--k-torse); stroke-width: 4; stroke-linejoin: round; }
+:is(#poomsae, #lecon) svg .hd { fill: var(--k-fond); stroke: var(--k-texte); stroke-width: 3; }
+#poomsae svg .gh { stroke: var(--k-texte); fill: none; stroke-linecap: round; opacity: .22; }
+#poomsae svg .ghf { fill: var(--k-texte); opacity: .22; }
+:is(#poomsae, #lecon) svg .footl { fill: var(--k-gauche); opacity: .85; }
+:is(#poomsae, #lecon) svg .footr { fill: var(--k-droite); opacity: .85; }
+#poomsae svg .ghostl { fill: var(--k-gauche-doux); stroke: var(--k-gauche); stroke-width: 2; stroke-dasharray: 5 4; }
+#poomsae svg .ghostr { fill: var(--k-droite-doux); stroke: var(--k-droite); stroke-width: 2; stroke-dasharray: 5 4; }
+#poomsae svg .trail { fill: none; stroke-width: 3; stroke-dasharray: 5 5; stroke-linecap: round; opacity: .9; }
+#poomsae svg .trail.l { stroke: var(--k-gauche); }
+#poomsae svg .trail.r { stroke: var(--k-droite); }
+#poomsae svg .trail.faint, #poomsae svg .th.faint { opacity: .3; }
+#poomsae svg .th.l { fill: var(--k-gauche); }
+#poomsae svg .th.r { fill: var(--k-droite); }
+:is(#poomsae, #lecon) svg .gz { stroke: var(--k-texte); stroke-width: 2; stroke-dasharray: 6 6; opacity: .3; fill: none; }
+:is(#poomsae, #lecon) svg .gz.on { opacity: .85; stroke-width: 3; }
+:is(#poomsae, #lecon) svg .gzh { fill: var(--k-texte); opacity: .3; }
+:is(#poomsae, #lecon) svg .gzh.on { opacity: .85; }
+#poomsae svg .lab { fill: var(--k-texte2); font-family: var(--k-police); font-size: 13px; }
+#poomsae svg .labk { fill: var(--k-texte); font-family: var(--k-police); font-size: 12px; font-weight: 700; }
+#poomsae svg .mk { fill: var(--k-fond); stroke: var(--k-texte2); stroke-width: 1.5; }
+#poomsae svg .mk.on { fill: var(--k-texte); stroke: var(--k-texte); }
+#poomsae svg .mkt { fill: var(--k-texte); font-family: var(--k-police); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+#poomsae svg .mkt.on { fill: var(--k-fond); }
+#poomsae svg .face { stroke: var(--k-texte); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+#poomsae svg .faceh { fill: var(--k-texte); }
+
+
+/* ---------------------------------------------------------------------------
+   Écrans #accueil, #lecon et #fin (lot K6). Vert = juste, rouge = faux : la
+   couleur ne porte jamais seule la correction, le texte « Bien ! » ou « La
+   bonne réponse : ... » est toujours écrit dessous. Zones de toucher de 48 px
+   au moins.
+   --------------------------------------------------------------------------- */
+
+/* Le bouton est une tuile à relief : bordure de 2 px, 5 px en bas. Le bouton principal est
+   mandarine, posé sur 4 px de relief qu'il écrase au toucher. Son texte est blanc sur
+   mandarine (3,5:1) : c'est lisible parce qu'il est en 19 px gras, jamais plus petit. */
+.bouton {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 10px 16px;
+  font: inherit; font-weight: 900; color: var(--k-texte); text-decoration: none;
+  background: var(--k-fond); border: 2px solid var(--k-trait); border-bottom-width: 5px;
+  border-radius: var(--k-rayon-tuile); cursor: pointer;
+}
+.bouton.principal {
+  min-height: 54px; font: var(--k-t-bouton);
+  color: var(--k-id-sur); background: var(--k-id); border: 0;
+  box-shadow: 0 var(--k-relief) 0 var(--k-id-relief);
+  transition: transform .08s, box-shadow .08s;
+}
+.bouton.principal:active:not(:disabled) { transform: translateY(var(--k-relief)); box-shadow: none; }
+.bouton.principal:disabled { color: var(--k-verrou-icone); background: var(--k-surface); box-shadow: 0 var(--k-relief) 0 var(--k-trait); cursor: default; }
+.bouton:focus-visible, button.unite-ligne:focus-visible, .reponse:focus-visible, .lecon-croix:focus-visible, .geste-rejouer:focus-visible { outline: 2px solid var(--k-id); outline-offset: 2px; }
+
+.bandeau { margin: 0 0 12px; padding: 10px 14px; color: var(--k-revoir-texte); background: var(--k-revoir-fond); border: 1px solid var(--k-revoir-texte); border-radius: 12px; }
+
+/* L'accueil (lot R7b, d'après E2-Accueil) : la barre du haut, l'étiquette de section, la bannière de l'unité en cours,
+   le chemin (un rond par unité, en zigzag), puis les cartes et le lien Lexique. Les capitales viennent du CSS : le texte
+   du DOM garde sa casse. */
+#accueil { padding-top: 0; }
+.acc-haut {
+  display: flex; align-items: center; justify-content: space-between;
+  height: calc(56px + env(safe-area-inset-top)); margin: 0 -16px; padding: env(safe-area-inset-top) 16px 0; background: var(--k-onglets); border-bottom: 2px solid var(--k-haut-trait);
+}
+.acc-haut-ceinture { display: flex; align-items: center; gap: 8px; font: 900 19px/1 var(--k-police); }
+.acc-ceinture-icone rect { fill: var(--k-ti); stroke: var(--k-ti-trait); stroke-width: 2; }
+.acc-ceinture-icone path { stroke: var(--k-ti-trait); }
+.acc-haut-serie { display: flex; align-items: center; gap: 6px; font: 900 17px/1 var(--k-police); color: var(--k-id-texte); }
+#acc-bandeaux .bandeau:first-child { margin-top: 12px; }
+
+.ecran h2.ceinture {
+  display: flex; align-items: center; gap: 10px; margin: 24px 0 0;
+  font: 900 16px/1 var(--k-police); letter-spacing: .06em; text-transform: uppercase; color: var(--k-texte);
+}
+.ecran h2.ceinture::before { content: ""; flex: none; width: 24px; height: 8px; background: var(--k-ceinture-jaune); border-radius: 4px; }
+.acc-banniere { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: 12px; }
+/* Le résumé « prêt pour l'examen » (lot P2) : une carte (trait de 2 px, 5 px en bas) qui est un seul lien vers #pret. Le compte à rebours en
+   mandarine foncée, la barre des mots dits sans aide (la barre des unités, en plus épaisse), sa phrase, le chevron à droite. Jetons seulement. */
+.acc-pret {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: var(--k-tactile);
+  margin-top: 12px; padding: 14px 16px; color: var(--k-texte); text-decoration: none;
+  background: var(--k-fond); border: 2px solid var(--k-trait); border-bottom-width: 5px; border-radius: var(--k-rayon-carte);
+}
+.acc-pret:focus-visible { outline: 2px solid var(--k-id); outline-offset: 2px; }
+.acc-pret-texte { display: grid; flex: 1; gap: 8px; min-width: 0; }
+.acc-pret-passage { font: 900 17px/1.2 var(--k-police); color: var(--k-id-texte); overflow-wrap: anywhere; text-wrap: balance; }
+.acc-pret-barre, .acc-pret-barre .barre-rempli { height: 12px; border-radius: 6px; }
+.acc-pret-phrase { font: 800 16px/1.3 var(--k-police); color: var(--k-texte2); }
+.acc-pret > svg { flex: none; color: var(--k-texte2); }
+/* La mission du jour (lot M2) : un titre, 2 ou 3 cases en tuiles pleine largeur (44 px au moins, le relief de 5 px en bas comme les boutons).
+   Une case à faire est un bouton avec un rond vide ; une case faite n'est plus un bouton : son rond se remplit de vert (le vert dit « juste »,
+   la coche le redit), son relief tombe à 2 px, son texte passe au gris. Jetons seulement, ni rouge ni bleu des côtés. */
+/* v24, B : le bloc mandarine foncé entoure la mission ; l'élève en buste passe derrière la première case (top -24 : le filet de ses
+   cheveux s'arrête au bord du bloc). Le titre laisse la place du buste, il passe sur deux lignes quand l'écran est étroit. */
+/* La séance de 15 minutes se lance ici, sous la mission (maquette v2-seance) : une carte, un seul lien, ni coche ni compteur. */
+.sea-carte { display: grid; grid-template-columns: 80px minmax(0, 1fr) auto; align-items: center; gap: 12px; margin-top: 16px; padding-right: 12px; overflow: hidden; color: var(--k-texte); text-decoration: none; background: var(--k-fond); border: 2px solid var(--k-trait); border-bottom-width: 5px; border-radius: var(--k-rayon-carte); }
+.sea-carte:focus-visible { outline: 2px solid var(--k-id); outline-offset: 2px; }
+.sea-carte .sea-vignette { height: 80px; }
+.sea-carte img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.sea-carte b { display: block; font: 900 clamp(17px, 4.8vw, 19px)/1.2 var(--k-police); text-wrap: balance; }
+.sea-carte b + span { font: 800 16px/1.3 var(--k-police); color: var(--k-texte2); }
+.sea-carte > svg { color: var(--k-texte2); }
+@media (max-width: 359px) { .sea-carte { grid-template-columns: 60px minmax(0, 1fr) auto; gap: 8px; } }
+.acc-mission { position: relative; margin-top: 30px; padding: 0 12px 14px; background: var(--k-banniere); border-radius: var(--k-rayon-carte); box-shadow: 0 5px 0 var(--k-banniere-relief); }
+.ecran h2.acc-mission-titre { display: flex; align-items: center; min-height: 110px; margin: 0; padding: 0 112px 0 4px; font: var(--k-t-titre); color: var(--k-banniere-texte); }
+.acc-buste { position: absolute; top: -24px; right: 4px; width: 150px; height: 143px; pointer-events: none; }
+.acc-mission-cases, .acc-mission-remplie { position: relative; }
+.acc-mission .acc-case-bouton:focus-visible { outline-color: var(--k-banniere-texte); }
+.acc-mission-cases { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.acc-case-bouton, .acc-case-ligne {
+  display: flex; align-items: center; gap: 12px; box-sizing: border-box; width: 100%; min-height: 56px; padding: 10px 16px;
+  font: 900 17px/1.25 var(--k-police); text-align: left; color: var(--k-texte);
+  background: var(--k-fond); border: 2px solid var(--k-trait); border-bottom-width: 5px; border-radius: var(--k-rayon-tuile);
+}
+.acc-case-bouton { cursor: pointer; }
+.acc-case-bouton:focus-visible { outline: 2px solid var(--k-id); outline-offset: 2px; }
+.acc-case-texte { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.acc-case-bouton > svg { flex: none; color: var(--k-texte2); }
+.acc-case-rond { display: inline-flex; flex: none; align-items: center; justify-content: center; box-sizing: border-box; width: 28px; height: 28px; border: 3px solid var(--k-trait); border-radius: 50%; }
+.acc-case.faite .acc-case-ligne { color: var(--k-texte2); border-bottom-width: 2px; }
+.acc-case.faite .acc-case-rond { color: var(--k-juste-sur); background: var(--k-juste); border-color: var(--k-juste); }
+.acc-mission-remplie { margin: 10px 0 0; padding: 12px 16px; font: 900 17px/1.3 var(--k-police); color: var(--k-juste-texte); background: var(--k-juste-doux); border: 2px solid var(--k-juste); border-radius: var(--k-rayon-tuile); }
+.acc-banniere-rang { margin: 0; font: var(--k-t-etiquette); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; color: var(--k-texte2); }
+.acc-banniere-titre { flex: 1; min-width: 0; margin: 0; font: 900 21px/1.1 var(--k-police); overflow-wrap: anywhere; }
+
+/* Le chemin : chaque ligne décalée vers la droite d'un cran qui revient (8, 56, 104, 56 px) ; l'étiquette est toujours à
+   droite du rond. Le rond courant (80 px, avec Ti à sa gauche) part du bord et se place par sa propre largeur.
+   Chaque étape est une grille de deux colonnes (Ti, puis le reste) et de deux rangées : le lien « Guide » est dans la rangée du
+   haut, au-dessus du rond (colonne de droite, donc aligné sur lui, Ti ou pas) ; Ti et la ligne partagent la rangée du bas. */
+.unites { display: flex; flex-direction: column; gap: 6px; margin: 22px 0; padding: 0; list-style: none; }
+.unite { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; margin-left: 8px; }
+.unite:nth-child(4n+2), .unite:nth-child(4n) { margin-left: 56px; }
+.unite:nth-child(4n+3) { margin-left: 104px; }
+.unite.courante { margin-left: 0; }
+.unite-ligne { display: flex; grid-column: 2; grid-row: 2; align-items: center; gap: 12px; min-width: 0; padding: 0 0 6px; } /* 6 px : la place du relief du rond */
+.unite > .unite-ligne:first-child { margin-top: 16px; } /* une étape sans lien « Guide » (l'unité 8) garde de l'air au-dessus de son rond */
+button.unite-ligne { font: inherit; color: inherit; text-align: left; background: none; border: 0; border-radius: var(--k-rayon-tuile); cursor: pointer; }
+.unite-rond {
+  display: flex; flex: none; align-items: center; justify-content: center; width: 66px; height: 66px;
+  color: var(--k-id-sur); background: var(--k-id); border-radius: 50%; box-shadow: 0 6px 0 var(--k-id-relief);
+}
+.unite.courante .unite-rond { width: 80px; height: 80px; box-shadow: 0 6px 0 var(--k-id-relief), 0 0 0 8px var(--k-id-doux); }
+.unite.fermee .unite-rond { color: var(--k-verrou-icone); background: var(--k-verrou); box-shadow: 0 6px 0 var(--k-verrou-relief); }
+.unite.libre .unite-rond { color: var(--k-id-texte); background: var(--k-id-doux); box-shadow: 0 6px 0 var(--k-id-bord); } /* accessible par « Tout ouvrir », pas conseillée : la mandarine douce, ni le cadenas ni l'orange de la courante */
+.unite-ti { display: flex; grid-column: 1; grid-row: 2; margin-right: 6px; }
+/* Le lien « Guide » d'une étape : sans fond ni trait, le livre et le mot en --k-id-texte (4,5:1 sur le fond du chemin, clair et
+   sombre), sur une cible de 44 px de haut au moins. Sur une étape fermée il reste de cette couleur : seul le rond est grisé. */
+.unite-guide {
+  display: inline-flex; grid-column: 2; grid-row: 1; align-items: center; justify-self: start; gap: 6px;
+  min-width: var(--k-tactile); min-height: var(--k-tactile); padding: 0;
+  font: 900 16px/1 var(--k-police); color: var(--k-id-texte); background: none; border: 0; border-radius: var(--k-rayon-tuile); cursor: pointer;
+}
+.unite-guide:focus-visible { outline: 2px solid var(--k-id); outline-offset: 2px; }
+.unite-etiquette { display: grid; flex: 1; gap: 6px; min-width: 0; }
+.unite-titre { font: 900 19px/1.2 var(--k-police); color: var(--k-texte); overflow-wrap: anywhere; }
+/* À 320, « commandements » entier, même sur l'étape en cours, entre Ti et son rond : lettres, Ti et rond un cran plus petits. */
+@media (max-width: 359px) {
+  .unite-titre { font-size: 17px; }
+  .unite-ti { margin-right: 0; }
+  .unite-ti svg { width: 64px; height: auto; }
+  .unite.courante .unite-rond { width: 68px; height: 68px; }
+}
+.unite.fermee .unite-titre { color: var(--k-texte2); }
+.unite-sous-titre { margin-top: -4px; color: var(--k-texte2); font: 800 14px/1.2 var(--k-police); }
+.unite-suivi { display: flex; align-items: center; gap: 8px; }
+.unite-suivi .barre { flex: 1; }
+.unite-compte { font: 800 14px/1 var(--k-police); color: var(--k-texte2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.unite-raison { grid-column: 1 / -1; grid-row: 3; margin: 2px 0 8px; font: 800 15px/1.4 var(--k-police); color: var(--k-texte2); }
+.cadenas { display: inline-flex; }
+.cadenas svg { width: 30px; height: 30px; }
+.barre { display: block; height: 8px; overflow: hidden; background: var(--k-trait); border-radius: 4px; }
+.barre-rempli { display: block; width: 100%; height: 100%; background: var(--k-id); border-radius: 4px; transform: scaleX(0); transform-origin: left center; transition: transform .2s; }
+
+/* Sous le chemin : « Réviser » et « Mes points faibles » sont des tuiles pleine largeur ; « Rien de fragile » et
+   « J'étais au cours » des cartes (2 px de trait, relief de 5 px en bas). */
+.actions { display: grid; gap: 10px; margin: 0 0 16px; }
+.actions .bouton { width: 100%; }
+.rien-fragile { margin: 0; padding: 12px 16px; color: var(--k-texte2); border: 2px solid var(--k-trait); border-bottom-width: 5px; border-radius: var(--k-rayon-tuile); }
+/* #accueil > : la fin de leçon a aussi un rond .cours (la semaine de Fin2), qui ne doit pas devenir une carte. */
+#accueil > .cours { margin-bottom: 12px; padding: 16px; border: 2px solid var(--k-trait); border-bottom-width: 5px; border-radius: var(--k-rayon-carte); }
+.serie { margin: 0 0 12px; font-weight: 800; }
+#accueil > .cours > .bouton { width: 100%; }
+.cours-choix { display: flex; gap: 8px; margin-top: 8px; }
+.cours-choix .bouton { flex: 1; }
+.acc-lexique {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 0 16px;
+  color: var(--k-texte); font: var(--k-t-courant); text-decoration: none; border: 2px solid var(--k-trait); border-radius: 16px;
+}
+.acc-lexique:focus-visible { outline: 2px solid var(--k-id); outline-offset: 2px; }
+.acc-lexique svg { color: var(--k-texte2); }
+.carte-perte { margin: 8px 0 0; padding: 12px 14px; font-size: 16px; color: var(--k-texte2); background: var(--k-fond); border: 1px solid var(--k-trait); border-radius: 12px; }
+
+/* Le guide d'unité (lot guide, d'après E2-Guide), ouvert par le lien « Guide » de chaque étape. */
+
+/* La feuille : un <dialog> modal posé en bas, qui laisse voir le haut du chemin (118 px, comme la maquette) ; l'en-tête reste en place, le contenu défile dessous. Pendant qu'elle est ouverte, la page derrière ne défile pas.
+   Le voile est --k-voile : un navigateur trop ancien pour hériter des variables jusqu'au ::backdrop n'en montre pas, la feuille marche quand même. */
+.guide-feuille[open] {
+  display: flex; flex-direction: column;
+  width: 100%; max-width: 40rem; margin: auto auto 0; padding: 0; overflow: hidden;
+  max-height: calc(100vh - 118px); max-height: calc(100dvh - 118px);
+  color: var(--k-texte); background: var(--k-fond); border: 0; border-radius: var(--k-rayon-carte) var(--k-rayon-carte) 0 0;
+}
+.guide-feuille::backdrop { background: var(--k-voile); }
+.guide-feuille[open]::before { content: ""; flex: none; align-self: center; width: 40px; height: 5px; margin-top: 10px; background: var(--k-trait); border-radius: 3px; }
+body:has(.guide-feuille[open]) { overflow: hidden; }
+
+.guide-entete { display: flex; flex: none; align-items: flex-start; gap: 12px; padding: 12px 20px 0; }
+.guide-titres { display: grid; flex: 1; gap: 2px; min-width: 0; }
+.guide-rang { margin: 0; font: var(--k-t-etiquette); letter-spacing: .06em; text-transform: uppercase; color: var(--k-id-texte); }
+.guide-feuille .guide-titre { margin: 0; font: 900 29px/1.15 var(--k-police); color: var(--k-texte); overflow-wrap: anywhere; }
+@media (max-width: 359px) { .guide-feuille .guide-titre { font-size: 27px; } } /* « commandements, » entier à 320 */
+/* La croix de la relecture : 44 px de zone, un peu tirée vers le bord. */
+.guide-croix {
+  display: inline-flex; flex: none; align-items: center; justify-content: center;
+  width: var(--k-tactile); height: var(--k-tactile); margin-right: -8px; padding: 0;
+  color: var(--k-texte2); background: var(--k-surface); border: 0; border-radius: 50%; cursor: pointer;
+}
+.guide-croix:focus-visible { outline: 2px solid var(--k-id); outline-offset: 2px; }
+
+/* Le contenu respecte lui-même la zone sûre en bas : rien d'autre sous lui. */
+.guide-defile { flex: 1 1 auto; min-height: 0; padding: 0 20px calc(24px + env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; }
+.guide-bloc { margin-top: 22px; }
+.guide-bloc-titre { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font: 900 22px/1.2 var(--k-police); color: var(--k-texte); }
+.guide-icone { display: inline-flex; flex: none; color: var(--k-id-texte); }
+.guide-astuces, .guide-faits, .guide-jury, .guide-phrases { margin: 0; padding: 0; list-style: none; }
+.guide-astuces, .guide-faits, .guide-jury { display: grid; gap: 10px; }
+.guide-astuces li, .guide-faits li, .guide-jury li { position: relative; padding-left: 18px; font: var(--k-t-courant); color: var(--k-texte2); }
+.guide-astuces li::before, .guide-faits li::before, .guide-jury li::before { content: ""; position: absolute; left: 0; top: .55em; width: 8px; height: 8px; background: var(--k-id-bord); border-radius: 50%; }
+.guide-phrase { display: grid; gap: 2px; padding: 8px 0; }
+.guide-nom { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; font: 900 21px/1.2 var(--k-police); color: var(--k-texte); overflow-wrap: anywhere; }
+.guide-ko { font: 800 17px/1.2 var(--k-police); color: var(--k-texte2); }
+.guide-fr { font: var(--k-t-courant); color: var(--k-texte2); }
+/* Le lien vers le poomsae a l'habit du lien Lexique (.acc-lexique) ; ici seulement la place qui lui manque. */
+.guide-lien { margin-top: 22px; }
+
+.lecon-tete { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.lecon-tete .barre { flex: 1; }
+.lecon-compte { font: 800 14px/1 var(--k-police); color: var(--k-texte2); font-variant-numeric: tabular-nums; }
+/* « Quitter » est une croix : 44 px de zone tactile, un peu tirée vers le bord pour que le trait s'aligne sur la page. */
+.lecon-croix {
+  display: inline-flex; flex: none; align-items: center; justify-content: center;
+  width: var(--k-tactile); height: var(--k-tactile); margin-left: -10px; padding: 0;
+  color: var(--k-texte2); background: none; border: 0; border-radius: var(--k-rayon-tuile); cursor: pointer;
+}
+/* Les étiquettes (13 px, 900, capitales posées par le CSS : le texte du DOM garde sa casse). */
+.etiquette { display: inline-block; margin: 0 0 10px; padding: 6px 10px; font: var(--k-t-etiquette); letter-spacing: .06em; text-transform: uppercase; border-radius: 8px; }
+.etiquette.nouveau { color: var(--k-nouveau-texte); background: var(--k-nouveau-fond); }
+.etiquette.rattrapage { color: var(--k-revoir-texte); background: var(--k-revoir-fond); }
+.ecran h2.consigne { margin: 0 0 12px; font: 900 24px/1.25 var(--k-police); color: var(--k-texte); }
+/* La carte du mot, Ti à sa gauche (un exercice de geste cache les deux). */
+.lecon-mot { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.lecon-ti { display: flex; flex: none; }
+.carte-mot { flex: 1; min-width: 0; padding: 14px 18px; background: var(--k-fond); border: 2px solid var(--k-trait); border-radius: var(--k-rayon-carte); }
+.question { margin: 0; font: var(--k-t-mot); overflow-wrap: anywhere; }
+.question-hangeul { margin: 4px 0 0; font: 800 19px/1.3 var(--k-police); color: var(--k-texte2); }
+.question-hangeul:empty { display: none; }
+.choix { display: grid; gap: 10px; }
+.reponse {
+  min-height: 56px; padding: 12px 16px; font: inherit; font-weight: 900; color: var(--k-texte); text-align: left;
+  background: var(--k-fond); border: 2px solid var(--k-trait); border-bottom-width: 5px;
+  border-radius: var(--k-rayon-tuile); cursor: pointer;
+}
+.reponse:disabled { cursor: default; }
+.reponse.juste { color: var(--k-juste-texte); background: var(--k-juste-doux); border-color: var(--k-juste); }
+.reponse.faux { color: var(--k-faux-texte); background: var(--k-faux-doux); border-color: var(--k-faux); }
+.reponse.reponse-mot { font: var(--k-t-courant); font-weight: 900; text-align: center; }
+
+/* Lot O2, la leçon à voix haute : la réponse est une carte ; les trois notes restent neutres (ni rouge, réservé à la droite, ni bleu, réservé à la gauche), la note choisie est « enfoncée » et mandarine. */
+.oral-reponse { margin: 0 0 6px; padding: 14px 18px; font: var(--k-t-mot); text-align: center; background: var(--k-fond); border: 2px solid var(--k-trait); border-radius: var(--k-rayon-carte); overflow-wrap: anywhere; }
+.oral-hangeul { display: block; margin-top: 4px; font: 800 19px/1.3 var(--k-police); color: var(--k-texte2); }
+/* v24 : au-delà de 40 caractères (session.js, marquerSiLongue), les boutons de réponse restent à l'écran. */
+.question.longue, .oral-reponse.longue { font-size: 26px; line-height: 1.15; }
+@media (max-width: 359px), (max-height: 820px) { .question.longue, .oral-reponse.longue { font-size: 22px; } }
+.reponse.reponse-note { text-align: center; font: var(--k-t-courant); font-weight: 900; }
+.reponse-note[aria-pressed="true"] { color: var(--k-id-texte); background: var(--k-id-doux); border-color: var(--k-id); border-width: 2px; }
+
+/* Le bandeau de correction (KIT §5) : collé en bas de l'écran, de la largeur de la page (40 rem au plus),
+   vert doux si juste, framboise doux si faux. Il porte sa propre hauteur : lecon.js la réserve en bas de
+   #lecon pour qu'aucune tuile ne reste dessous. Aucune animation. */
+.correction {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 9;
+  max-width: 40rem; margin: 0 auto;
+  display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; column-gap: 12px; align-items: center;
+  padding: 20px 20px calc(30px + env(safe-area-inset-bottom));
+}
+@media (max-width: 359px) { .correction { column-gap: 8px; } } /* « Pas tout à fait » tient sur une ligne à 320 */
+.correction.juste { color: var(--k-juste-texte); background: var(--k-juste-doux); }
+.correction.faux { color: var(--k-faux-texte); background: var(--k-faux-doux); }
+.correction-pastille { grid-column: 1; grid-row: 1 / span 4; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: var(--k-fond); border-radius: 50%; }
+.correction.juste .pastille-croix, .correction.faux .pastille-coche { display: none; }
+.correction-titre { grid-column: 2; grid-row: 1; margin: 0; font: var(--k-t-titre); }
+.correction-detail { grid-column: 2 / -1; grid-row: 5; margin: 2px 0 0; font: var(--k-t-courant); overflow-wrap: anywhere; }
+.correction-detail:empty { display: none; }
+#lecon-continuer { grid-column: 1 / -1; grid-row: 6; width: 100%; margin-top: 16px; text-transform: uppercase; letter-spacing: .04em; }
+#lecon-correction.juste #lecon-continuer { color: var(--k-juste-sur); background: var(--k-juste); box-shadow: 0 var(--k-relief) 0 var(--k-juste-relief); }
+#lecon-correction.faux #lecon-continuer { color: var(--k-faux-sur); background: var(--k-faux); box-shadow: 0 var(--k-relief) 0 var(--k-faux-relief); }
+#lecon-correction #lecon-continuer:active:not(:disabled) { box-shadow: none; }
+
+/* ---------------------------------------------------------------------------
+   Les gestes dans une leçon (lot K19b, refaits au lot R5 sur E2-G1 et E2-G3). Le
+   bonhomme est dessiné par les mêmes fonctions que l'écran du poomsae : ses règles
+   de dessin sont écrites une seule fois, plus haut, sous :is(#poomsae, #lecon) svg.
+   Zones de toucher de 44 px au moins. Le bleu et le rouge ne servent qu'au mot de côté
+   des noms (.cote-gauche et .cote-droite).
+   --------------------------------------------------------------------------- */
+
+.geste-question { margin: 0 0 16px; }
+/* Carré : l'image de l'élève et le dessin en bâtons qui la remplace prennent la même place. */
+.geste-image { display: block; aspect-ratio: 1; background: var(--k-tapis); border-radius: 10px; overflow: hidden; }
+.geste-image svg, .geste-image img { display: block; width: 100%; height: 100%; }
+.deux-dessins { display: flex; width: 100%; height: 100%; } /* les 14 et 16 en bâtons : coup de pied, puis coup de poing */
+.deux-dessins > svg { flex: 1; min-width: 0; }
+/* En images : les deux élèves entiers sur tous les écrans, les pieds au sol des images voisines. */
+img[data-poses] { object-fit: contain !important; object-position: 50% 100% !important; }
+/* La toile 3D (ecrans/figure.js) se pose par-dessus ce que le cadre montrait, qui part une fois l'élève peint. */
+.geste-cadre { position: relative; }
+.geste-cadre canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Un coup de pied qui recommence : l'élève s'efface puis revient dans sa garde (ecrans/gestes.js pose --fondu). */
+.geste-cadre > :is(canvas, svg) { opacity: var(--fondu, 1); }
+/* Le cadre posé sur le tapis (G1 et G2) : carré de 220 px, rayon 20 px, sans bordure, centré. */
+.geste-cadre { width: 220px; max-width: 100%; border-radius: var(--k-rayon-carte); }
+.geste-question > .geste-cadre { margin: 0 auto 12px; }
+/* G1 : le cadre et, dans son coin haut droit, « Rejouer » (44 px de zone tactile, un rond de 32 px dessiné par l'icône). */
+.geste-tapis { position: relative; width: 220px; max-width: 100%; margin: 0 auto 20px; }
+.geste-rejouer {
+  position: absolute; top: 4px; right: 4px; display: grid; place-items: center;
+  width: var(--k-tactile); height: var(--k-tactile); padding: 0;
+  color: var(--k-texte2); background: none; border: 0; border-radius: 50%; cursor: pointer;
+}
+.geste-rejouer svg { box-sizing: content-box; width: 20px; height: 20px; padding: 6px; background: var(--k-fond); border-radius: 50%; }
+
+.cote-gauche { color: var(--k-gauche); }
+.cote-droite { color: var(--k-droite); }
+/* Le rouge de « droite » sur le fond framboise d'une tuile fausse n'atteint que 4,38:1 en clair : on le tire de 25 % vers la
+   couleur du texte (plus sombre en clair, plus clair en sombre) pour passer 4,5:1 sans changer de teinte. */
+.reponse.faux .cote-droite { color: color-mix(in srgb, var(--k-droite) 75%, var(--k-texte)); }
+.geste-fftda-grand { margin: 0; font: var(--k-t-titre); overflow-wrap: anywhere; }
+.geste-fr { display: block; color: var(--k-texte2); font: 800 15px/1.3 var(--k-police); }
+p.geste-fr { margin: 4px 0 0; }
+.reponse.juste .geste-fr { color: var(--k-juste-texte); }
+.reponse.faux .geste-fr { color: var(--k-faux-texte); }
+.reponse.reponse-geste { text-align: center; }
+.reponse .geste-fftda { display: block; font-weight: 900; }
+
+/* G2 et G4 : les images en grille 2 x 2 (trois images : la troisième est centrée sous les deux autres). */
+.choix.choix-images { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.choix.choix-images > :last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 5px); }
+.reponse.reponse-image { min-width: 44px; min-height: 44px; padding: 8px; }
+.choix-images .reponse-image.juste { box-shadow: 0 0 0 2px var(--k-juste); }
+.choix-images .reponse-image.faux { box-shadow: 0 0 0 2px var(--k-faux); }
+
+/* G3 : quatre places en colonne (un rond numéroté à gauche, la case à droite), la réserve dessous en 2 x 2.
+   Une case vide est en pointillés ; une tuile rangée ou dans la réserve montre l'image en vignette et son nom. */
+.geste-rang { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 6px; }
+.geste-place { display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; gap: 12px; min-width: 0; }
+.geste-numero { display: grid; place-items: center; width: 34px; height: 34px; font: 900 15px/1 var(--k-police); color: var(--k-texte2); font-variant-numeric: tabular-nums; background: var(--k-surface); border-radius: 50%; }
+.geste-case { min-width: 0; min-height: 63px; border-radius: var(--k-rayon-tuile); }
+.geste-case:empty { background: var(--k-surface); border: 2px dashed var(--k-trait); }
+.choix.choix-ordre { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: -2px; row-gap: 6px; } /* à 14 px de la case 4, plus que ses rangées */
+.reponse.reponse-ordre { display: flex; align-items: center; gap: 10px; width: 100%; height: 100%; min-height: 63px; padding: 0 10px 0 6px; font: 900 15px/1.2 var(--k-police); text-align: left; overflow-wrap: anywhere; }
+/* La vignette fait 48 sur 64 points (v22) : l'image carrée de l'élève y perd ses côtés, vides. Elle a sa propre marge : la
+   tuile n'en ajoute pas en haut ni en bas, et les rangées se serrent, pour que « Vérifier » se voie sans défiler. */
+.reponse-ordre .geste-image { flex: none; width: 48px; height: 64px; background: none; } /* l'élève posé sur la tuile, verte ou rose comprise */
+.reponse-ordre .geste-image img { object-fit: cover; }
+/* Aux 14 et 16, deux élèves dans l'image : la tuile la montre entière, un peu plus large. */
+.reponse-ordre .geste-image:has(img[data-poses], .deux-dessins) { width: 64px; }
+/* Petit écran : à côté de 64 px d'image, « Tchagui » se coupait. Dans la réserve, les deux poses passent au-dessus. */
+@media (max-width: 373px) { .choix-ordre .reponse.reponse-ordre:has(img[data-poses], .deux-dessins) { flex-direction: column; justify-content: center; gap: 0; padding: 4px; text-align: center; } }
+/* Un nom long ne colle pas au bord de la tuile ; un nom court reste sous la hauteur de la vignette. */
+.reponse-ordre .geste-nom { padding: 4px 0; }
+#lecon-verifier { width: 100%; margin-top: 12px; }
+
+
+/* ---------------------------------------------------------------------------
+   La fin de leçon en deux panneaux (lot R6, d'après E2-Fin1 et E2-Fin2). Fin1 : Ti, le titre, deux
+   cartes à relief (précision en vert, temps), la phrase du score et la liste des éléments montés.
+   Fin2 : la flamme, la série en très grand chiffre (KIT §4), la semaine du lundi au dimanche. En bas,
+   les points de pagination et le seul « Continuer » visible, collé au bas de l'écran. Aucune animation
+   propre à ce bloc (celle de Ti est neutralisée plus bas).
+   --------------------------------------------------------------------------- */
+
+#fin { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; } /* R7b : plus d'en-tête visible à retrancher */
+.fin-panneau { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; text-align: center; }
+.fin-ti { display: flex; }
+/* Exception voulue à « titres en --k-texte » (choix de Corentin, 27/10) : « Leçon finie ! » garde sa couleur mandarine d'avant le lot. */
+#fin-titre { margin: 12px 0 0; font: 900 29px/1.1 var(--k-police); color: var(--k-id-texte); }
+.fin-sous-titre { margin: 6px 0 0; font: 800 16px/1.35 var(--k-police); color: var(--k-texte2); }
+.fin-cartes { width: 100%; margin-top: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.fin-carte { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 0 10px; border: 2px solid var(--k-trait); border-bottom-width: 5px; border-radius: var(--k-rayon-tuile); }
+.fin-carte.juste { border-color: var(--k-juste); }
+.fin-etiquette { margin: 0; font: var(--k-t-etiquette); letter-spacing: .06em; text-transform: uppercase; color: var(--k-texte2); white-space: nowrap; }
+.fin-valeur { margin: 0; display: flex; align-items: center; gap: 4px; font: var(--k-t-titre); color: var(--k-texte); white-space: nowrap; }
+.fin-carte.juste .fin-valeur { color: var(--k-juste-texte); }
+.fin-pastille-fond { fill: var(--k-juste); }
+.fin-pastille-coche { fill: none; stroke: var(--k-juste-sur); }
+.fin-chrono circle, .fin-chrono path { fill: none; stroke: var(--k-texte2); }
+#fin-score { margin: 20px 0 0; font: var(--k-t-courant); color: var(--k-texte2); }
+.montes-titre { margin: 16px 0 4px; color: var(--k-texte2); font-weight: 900; }
+.montes { margin: 0 0 16px; padding-left: 1.25rem; text-align: left; }
+
+.fin-flamme-corps { fill: var(--k-id); }
+.fin-flamme-coeur { fill: var(--k-id-bord); }
+.fin-serie-titre:focus { outline: none; }
+#fin-serie-chiffre { margin: 0; font: 900 130px/1 var(--k-police); color: var(--k-id-texte); }
+#fin-serie-mot { margin: 4px 0 0; font: 900 17px/1.2 var(--k-police); color: var(--k-id-texte); }
+.fin-semaine-carte { width: 100%; margin-top: 30px; padding: 14px 10px; border: 2px solid var(--k-trait); border-radius: var(--k-rayon-carte); }
+.fin-semaine { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.fin-jour { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.fin-initiale { font: var(--k-t-etiquette); letter-spacing: .06em; color: var(--k-texte2); }
+.fin-jour.aujourdhui .fin-initiale { color: var(--k-id-texte); }
+.fin-rond { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; background: var(--k-surface); border: 2px solid var(--k-trait); border-radius: 50%; }
+.fin-rond.lecon, .fin-rond.cours { background: var(--k-id); border-color: var(--k-id); }
+.fin-rond.aujourdhui { box-shadow: 0 0 0 4px var(--k-id-doux); }
+.fin-coche { fill: none; stroke: var(--k-id-sur); }
+.fin-dojang { fill: var(--k-id-sur); }
+.fin-dojang path { stroke: var(--k-id-sur); }
+.fin-cours { margin: 14px 0 0; padding-top: 12px; display: flex; align-items: center; justify-content: center; gap: 8px; border-top: 2px solid var(--k-surface); font: var(--k-t-courant); color: var(--k-texte2); }
+.fin-cours-pastille { display: flex; flex: none; align-items: center; justify-content: center; width: 24px; height: 24px; background: var(--k-id); border-radius: 50%; }
+.fin-cours-pastille svg { width: 16px; height: 16px; }
+.fin-note { margin: 22px 0 0; font: var(--k-t-courant); color: var(--k-texte2); }
+#fin-serie { margin: 8px 0 0; font: 800 15px/1.35 var(--k-police); color: var(--k-texte2); }
+/* v25 : la phrase de Fin2 peut faire trois lignes. Sous 650 points de haut, on resserre pour qu'elle se lise sans défiler
+   (lot protections : la phrase d'une leçon commencée hier en ajoute une, elle débordait de 10 points à 600). */
+@media (max-height: 649px) {
+  #fin-2 .fin-flamme { width: 64px; height: 64px; }
+  #fin-serie-chiffre { font-size: 96px; }
+  #fin-2 .fin-semaine-carte { margin-top: 14px; }
+  #fin-2 .fin-note { margin-top: 10px; }
+  #fin-points { padding-bottom: 8px; }
+}
+
+.fin-pied { position: sticky; bottom: 0; z-index: 1; padding: 12px 0 calc(14px + env(safe-area-inset-bottom)); background: var(--k-page); }
+.fin-points { display: flex; justify-content: center; gap: 8px; padding-bottom: 20px; }
+.fin-point { width: 8px; height: 8px; background: var(--k-trait); border-radius: 4px; }
+.fin-point.courant { width: 22px; background: var(--k-id); }
+.fin-pied .bouton { width: 100%; text-transform: uppercase; letter-spacing: .04em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .barre-rempli, .bouton.principal { transition: none; }
+}
+
+/* ---------------------------------------------------------------------------
+   Écrans #lexique, #sources et #reglages (lot K9, refaits au lot R8 d'après E2-Lexique et E2-Moi).
+   Une tête commune (un chevron de retour de 44 px, puis le titre en 24 px 900), des étiquettes de
+   groupe en capitales (posées par le CSS : le texte du DOM garde sa casse), des cartes à 20 px avec
+   un trait de 2 px et 5 px en bas. Le code de sauvegarde, long et sans espace, se coupe où il veut
+   plutôt que de faire défiler la page.
+   --------------------------------------------------------------------------- */
+
+/* Le chevron est tiré de 10 px vers le bord pour que son trait s'aligne sur la page (même geste que la croix de la leçon). */
+.tete-service { display: flex; align-items: center; gap: 4px; margin-bottom: 12px; }
+.tete-service h2 { margin: 0; font: 900 29px/1.1 var(--k-police); color: var(--k-texte); }
+.lien-retour { margin: 0; }
+.lien-retour a {
+  display: flex; align-items: center; justify-content: center;
+  width: var(--k-tactile); height: var(--k-tactile); margin-left: -10px;
+  color: var(--k-texte2); border-radius: var(--k-rayon-tuile);
+}
+.lien-retour a:focus-visible { outline: 2px solid var(--k-id); outline-offset: 2px; }
+
+.lex-sous-titre { flex-basis: 100%; margin: 0; color: var(--k-texte2); font: 800 15px/1.3 var(--k-police); }
+#sources h3, .reglage h3 { margin: 24px 0 8px; font: 900 16px/1 var(--k-police); letter-spacing: .06em; text-transform: uppercase; color: var(--k-texte); }
+
+/* Les menus déroulants du Lexique et de « Prêt pour l'examen » (v9) : un <details> natif par catégorie, fermé à l'ouverture. Le summary est une
+   ligne en relief (le habit des boutons : trait de 2 px, 5 px en bas), le titre et son nombre à gauche, le chevron à droite. Le marqueur
+   natif est masqué (list-style, puis ::-webkit-details-marker pour Safari, qui sinon en dessine deux). Le chevron est une équerre de
+   bordure qui tourne à l'ouverture ; en mouvement réduit elle change d'état sans tourner doucement. */
+.menu { margin-bottom: 10px; }
+.menu-resume {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  box-sizing: border-box; min-height: 52px; padding: 8px 16px; list-style: none; cursor: pointer;
+  background: var(--k-fond); border: 2px solid var(--k-trait); border-bottom-width: 5px; border-radius: var(--k-rayon-tuile);
+}
+.menu-resume::-webkit-details-marker { display: none; }
+.menu-resume::after {
+  content: ""; flex: none; width: 9px; height: 9px; margin: -4px 4px 0 0;
+  border-right: 3px solid var(--k-texte2); border-bottom: 3px solid var(--k-texte2); border-radius: 2px;
+  transform: rotate(45deg); transition: transform .18s ease;
+}
+.menu[open] > .menu-resume::after { margin: 4px 4px 0 0; transform: rotate(225deg); }
+.menu-resume:focus-visible { outline: 2px solid var(--k-id); outline-offset: 2px; }
+.menu-texte { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; min-width: 0; }
+.menu-texte h3 { margin: 0; font: 900 16px/1.25 var(--k-police); letter-spacing: .06em; text-transform: uppercase; color: var(--k-texte); overflow-wrap: anywhere; }
+.menu-nombre { font: 800 15px/1.25 var(--k-police); color: var(--k-texte2); }
+.menu-resume + * { margin-top: 10px; }
+.menu .lex-liste { padding: 0 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .menu-resume::after { transition: none; }
+}
+
+.reglage { margin-bottom: 12px; padding: 4px 16px 16px; background: var(--k-fond); border: 2px solid var(--k-trait); border-bottom-width: 5px; border-radius: var(--k-rayon-carte); }
+.reglage h3 { margin-top: 12px; }
+.reglage p { margin: 0 0 8px; }
+.reglage-aide { display: block; margin: 0 0 8px; color: var(--k-texte2); font: 800 15px/1.4 var(--k-police); }
+.rythme + .reglage-aide { margin-top: 8px; }
+/* « Code pour l'ancienne app » : 8 points de vide sous le relief de « Copier mon code », et son aide à la même distance. */
+#reg-ancienne { margin-top: calc(var(--k-relief) + 8px); }
+#reg-ancienne + .reglage-aide { margin-top: 8px; }
+/* « Tout ouvrir » : le titre à gauche, l'interrupteur à droite (cible de 60 x 44 px, la piste dessinée de 52 x 32 px dedans). */
+.reglage-ligne { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.reglage-ligne h3 { margin-bottom: 4px; }
+.interrupteur { position: relative; flex: none; width: 60px; height: var(--k-tactile); padding: 0; background: none; border: 0; border-radius: 22px; cursor: pointer; }
+.interrupteur::before {
+  content: ""; position: absolute; top: 6px; left: 4px; box-sizing: border-box; width: 52px; height: 32px;
+  background: var(--k-verrou); border: 2px solid var(--k-trait); border-radius: 16px; transition: background-color .15s ease, border-color .15s ease;
+}
+.interrupteur::after {
+  content: ""; position: absolute; top: 12px; left: 10px; width: 20px; height: 20px;
+  background: var(--k-verrou-icone); border-radius: 50%; transition: transform .15s ease, background-color .15s ease;
+}
+.interrupteur[aria-checked="true"]::before { background: var(--k-id); border-color: var(--k-id-relief); }
+.interrupteur[aria-checked="true"]::after { background: var(--k-id-sur); transform: translateX(20px); }
+.interrupteur:focus-visible { outline: 2px solid var(--k-id); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .interrupteur::before, .interrupteur::after { transition: none; }
+}
+.reglage-retour { margin: 8px 0 0; font-weight: 900; }
+.reglage-retour:empty { margin: 0; }
+.reglage .bouton { width: 100%; }
+.zone-code {
+  display: block; width: 100%; margin: 0 0 8px; padding: 10px 12px;
+  font: .8rem/1.4 ui-monospace, "SF Mono", Consolas, monospace; overflow-wrap: anywhere; word-break: break-all;
+  color: var(--k-texte); background: var(--k-surface); border: 2px solid var(--k-trait); border-radius: 14px; resize: vertical;
+}
+.zone-code:focus-visible { outline: 2px solid var(--k-id); outline-offset: 2px; }
+.reglage .cours-choix { margin-top: 8px; }
+#reg-revenir-ouvrir, #reg-retour { margin-top: 12px; }
+/* 10 points d'air entre un bouton et le message qu'il fait apparaître. */
+#reg-ici, .reglage .reglage-retour:not(:empty) { margin-top: 10px; }
+/* Confirmer : le bouton long prend les deux tiers (deux lignes, pas trois), et celui qui ouvre le retour s'efface. */
+#reg-remplacer, #reg-revenir { flex: 2; }
+.reglage:has(#reg-confirmation:not([hidden])) #reg-revenir-ouvrir { display: none; }
+/* Sous 375 de large, côte à côte, « Remplacer ma progression » tenait sur trois lignes et « Annuler » sortait de la carte. */
+@media (max-width: 374px) { #reg-confirmation { flex-direction: column; } #reg-confirmation .bouton { flex: none; } }
+/* Le rythme : trois segments égaux collés (les traits se recouvrent de 2 px), le segment pressé en mandarine douce par-dessus. */
+.rythme { display: flex; }
+.rythme .bouton { flex: 1 1 0; width: auto; padding: 10px 2px; font-size: 16px; text-align: center; border-radius: 0; }
+.rythme .bouton + .bouton { margin-left: -2px; }
+.rythme .bouton:first-child { border-radius: var(--k-rayon-tuile) 0 0 var(--k-rayon-tuile); }
+.rythme .bouton:last-child { border-radius: 0 var(--k-rayon-tuile) var(--k-rayon-tuile) 0; }
+.rythme .bouton[aria-pressed="true"] { position: relative; color: var(--k-id-texte); background: var(--k-id-doux); border-color: var(--k-id-bord); }
+.version { margin: 12px 0 0; color: var(--k-texte2); font-size: 14px; text-align: center; }
+
+/* Lexique : pas de carte autour, des lignes séparées par un trait de 2 px. Première ligne : la graphie, le hangeul, l'étiquette de la
+   boîte ; dessous le français. Les boîtes 1 et 2 (classe fragile) sont en couleur « à revoir », les autres en gris. */
+.lex-liste { list-style: none; margin: 0; padding: 0; }
+.lex-mot { padding: 10px 0 12px; }
+.lex-mot + .lex-mot { border-top: 2px solid var(--k-surface); }
+.lex-nom { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; min-width: 0; }
+.lex-fftda { font: 900 19px/1.25 var(--k-police); overflow-wrap: anywhere; }
+.lex-ko { font: 800 19px/1.25 var(--k-police); color: var(--k-texte2); }
+.lex-fr { display: block; margin-top: 2px; font: 800 16px/1.3 var(--k-police); color: var(--k-texte2); overflow-wrap: anywhere; }
+.lex-note { grid-column: 1 / -1; margin: 6px 0 0; font: 800 15px/1.35 var(--k-police); color: var(--k-texte2); }
+.lex-boite { padding: 2px 8px; font: var(--k-t-etiquette); letter-spacing: .06em; text-transform: uppercase; color: var(--k-texte2); background: var(--k-surface); border-radius: 8px; }
+.lex-boite.fragile { color: var(--k-revoir-texte); background: var(--k-revoir-fond); }
+/* La mention de la voix, en haut du Lexique. */
+.lex-voix { margin: 0 0 12px; color: var(--k-texte); }
+/* Lot S1 : avec un son, le haut-parleur prend une colonne à droite des deux lignes du mot ; la phrase d'erreur passe dessous,
+   sur toute la largeur, et n'ajoute rien tant qu'elle est vide. */
+.lex-mot.avec-son { display: grid; grid-template-columns: minmax(0, 1fr) var(--k-tactile); column-gap: 10px; align-content: start; align-items: center; }
+.avec-son .lex-nom, .avec-son .lex-fr { grid-column: 1; }
+.avec-son .ecouter { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
+.avec-son .ecouter-erreur { grid-column: 1 / -1; }
+
+/* Le haut-parleur d'un mot (ecrans/ecouter.js) : un rond de 44 px. Pendant la lecture il passe en mandarine pleine (celle de
+   l'onglet actif, visible aussi de jour) et gagne une seconde onde ; sa taille ne change pas. */
+.ecouter {
+  display: inline-flex; flex: none; align-items: center; justify-content: center; box-sizing: border-box;
+  width: var(--k-tactile); height: var(--k-tactile); padding: 0; color: var(--k-id-texte); background: var(--k-fond);
+  border: 2px solid var(--k-trait); border-bottom-width: 4px; border-radius: 50%; cursor: pointer;
+}
+.ecouter .onde-lecture { display: none; }
+.ecouter.en-lecture { color: var(--k-id-sur); background: var(--k-id); border-color: var(--k-id-relief); }
+.ecouter.en-lecture .onde-lecture { display: inline; }
+.ecouter:focus-visible { outline: 2px solid var(--k-id); outline-offset: 2px; }
+.ecouter-erreur { margin: 0; font: 800 15px/1.35 var(--k-police); color: var(--k-revoir-texte); }
+.ecouter-erreur:not(:empty) { margin-top: 6px; }
+
+/* Lot S2 : après la réponse, le haut-parleur avec « Voix fabriquée par ordinateur » dessous. Sur un oral il est sous la carte de
+   la réponse ; dans le bandeau de correction il tient à droite du titre, la mention dessous, pour l'allonger le moins possible
+   (display: contents : ses éléments entrent dans la grille du bandeau, et ne prennent rien sur un exercice de geste). */
+.lecon-ecoute { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+.lecon-ecoute:empty { display: none; }
+.voix-courte { font: 800 13px/1.3 var(--k-police); color: var(--k-texte2); }
+#lecon-ecoute { display: contents; }
+.lecon-reponse:not(:empty) { display: grid; gap: 10px; margin-bottom: 10px; }
+#lecon-ecoute .ecouter { grid-column: 3; grid-row: 1; }
+#lecon-ecoute .voix-courte { grid-column: 2 / -1; grid-row: 2; justify-self: end; }
+#lecon-ecoute .ecouter-erreur { grid-column: 2 / -1; grid-row: 3; justify-self: end; text-align: right; color: var(--k-texte); }
+#lecon-correction:has(.ecouter) .correction-detail { margin-top: 6px; } /* la réponse ne colle pas à la mention */
+
+/* Les questions en images (ecrans/lecon_geste.js) : pour les 16 gestes du programme, l'élève au milieu et en grand, tout
+   se lit dessous dans une seule colonne. Tout ce qui suit ne vaut que sur #lecon[data-images] (le type de la question) ;
+   data-vu : la réponse est donnée. Les autres exercices de la leçon ne changent pas. --h : la hauteur de l'élève ; --v :
+   celle d'une image parmi les quatre. */
+#lecon[data-images] {
+  --bas: max(16px, env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; padding: 10px 0 var(--bas);
+  --h: clamp(190px, calc(100vh - 426px - var(--bas)), 350px);
+  --v: clamp(104px, calc((100vh - 356px - var(--bas)) / 2), 200px);
+}
+#lecon[data-images="O1"] { --h: clamp(190px, calc(100vh - 443px - var(--bas)), 350px); }
+#lecon[data-images="V2"] { --h: clamp(210px, calc(100vh - 506px - var(--bas)), 350px); }
+/* Un repli sur deux lignes ne marche pas dans une variable (hauteur 0) : dvh a son bloc. */
+@supports (height: 100dvh) {
+  #lecon[data-images] { --h: clamp(190px, calc(100dvh - 426px - var(--bas)), 350px); --v: clamp(104px, calc((100dvh - 356px - var(--bas)) / 2), 200px); }
+  #lecon[data-images="O1"] { --h: clamp(190px, calc(100dvh - 443px - var(--bas)), 350px); }
+  #lecon[data-images="V2"] { --h: clamp(210px, calc(100dvh - 506px - var(--bas)), 350px); }
+}
+/* Téléphone couché ou écran très bas : le plancher de l'élève descend, « Voir la réponse » reste entier sans défiler. */
+@media (max-height: 499px) {
+  #lecon[data-images], #lecon[data-images="V2"] { --h: clamp(96px, calc(100vh - 270px - var(--bas)), 350px); }
+  #lecon[data-images="O1"] { --h: clamp(96px, calc(100vh - 286px - var(--bas)), 350px); }
+}
+#lecon[data-images] .lecon-tete { margin-bottom: 8px; }
+#lecon[data-images] h2.consigne { margin: 0; font-size: 26px; line-height: 1.15; }
+.lecon-sous { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 26px; margin: 0 0 8px; font: 800 17px/1.3 var(--k-police); color: var(--k-texte2); }
+.lecon-sous .etiquette { flex: none; margin: 0; font-size: 13px; }
+/* Écrans étroits : « Choisis son nom en coréen » et son étiquette restent sur la même ligne. */
+@media (max-width: 379px) { .lecon-sous { gap: 6px; } }
+@media (max-width: 339px) { .lecon-sous { font-size: 15px; } .lecon-sous .etiquette { padding-inline: 6px; font-size: 11px; letter-spacing: 0; } }
+
+/* L'élève : le ciel et le rond des carrés du Lexique, entier, rien devant ; même place et même taille avant et après. */
+.lecon-figure { display: grid; gap: 10px; }
+.lecon-scene { position: relative; overflow: hidden; height: var(--h); border-radius: var(--k-rayon-carte); background: radial-gradient(circle at 50% 52%, var(--k-rond) 0 calc(var(--h) * .44), var(--k-ciel) calc(var(--h) * .44 + .7px)); }
+.lecon-scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.lecon-mystere { position: absolute; inset: 0; display: grid; place-items: center; font: 900 calc(var(--h) * .62)/1 var(--k-police); color: var(--k-texte); }
+.lecon-court { margin: 0; font: 900 24px/1.15 var(--k-police); text-align: center; text-wrap: balance; }
+#lecon[data-images] .lecon-reponse:not(:empty) { margin: 8px 0 0; }
+
+/* Les cartes blanches : la réponse d'O2 (nom, hangeul, haut-parleur, définition), et celle d'O1 (mots courts, définition).
+   La boîte qui prend le focus est à côté du haut-parleur, qui est posé en haut à droite, par-dessus elle. */
+#lecon[data-images] :is(.lecon-fiche, .lecon-sens) { margin: 0; padding: 8px 14px 10px; background: var(--k-fond); border: 2px solid var(--k-trait); border-radius: var(--k-rayon-carte); }
+.lecon-fiche { display: grid; grid-template-columns: minmax(0, 1fr); }
+/* « Voix fabriquée par ordinateur » se cale en face du hangeul, même quand le nom prend deux lignes : la boîte du focus
+   reprend les lignes de la carte (subgrid), le haut-parleur couvre les deux premières, à côté d'elle. */
+.lecon-fiche > .oral-reponse { grid-area: 1 / 1 / 5 / 2; display: grid; grid-template-rows: subgrid; }
+.lecon-fiche > .lecon-ecoute { grid-area: 1 / 1 / 3 / 2; }
+.lecon-fiche > .ecouter-erreur { grid-row: 5; }
+/* Sans subgrid (avant Safari 16) : le haut-parleur et sa mention passent sous la définition, rien ne se recouvre. */
+@supports not (grid-template-rows: subgrid) { #lecon[data-images] .lecon-fiche { display: block; } }
+#lecon[data-images] .lecon-nom { margin: 0; padding: 0; font: inherit; text-align: left; background: none; border: 0; border-radius: 0; }
+#lecon[data-images] .lecon-sens { font: inherit; text-align: left; }
+#lecon[data-images] .oral-reponse:focus-visible { outline: 2px solid var(--k-id); outline-offset: 2px; }
+#lecon[data-images] .lecon-nom:focus-visible { border-radius: 8px; }
+.lecon-fftda { display: flex; align-items: center; min-height: 44px; margin: 0; padding-right: 54px; font: 900 28px/1.1 var(--k-police); text-wrap: balance; }
+.lecon-ko { margin: 0; min-height: 23px; font: 800 19px/1.2 var(--k-police); color: var(--k-texte2); }
+.lecon-def { margin: 0; font: 800 17px/1.35 var(--k-police); }
+.lecon-nom .lecon-def { margin-top: 4px; }
+.lecon-sens .lecon-court { margin-bottom: 2px; text-align: left; }
+#lecon[data-images] :is(.lecon-fiche, .carte-mot) > .lecon-ecoute { align-self: stretch; justify-self: end; justify-content: space-between; align-items: flex-end; text-align: right; }
+
+/* O1 : la carte du nom et du hangeul, le haut-parleur en haut à droite après la réponse. */
+#lecon[data-images="O1"] .lecon-mot { margin-bottom: 8px; }
+#lecon[data-images="O1"] .carte-mot { display: grid; grid-template-columns: minmax(0, 1fr); padding: 8px 14px 10px; }
+#lecon[data-images="O1"] .question { grid-area: 1 / 1; display: flex; align-items: center; min-height: 44px; padding-right: 54px; font-size: 28px; line-height: 1.1; }
+#lecon[data-images="O1"] .question-hangeul { grid-area: 2 / 1; margin: 0; min-height: 23px; }
+#lecon[data-images="O1"] .carte-mot > .lecon-ecoute { grid-area: 1 / 1 / 3 / 2; }
+#lecon[data-images="O1"] .carte-mot > .ecouter-erreur { grid-row: 3; }
+/* Sur un écran étroit, « Voix fabriquée par ordinateur » passe sur deux lignes pour ne pas toucher le hangeul. */
+@media (max-width: 379px) {
+  #lecon[data-images] .voix-courte { max-width: 9em; }
+  #lecon[data-images] .correction .voix-courte { max-width: none; }
+  .lecon-ko, #lecon[data-images="O1"] .question-hangeul { min-height: 34px; }
+}
+
+/* V1 : la carte du nom, puis quatre images et leurs mots courts, deux par deux. */
+#lecon[data-images="V1"] .lecon-mot { margin-bottom: 10px; }
+#lecon[data-images="V1"] .carte-mot { padding: 8px 16px; }
+#lecon[data-images="V1"] .question { font-size: 27px; line-height: 1.1; }
+#lecon[data-images^="V"] .choix { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#lecon[data-images="V2"] .choix { margin-top: 12px; }
+#lecon[data-images^="V"] .reponse-mot { padding: 8px; line-height: 1.15; text-wrap: balance; }
+#lecon[data-images] .lecon-tuile { display: grid; grid-template-rows: auto 1fr; gap: 0; align-items: center; justify-items: stretch; overflow: hidden; padding: 0; font-size: 17px; }
+.lecon-vignette { position: relative; height: var(--v); background: radial-gradient(circle at 50% 54%, var(--k-rond) 0 calc(var(--v) * .45), var(--k-ciel) calc(var(--v) * .45 + .7px)); }
+.lecon-vignette img { position: absolute; inset: 3px 0 0; width: 100%; height: calc(100% - 3px); object-fit: contain; }
+.lecon-tuile > span:last-child { display: grid; place-items: center; min-height: 48px; padding: 5px 6px 4px; text-align: center; }
+#lecon[data-images] .lecon-tuile.juste { box-shadow: 0 0 0 2px var(--k-juste); }
+#lecon[data-images] .lecon-tuile.faux { box-shadow: 0 0 0 2px var(--k-faux); }
+/* Après la réponse à choix, il ne reste que la bonne et la sienne, côte à côte ; la bonne seule reste centrée. */
+#lecon[data-images^="V"][data-vu] .choix button:not(.juste, .faux) { display: none; }
+#lecon[data-images^="V"][data-vu] .choix:not(:has(.faux)) .juste { grid-column: 1 / -1; justify-self: center; width: calc(50% - 5px); }
+
+/* À voix haute : « Voir la réponse » et les trois notes en bas, au même endroit, les notes côte à côte. */
+#lecon[data-images^="O"] .choix { margin-top: auto; padding-top: 10px; }
+#lecon[data-images^="O"][data-vu] .choix { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+#lecon[data-images^="O"] .choix > .bouton { grid-column: 1 / -1; }
+#lecon[data-images] .reponse-note { min-height: 58px; padding: 6px 4px; font-size: 17px; line-height: 1.15; text-wrap: balance; }
+
+/* Le bandeau se serre un peu : la définition y tient, sans cacher l'élève ni les réponses. */
+#lecon[data-images] .correction { row-gap: 0; padding: 14px 20px max(18px, env(safe-area-inset-bottom)); }
+#lecon[data-images] .correction-pastille { grid-row: 1 / span 2; }
+#lecon[data-images] .correction-detail { grid-column: 1 / -1; margin-top: 8px; line-height: 1.35; }
+#lecon[data-images] #lecon-continuer { margin-top: 12px; }
+
+/* L'écran #pret (lot P2) : les menus sont ceux du Lexique ; les notes d'examen blanc sont dans une carte de réglage (même habit). */
+.pret-examens { margin-top: 16px; }
+.pret-examens-liste { margin: 0 0 8px; padding: 0; list-style: none; font: 800 17px/1.4 var(--k-police); }
+.pret-examens-liste li + li { margin-top: 4px; }
+
+/* Lot I1 : l'écran #images (Lexique en images). Une carte par fiche (même gabarit que les réglages) : le nom, la définition, puis deux vues carrées
+   du bonhomme côte à côte sur le tapis, légendées. Le bonhomme y est dessiné comme dans #poomsae et #lecon ; ces règles reprennent celles de
+   « :is(#poomsae, #lecon) svg » (plus haut), répétées pour #images : apparence_test.js exige que celles-là soient écrites une seule fois pour
+   les deux écrans, et ce fichier de test n'est pas dans le périmètre du lot. */
+:is(#images, #et-apres) svg .sol { stroke: var(--k-marque); stroke-width: 2; stroke-linecap: round; }
+:is(#images, #et-apres) svg .epaules { stroke: var(--k-torse); stroke-width: 4; stroke-linecap: round; }
+:is(#images, #et-apres) svg .l { stroke: var(--k-gauche); stroke-linecap: round; }
+:is(#images, #et-apres) svg .r { stroke: var(--k-droite); stroke-linecap: round; }
+:is(#images, #et-apres) svg .k { stroke: var(--k-texte); stroke-linecap: round; }
+:is(#images, #et-apres) svg .fl { fill: var(--k-gauche); }
+:is(#images, #et-apres) svg .fr { fill: var(--k-droite); }
+:is(#images, #et-apres) svg .fist { stroke: var(--k-fond); stroke-width: 2.5; }
+:is(#images, #et-apres) svg .torso { fill: var(--k-torse); stroke: var(--k-torse); stroke-width: 4; stroke-linejoin: round; }
+:is(#images, #et-apres) svg .hd { fill: var(--k-fond); stroke: var(--k-texte); stroke-width: 3; }
+:is(#images, #et-apres) svg .footl { fill: var(--k-gauche); opacity: .85; }
+:is(#images, #et-apres) svg .footr { fill: var(--k-droite); opacity: .85; }
+/* Lot I2a : les gestes animés sont dessinés par renderScene comme dans la leçon : la grille du sol, les barres du dojang et la flèche du regard
+   (allumée quand la tête tourne) en plus du bonhomme. Mêmes règles que « :is(#poomsae, #lecon) svg », répétées pour #images. */
+:is(#images, #et-apres) svg .grid { stroke: var(--k-tapis-grille); stroke-width: 1; }
+:is(#images, #et-apres) svg .mark { stroke: var(--k-marque); stroke-linecap: round; fill: none; }
+:is(#images, #et-apres) svg .gz { stroke: var(--k-texte); stroke-width: 2; stroke-dasharray: 6 6; opacity: .3; fill: none; }
+:is(#images, #et-apres) svg .gz.on { opacity: .85; stroke-width: 3; }
+:is(#images, #et-apres) svg .gzh { fill: var(--k-texte); opacity: .3; }
+:is(#images, #et-apres) svg .gzh.on { opacity: .85; }
+/* renderScene dessine aussi le pied fantôme quand un pas se pose (sans règle, il sort noir) : ici on ne le montre pas, le geste suffit. */
+:is(#images, #et-apres) svg :is(.ghostl, .ghostr) { display: none; }
+.img-fiche { scroll-margin-top: 8px; margin-bottom: 12px; padding: 12px; background: var(--k-fond); border: 2px solid var(--k-trait); border-bottom-width: 5px; border-radius: var(--k-rayon-carte); }
+.img-nom { margin: 0; font: 900 19px/1.25 var(--k-police); color: var(--k-texte); overflow-wrap: anywhere; }
+.img-definition { margin: 2px 0 10px; font: 800 16px/1.3 var(--k-police); color: var(--k-texte2); overflow-wrap: anywhere; }
+.img-vues { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.img-vue { margin: 0; display: grid; gap: 4px; align-content: start; min-width: 0; }
+.img-cadre { display: block; aspect-ratio: 1; overflow: hidden; background: var(--k-tapis); border-radius: var(--k-rayon-tuile); }
+.img-cadre svg, .img-cadre img { display: block; width: 100%; height: 100%; }
+.img-vue figcaption { font: 800 15px/1.3 var(--k-police); color: var(--k-texte2); text-align: center; }
+.img-note { display: block; font-size: 14px; }
+.img-mention { margin: 8px 0 0; font: 800 15px/1.35 var(--k-police); color: var(--k-texte2); }
+.img-fiche .geste-tapis { margin-bottom: 0; }
+/* T1 : « De face », sous le geste ; enfoncé, il prend la mandarine douce des segments du poomsae. */
+.img-face { display: flex; margin: 8px auto 0; }
+.img-face[aria-pressed="true"] { color: var(--k-id-texte); background: var(--k-id-doux); border-color: var(--k-id-bord); }
+.img-bientot { margin: 0 0 12px; padding: 0 4px; font: 800 16px/1.3 var(--k-police); color: var(--k-texte2); }
+/* v24 : « L'épreuve Techniques », le panneau du tirage, sous les carrés (V2). */
+#img-tirage { margin-bottom: 16px; padding: 14px 16px 16px; background: var(--k-fond); border: 2px solid var(--k-trait); border-bottom-width: 5px; border-radius: var(--k-rayon-carte); }
+#img-tirage h3 { margin: 0 0 8px; font: 900 19px/1.25 var(--k-police); color: var(--k-texte); }
+#img-tirage .bouton { width: 100%; }
+#img-tirage .bouton.principal { margin-top: 6px; }
+.img-tire { margin-top: 14px; padding-top: 12px; border-top: 2px solid var(--k-trait); }
+.img-tire .img-definition:last-child { margin-bottom: 0; }
+
+/* ---------------------------------------------------------------------------
+   Les carrés (V2) : Réviser et « Lexique en images ». L'élève et sa pancarte, le texte de la planche écrit par l'app sur la
+   planche dessinée. Leur taille vient de la grille seule (deux colonnes, tout le reste en % et en cqw) : c'est là qu'on la règle.
+   --------------------------------------------------------------------------- */
+.carres { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 14px; padding: 0; list-style: none; }
+/* Téléphone couché : les quatre en ligne, chacun tient au-dessus de la barre d'onglets. */
+@media (orientation: landscape) and (max-height: 500px) { .carres { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Toujours « .carres .carre » : la scène de Poomsae porte aussi la classe « carre ». */
+.carres .carre {
+  display: flex; flex-direction: column; height: 100%; overflow: hidden; text-align: center; text-decoration: none;
+  color: var(--k-texte); background: var(--k-fond); border: 2px solid var(--k-trait); border-bottom-width: 5px; border-radius: var(--k-rayon-carte);
+}
+.carres .carre:active { transform: translateY(2px); }
+.carres .carre:focus-visible { outline: 2px solid var(--k-id); outline-offset: 2px; }
+.carre-image { position: relative; display: block; width: calc(100% + 2px); margin: -1px -1px 0; aspect-ratio: 169 / 176; container-type: inline-size; overflow: hidden; background: radial-gradient(circle at 50% 54%, var(--k-rond) 0 50%, var(--k-ciel) 50.5%); }
+.carre-image img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.carre-titre { display: flex; flex: 1; align-items: center; justify-content: center; min-height: 50px; padding: 5px 12px; font: 900 17px/1.15 var(--k-police); text-wrap: balance; }
+@media (max-width: 359px) { .carre-titre { padding: 5px 4px; } }
+/* Couché : les titres moins larges, et plus petits sur les plus petits écrans, restent au-dessus de la barre d'onglets. */
+@media (orientation: landscape) and (max-height: 500px) { .carre-titre { padding: 5px 4px; } }
+@media (orientation: landscape) and (max-height: 340px) { .carre-titre { font-size: 15px; } }
+.carre-planche { position: absolute; display: flex; align-items: center; justify-content: center; white-space: nowrap; color: var(--k-planche-texte); background: var(--k-planche); font: 900 11.4cqw/1.05 var(--k-police); }
+.carre-gros { font-size: 23cqw; }
+.carre-mot { display: grid; justify-items: center; gap: 1px; font-size: 9.6cqw; line-height: 1; }
+.carre-mot [lang="ko"] { font-size: 14.5cqw; }
+/* Dans Réviser, la planche illustre : sans son image elle resterait seule en l'air. */
+#reviser .carre-image:not(.image-prete) .carre-planche { visibility: hidden; }
+/* La place de la planche dans chaque image, en % (le crème mesuré dans le fichier). */
+.carre-passage .carre-planche, .carre-lexique .carre-planche { left: 55.03%; top: 4.73%; width: 34.91%; height: 24.05%; }
+.carre-examen .carre-planche { left: 10.06%; top: 4.73%; width: 35.31%; height: 24.05%; }
+.carre-images .carre-planche { left: 54.24%; top: 22.35%; width: 41.42%; height: 24.24%; }
+/* Lexique en images : l'élève sous sa banderole, qui est le nom du carré, donc sans titre dessous. */
+.carre-banderole { padding: 6px; }
+.carre-banderole .carre-image { width: 100%; margin: 0; aspect-ratio: 169 / 226; border-radius: 10px; }
+.carre-banderole .carre-planche { font-size: 11cqw; }
+.carre-positions .carre-planche { left: 5.52%; top: 3.98%; width: 88.95%; height: 12.24%; }
+.carre-blocages .carre-planche { left: 6.51%; top: 3.98%; width: 87.18%; height: 11.95%; }
+.carre-coups-de-poing .carre-planche { left: 6.51%; top: 3.83%; width: 87.18%; height: 11.95%; }
+.carre-coups-de-pied .carre-planche { left: 7.1%; top: 3.98%; width: 85.8%; height: 11.5%; }
+.img-ceinture { margin: 0 0 10px; font: var(--k-t-etiquette); letter-spacing: .06em; text-transform: uppercase; color: var(--k-texte2); }
+#images h2:focus, #images h2:focus-visible { outline: none; } /* le titre d'une famille reçoit le focus : il ne se touche pas */
+
+/* Sources : les documents en une carte de lignes, les doutes en cartes numérotées (le numéro est celui de li.value, dans la marge). */
+.src-liste { margin: 0 0 8px; padding: 0; }
+.src-liste li { overflow-wrap: anywhere; }
+#src-documents { list-style: none; background: var(--k-fond); border: 2px solid var(--k-trait); border-bottom-width: 5px; border-radius: var(--k-rayon-carte); }
+.src-doc { padding: 12px 16px; }
+.src-doc + .src-doc { border-top: 2px solid var(--k-surface); }
+/* Un lien ne se repère pas qu'à sa couleur : il est souligné. Jamais le bleu du navigateur (le bleu est réservé au côté gauche). */
+.src-doc a { color: var(--k-id-texte); text-decoration: underline; text-underline-offset: 3px; }
+.src-doc a:focus-visible { outline: 2px solid var(--k-id); outline-offset: 2px; }
+.src-date, .src-mots { display: block; margin-top: 2px; color: var(--k-texte2); font: 800 15px/1.35 var(--k-police); }
+#src-doutes { padding-left: 1.75rem; }
+.src-doute { margin-bottom: 10px; padding: 12px 16px; background: var(--k-fond); border: 2px solid var(--k-trait); border-bottom-width: 5px; border-radius: var(--k-rayon-carte); }
+.src-doute::marker { font: 900 17px var(--k-police); color: var(--k-id-texte); }
+.src-doute p { margin: 0; }
+.src-doute .src-mots { margin-top: 6px; }
+/* Lot grille du club : l'écran #examen, quatre cartes du barème (même gabarit que les doutes de Sources). */
+.exa-liste { margin: 0 0 8px; padding: 0; list-style: none; }
+.exa-bloc { margin-bottom: 10px; padding: 12px 16px; background: var(--k-fond); border: 2px solid var(--k-trait); border-bottom-width: 5px; border-radius: var(--k-rayon-carte); }
+.exa-tete { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+.exa-bloc h3 { margin: 0; font: 900 19px/1.2 var(--k-police); color: var(--k-texte); }
+.exa-points { flex: none; font: 900 17px/1.2 var(--k-police); color: var(--k-id-texte); }
+.exa-bloc p { margin: 0; overflow-wrap: anywhere; }
+.exa-bloc .exa-criteres { margin-top: 6px; color: var(--k-texte2); font: 800 15px/1.4 var(--k-police); }
+.exa-admission { margin: 20px 0 6px; text-align: center; font: 900 19px/1.3 var(--k-police); color: var(--k-texte); }
+.exa-source { margin: 0; text-align: center; font: 800 13px/1.35 var(--k-police); color: var(--k-texte2); }
+.src-phrase { margin: 24px 0 8px; text-align: center; font: 900 16px/1.35 var(--k-police); color: var(--k-texte2); }
+.src-phrase + p { margin: 0; text-align: center; font: 800 15px/1.35 var(--k-police); color: var(--k-texte2); }
+
+/* ---------------------------------------------------------------------------
+   Bandeau « Nouvelle version prête » (lot K10) : à portée du pouce, posé juste au-dessus de la
+   barre d'onglets (lot R7a), qui porte la zone sûre. Tant qu'il est là, la page garde de la place en
+   bas pour que rien ne reste caché dessous. Pendant une leçon et sur la fin il n'est pas affiché
+   (son attribut hidden n'est pas touché) : à ces deux écrans il recouvrirait « Continuer » ; il
+   réapparaît de lui-même dès qu'on revient sur un autre écran.
+   --------------------------------------------------------------------------- */
+
+.maj-bandeau {
+  position: fixed; left: 0; right: 0; bottom: var(--hauteur-barre); z-index: 10;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 16px;
+  background: var(--k-fond); border-top: 1px solid var(--k-trait);
+}
+.maj-texte { margin: 0; font-weight: 800; }
+body:not([data-ecran="lecon"], [data-ecran="fin"], [data-ecran="defi"], [data-ecran="defi-fin"], [data-ecran="examen-blanc"], [data-ecran="et-apres"], [data-ecran="dictee"], [data-ecran="seance"], [data-ecran="nom"]):has(.maj-bandeau:not([hidden])) { padding-bottom: calc(var(--hauteur-barre) + 6rem); }
+body[data-ecran="lecon"] .maj-bandeau, body[data-ecran="fin"] .maj-bandeau, body[data-ecran="defi"] .maj-bandeau, body[data-ecran="defi-fin"] .maj-bandeau, body[data-ecran="examen-blanc"] .maj-bandeau, body[data-ecran="et-apres"] .maj-bandeau, body[data-ecran="dictee"] .maj-bandeau, body[data-ecran="seance"] .maj-bandeau, body[data-ecran="nom"] .maj-bandeau { display: none; }
+
+/* ---------------------------------------------------------------------------
+   La barre d'onglets et l'écran Moi (lot R7a, d'après E2-Moi : la barre, l'en-tête, les lignes de
+   service). Cinq onglets (Apprendre, Poomsae, Défis, Réviser, Moi), fixés en bas, cachés pendant une leçon, sur la
+   fin, pendant un défi et sur sa fin. L'onglet de l'écran montré porte aria-current="page" (posé par app.js). Les capitales des
+   étiquettes viennent du CSS : le texte du DOM garde sa casse. Pas de Sons ni de mode sombre au choix : rien de tout cela n'existe.
+   --------------------------------------------------------------------------- */
+
+.onglets {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 8;
+  max-width: 40rem; margin: 0 auto;
+  height: var(--hauteur-barre); padding: 0 8px env(safe-area-inset-bottom);
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  background: var(--k-onglets); border-top: 2px solid var(--k-trait);
+}
+body[data-ecran="lecon"] .onglets, body[data-ecran="fin"] .onglets, body[data-ecran="defi"] .onglets, body[data-ecran="defi-fin"] .onglets, body[data-ecran="examen-blanc"] .onglets, body[data-ecran="et-apres"] .onglets, body[data-ecran="dictee"] .onglets, body[data-ecran="seance"] .onglets, body[data-ecran="nom"] .onglets { display: none; }
+.onglets a {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  color: var(--k-onglet-texte); font: 900 13px/1.3 var(--k-police); text-decoration: none;
+}
+/* Une bordure transparente garde la pastille de la même taille, active ou non. */
+.onglet-pastille { display: flex; align-items: center; justify-content: center; width: 52px; height: 34px; border: 2px solid transparent; border-radius: 12px; }
+.onglet-pastille svg { width: 26px; height: 26px; }
+.onglets a[aria-current="page"] { color: var(--k-onglet-actif-texte); }
+.onglets a[aria-current="page"] .onglet-pastille { color: var(--k-onglet-icone); background: var(--k-onglet-pastille); border-color: var(--k-onglet-bord); }
+.onglets a:focus-visible { outline: 2px solid var(--k-id); outline-offset: -2px; }
+.onglets a { white-space: nowrap; }
+@media (max-width: 360px) {
+  .onglets { padding-left: 0; padding-right: 0; }
+  .onglets a { font-size: 12px; }
+}
+
+.moi-tete { display: flex; align-items: center; gap: 14px; }
+.moi-ti { display: flex; flex: none; }
+.moi-tete-texte { flex: 1; min-width: 0; display: grid; gap: 8px; }
+#moi-ceinture { margin: 0; font: 900 24px/1.2 var(--k-police); color: var(--k-texte); }
+.moi-progression { display: flex; align-items: center; gap: 8px; }
+.moi-barre { flex: 1; height: 10px; background: var(--k-surface); border-radius: 5px; }
+.moi-barre .barre-rempli { background: var(--k-ceinture-jaune); border-radius: 5px; }
+/* Le blanc (v24) : en clair, la piste d'une barre vide est blanche avec un filet, l'orange s'y détache ; le jaune de Moi, trop pâle
+   sur blanc, a son filet doré. En sombre, la piste ne change pas. */
+@media (prefers-color-scheme: light) {
+  .barre, .moi-barre { background: var(--k-fond); box-shadow: 0 0 0 1.5px var(--k-trait); }
+  .moi-barre .barre-rempli { box-shadow: inset 0 0 0 1.5px var(--k-or-relief); }
+}
+.moi-unite, .moi-etiquette { font: var(--k-t-etiquette); letter-spacing: .06em; text-transform: uppercase; color: var(--k-texte2); }
+.moi-unite { white-space: nowrap; }
+.moi-etiquette { margin: 20px 0 8px; font-size: 16px; color: var(--k-texte); }
+.moi-lignes { margin: 0; padding: 0; list-style: none; background: var(--k-fond); border: 2px solid var(--k-trait); border-bottom-width: 5px; border-radius: 16px; overflow: hidden; }
+.moi-lignes li + li { border-top: 2px solid var(--k-trait); }
+.moi-lignes a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 0 16px; color: var(--k-texte); font: var(--k-t-courant); text-decoration: none; }
+.moi-lignes a:focus-visible { outline: 2px solid var(--k-id); outline-offset: -2px; }
+.moi-ligne-titre { font-size: 19px; font-weight: 900; }
+.moi-ligne-fin { display: flex; flex: none; align-items: center; gap: 4px; color: var(--k-texte2); }
+.moi-phrase { margin: 14px 0 0; text-align: center; font: 900 16px/1.35 var(--k-police); color: var(--k-texte2); }
+#moi .carte-perte { margin-top: 16px; }
+
+/* ---------------------------------------------------------------------------
+   Les Défis (lots D2 et D3) : la page de l'onglet (la carte du Défi du jour, puis « Sur quoi ? » et les cartes Chrono et Sans-faute qu'il commande, l'encart « On te défie »), la partie (#defi : la tête avec la
+   barre de temps, le score et le multiplicateur, le décompte, la question et ses quatre réponses, celles de la leçon)
+   et la fin (#defi-fin, bâtie sur les cartes et le pied de #fin). Les médailles ont leurs trois jetons (--k-medaille-*),
+   leur texte est --k-or-sur. L'alerte des dix dernières secondes du Chrono est le rose de la faute (--k-faux).
+   --------------------------------------------------------------------------- */
+
+.defi-cartes { display: grid; gap: 12px; margin-top: 18px; }
+.defi-cartes-jour { margin-top: 12px; }
+.defi-carte { display: grid; gap: 6px; padding: 16px; background: var(--k-fond); border: 2px solid var(--k-trait); border-bottom-width: 5px; border-radius: var(--k-rayon-carte); }
+.defi-carte h3 { margin: 0; font: var(--k-t-titre); color: var(--k-texte); }
+.defi-description { margin: 0; font: var(--k-t-courant); color: var(--k-texte2); }
+.defi-record, .defi-aujourdhui { margin: 4px 0 0; font: 900 19px/1.3 var(--k-police); color: var(--k-texte); }
+.defi-aujourdhui:not([hidden]) + .defi-record { margin-top: 0; }
+.defi-fixe { margin: 0; font: 800 14px/1.35 var(--k-police); color: var(--k-texte2); }
+.defi-medaille { margin: 0; }
+.defi-jouer { width: 100%; margin-top: 8px; }
+/* Blanc (v24, seul « Défi du jour » est orange) : désactivé, il doit se voir. */
+.defi-jouer:not(.principal):disabled { color: var(--k-verrou-icone); background: var(--k-surface); cursor: default; }
+.defi-sur-quoi { margin: 24px 0 10px; font: 900 16px/1 var(--k-police); letter-spacing: .06em; text-transform: uppercase; color: var(--k-texte); }
+.defi-pastilles { display: flex; flex-wrap: wrap; gap: 8px; }
+/* Une case à cocher habillée en pastille : le vrai champ couvre toute la pastille (invisible), la coche est une icône. */
+.defi-pastille {
+  position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: var(--k-tactile); padding: 6px 14px;
+  font: 900 16px/1.2 var(--k-police); color: var(--k-texte); background: var(--k-fond);
+  border: 2px solid var(--k-trait); border-bottom-width: 5px; border-radius: var(--k-rayon-tuile); cursor: pointer;
+}
+.defi-pastille input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.defi-coche { display: none; }
+.defi-pastille:has(input:checked) { color: var(--k-id-texte); background: var(--k-id-doux); border-color: var(--k-id-bord); }
+.defi-pastille:has(input:checked) .defi-coche { display: inline-flex; }
+.defi-pastille:has(input:focus-visible) { outline: 2px solid var(--k-id); outline-offset: 2px; }
+.defi-pastille-nombre { font-weight: 800; color: var(--k-texte2); font-variant-numeric: tabular-nums; }
+.defi-mots { margin: 14px 0 0; font: 900 17px/1.4 var(--k-police); color: var(--k-texte); }
+.defi-note { margin: 10px 0 0; font: 800 14px/1.35 var(--k-police); color: var(--k-texte2); }
+
+/* L'encart d'un lien de défi : en tête de page, sur le fond doux de la couleur de l'app ; la croix le ferme. */
+.defi-encart { position: relative; display: grid; gap: 12px; margin: 0 0 16px; padding: 16px 52px 16px 16px; background: var(--k-id-doux); border: 2px solid var(--k-id-bord); border-radius: var(--k-rayon-carte); }
+.defi-encart-texte { margin: 0; font: 900 18px/1.35 var(--k-police); color: var(--k-texte); }
+.defi-encart-croix { position: absolute; top: 4px; right: 4px; margin: 0; }
+
+/* La pastille d'une médaille : fond --k-medaille-*, texte --k-or-sur, un contour tiré vers la couleur du texte pour la détacher du fond. */
+.medaille { display: inline-block; padding: 5px 12px; font: 900 15px/1.2 var(--k-police); color: var(--k-or-sur); border: 2px solid transparent; border-radius: 999px; }
+.medaille.bronze { background: var(--k-medaille-bronze); border-color: color-mix(in srgb, var(--k-medaille-bronze) 55%, var(--k-texte)); }
+.medaille.argent { background: var(--k-medaille-argent); border-color: color-mix(in srgb, var(--k-medaille-argent) 55%, var(--k-texte)); }
+.medaille.or { background: var(--k-medaille-or); border-color: color-mix(in srgb, var(--k-medaille-or) 55%, var(--k-texte)); }
+
+/* La partie. La tête est celle de la leçon (croix, barre) ; la barre se vide en 100 ms de pas, le score et le multiplicateur sont à sa droite. */
+#defi { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+.defi-tete .barre { height: 12px; border-radius: 6px; }
+.defi-barre .barre-rempli { border-radius: 6px; transition: transform .1s linear; }
+.defi-barre.alerte .barre-rempli { background: var(--k-faux); }
+.defi-score { min-width: 2ch; font: 900 26px/1 var(--k-police); font-variant-numeric: tabular-nums; text-align: right; }
+.defi-progression { white-space: nowrap; }
+.defi-multi, .defi-progression { padding: 6px 10px; font: var(--k-t-etiquette); font-variant-numeric: tabular-nums; color: var(--k-id-texte); background: var(--k-id-doux); border: 2px solid var(--k-id-bord); border-radius: 999px; }
+.defi-decompte { display: flex; align-items: center; justify-content: center; min-height: 40vh; }
+.defi-decompte-texte { margin: 0; font: 900 min(80px, 22vw)/1 var(--k-police); white-space: nowrap; color: var(--k-id-texte); animation: defi-pop .35s ease-out; }
+@keyframes defi-pop { 0% { transform: scale(.6); opacity: .3; } 100% { transform: scale(1); opacity: 1; } }
+.defi-carte-mot { margin-bottom: 20px; text-align: center; }
+@media (prefers-reduced-motion: reduce) {
+  .defi-decompte-texte { animation: none; }
+  .defi-barre .barre-rempli { transition: none; }
+}
+
+/* La fin. */
+#defi-fin { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+#defi-fin-titre { margin: 12px 0 0; font: 900 29px/1.1 var(--k-police); color: var(--k-id-texte); }
+.defi-fin-score { margin: 8px 0 0; font: 900 48px/1.1 var(--k-police); color: var(--k-texte); }
+.defi-fin-medaille { margin: 12px 0 0; }
+.defi-fin-medaille .medaille { font-size: 17px; }
+.defi-fin-ligne { margin: 10px 0 0; font: var(--k-t-courant); color: var(--k-texte2); text-wrap: balance; }
+.defi-fin-ligne:empty { display: none; }
+.defi-partager { margin-top: 14px; }
+.defi-partager[hidden] { display: none; }
+#defi-fin .fin-cartes { margin-top: 20px; }
+#defi-fin .fin-cartes:has(> [hidden]) { grid-template-columns: minmax(0, 1fr); }
+#defi-fin .fin-pied { display: grid; gap: 10px; }
+.defi-revoir { width: 100%; margin-top: 22px; text-align: left; }
+.defi-revoir h3 { margin: 0 0 8px; font: 900 16px/1 var(--k-police); letter-spacing: .06em; text-transform: uppercase; color: var(--k-texte); }
+.defi-revoir-liste { margin: 0; padding: 0; list-style: none; background: var(--k-fond); border: 2px solid var(--k-trait); border-radius: 16px; overflow: hidden; }
+.defi-revoir-ligne { display: grid; gap: 2px; padding: 10px 16px; font: var(--k-t-courant); }
+.defi-revoir-ligne + .defi-revoir-ligne { border-top: 2px solid var(--k-trait); }
+.defi-revoir-nom { font-weight: 900; overflow-wrap: anywhere; }
+.defi-revoir-sens { color: var(--k-texte2); overflow-wrap: anywhere; }
+
+/* ---------------------------------------------------------------------------
+   Ti, la mascotte (lot R3) : ecrans/ti.js rend le dessin sans couleur, c'est ce bloc
+   qui le colore, par classes, avec les jetons --k-ti*. La ceinture jaune change le
+   remplissage et le trait de la bande, du noeud et des pans (KIT §3). Les animations
+   sont en CSS seulement ; avec « Réduire les animations », Ti reste immobile et seule
+   l'expression change.
+   --------------------------------------------------------------------------- */
+
+.ti { flex: none; overflow: visible; }
+.ti-bande, .ti-pan { fill: var(--k-ti); stroke: var(--k-ti-trait); }
+.ti-noeud { fill: var(--k-ti-noeud); stroke: var(--k-ti-trait); }
+.ti-yeux, .ti-bouche { fill: var(--k-ti-yeux); }
+.ti-trait-yeux { stroke: var(--k-ti-yeux); }
+.ti-choc { stroke: var(--k-id); }
+.ti-etoile { stroke: var(--k-or); }
+.ti-z { fill: var(--k-texte2); font-family: var(--k-police); }
+.ti--jaune .ti-bande, .ti--jaune .ti-pan, .ti--jaune .ti-noeud { fill: var(--k-ceinture-jaune); stroke: #C99D00; }
+
+/* Attente : les pans se balancent de 3 degrés toutes les 4 s, chacun autour de son attache. */
+.ti-attente .ti-pan { transform-box: fill-box; animation: ti-balance 4s ease-in-out infinite; }
+.ti-attente .ti-pan-g { transform-origin: 100% 0; }
+.ti-attente .ti-pan-d { transform-origin: 0 0; }
+@keyframes ti-balance { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+/* Réussite : un saut de 6 px. Kihap : une secousse de 120 ms. */
+.ti-reussite { animation: ti-saut 500ms ease-out; }
+@keyframes ti-saut { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-6px); } }
+.ti-kihap { animation: ti-secousse 120ms linear; }
+@keyframes ti-secousse { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+@media (prefers-reduced-motion: reduce) {
+  .ti, .ti .ti-pan { animation: none; }
+}
+
+/* ---------------------------------------------------------------------------
+   L'examen blanc de lexique (lot E2) : l'écran #examen-blanc. Quatre panneaux, un seul visible : le départ (deux boutons et leur compte),
+   les questions (la carte du mot, « Suivant » collé en bas), la notation (les 5 réponses, trois boutons par terme, le total et « Valider
+   ma note » collés en bas) et le résultat. Barre d'onglets et bandeau de mise à jour cachés, comme en leçon. Les jetons --k-* seulement.
+   --------------------------------------------------------------------------- */
+
+#examen-blanc { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+.eb-panneau { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.eb-confirmation { margin-bottom: 20px; }
+.eb-confirmation p { margin: 0; font: var(--k-t-courant); color: var(--k-texte); text-align: center; text-wrap: balance; }
+.eb-corps { flex: 1; min-width: 0; }
+.ecran h2.eb-titre { margin: 0 0 12px; font: 900 29px/1.1 var(--k-police); color: var(--k-texte); }
+.eb-centre { text-align: center; }
+.eb-intro { margin: 0 0 22px; font: var(--k-t-courant); color: var(--k-texte2); }
+.eb-choix { display: grid; gap: 8px; margin-bottom: 22px; }
+.eb-choix .bouton { width: 100%; }
+/* Un seul bouton orange (v24) : l'autre départ est blanc, au même gabarit (54 px et 4 de relief). */
+.eb-choix .bouton:not(.principal) { min-height: 58px; margin-bottom: -4px; font: var(--k-t-bouton); }
+.eb-legende { margin: 0; font: 800 17px/1.35 var(--k-police); color: var(--k-texte2); text-align: center; }
+.eb-manque { color: var(--k-texte); }
+#examen-blanc h2:focus, #examen-blanc h2:focus-visible { outline: none; }
+.eb-carte { margin-top: 8px; padding: 22px 18px; text-align: center; }
+/* La question un peu au-dessus du milieu (v24). Sa place ne dépend pas du texte : la consigne garde deux lignes, seule la carte grandit, vers le bas. */
+#eb-question .eb-corps { padding-top: max(0px, calc(46svh - 190px)); }
+#eb-mot.longue { font-size: 26px; line-height: 1.15; }
+@media (max-width: 359px), (max-height: 599px) { #eb-mot.longue { font-size: 22px; } }
+#eb-consigne { display: flex; flex-direction: column; justify-content: flex-end; min-height: 2.5em; margin-bottom: 16px; text-align: center; text-wrap: balance; }
+#examen-blanc .fin-pied { display: grid; gap: 10px; }
+#examen-blanc .fin-pied .bouton { width: 100%; }
+/* Le résultat se lit en entier avant ses deux boutons : le pied n'est pas collé au bas de l'écran (la notation, elle, garde « Valider ma note » sous le pouce). */
+#eb-resultat .fin-pied { position: static; }
+#eb-resultat .fin-pied .bouton.principal { font-size: 18px; letter-spacing: .02em; } /* « Refaire un examen blanc » tient sur une ligne à 375 px */
+
+.eb-termes { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.eb-terme { display: grid; gap: 4px; padding: 14px 14px 12px; background: var(--k-fond); border: 2px solid var(--k-trait); border-radius: var(--k-rayon-carte); }
+.eb-terme-numero { margin: 0; font: var(--k-t-etiquette); letter-spacing: .06em; text-transform: uppercase; color: var(--k-texte2); }
+.eb-face { margin: 0; font: var(--k-t-courant); color: var(--k-texte2); overflow-wrap: anywhere; }
+.eb-face.eb-reponse { font: 900 21px/1.25 var(--k-police); color: var(--k-texte); }
+.eb-hangeul { font-weight: 800; }
+.eb-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.eb-note {
+  min-height: 56px; padding: 6px 4px; font: 900 16px/1.15 var(--k-police); color: var(--k-texte); text-align: center; text-wrap: balance;
+  background: var(--k-fond); border: 2px solid var(--k-trait); border-bottom-width: 5px; border-radius: var(--k-rayon-tuile); cursor: pointer;
+}
+.eb-note:focus-visible { outline: 2px solid var(--k-id); outline-offset: 2px; }
+/* La note choisie est « enfoncée » (plus de relief) et colorée : la couleur n'est pas seule à le dire. */
+.eb-note[aria-pressed="true"] { border-width: 2px; padding-top: 9px; }
+.eb-note[aria-pressed="true"][data-note="2"] { color: var(--k-juste-texte); background: var(--k-juste-doux); border-color: var(--k-juste); }
+.eb-note[aria-pressed="true"][data-note="1"] { color: var(--k-revoir-texte); background: var(--k-revoir-fond); border-color: var(--k-or-relief); }
+.eb-note[aria-pressed="true"][data-note="0"] { color: var(--k-faux-texte); background: var(--k-faux-doux); border-color: var(--k-faux); }
+.eb-total { margin: 0; font: 800 17px/1.2 var(--k-police); color: var(--k-texte2); text-align: center; }
+.eb-total.complet { font: var(--k-t-titre); color: var(--k-texte); }
+
+.eb-type { margin: 0; font: 800 17px/1.35 var(--k-police); color: var(--k-texte2); text-align: center; }
+#eb-resultat .defi-fin-score { text-align: center; }
+#eb-resultat .defi-fin-ligne { text-align: center; }
+.eb-lignes { margin: 18px 0 0; padding: 0; list-style: none; background: var(--k-fond); border: 2px solid var(--k-trait); border-radius: 16px; overflow: hidden; }
+.eb-ligne { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; }
+.eb-ligne + .eb-ligne { border-top: 2px solid var(--k-trait); }
+.eb-ligne-textes { display: grid; gap: 2px; min-width: 0; }
+.eb-ligne-points { flex: none; margin: 0; font: 900 17px/1 var(--k-police); font-variant-numeric: tabular-nums; }
+.eb-ligne-2 .eb-ligne-points { color: var(--k-juste-texte); }
+.eb-ligne-1 .eb-ligne-points { color: var(--k-revoir-texte); }
+.eb-ligne-0 .eb-ligne-points { color: var(--k-faux-texte); }
+.eb-historique { margin-top: 18px; text-align: center; }
+.eb-historique h3 { margin: 0 0 6px; font: 900 16px/1 var(--k-police); letter-spacing: .06em; text-transform: uppercase; color: var(--k-texte); }
+.eb-historique p { margin: 0; font: var(--k-t-courant); color: var(--k-texte2); }
+@media (max-width: 360px) {
+  .eb-note { font-size: 15px; }
+}
+
+/* ---------------------------------------------------------------------------
+   La dictée debout (v20) : l'entrée dans Poomsae, puis l'écran #dictee. Les pages (prêt, pause, fin) reprennent le patron de
+   l'examen blanc : le texte défile, les boutons restent en pied (.fin-pied). La zone de dictée (décompte, mouvements, « À toi »)
+   couvre tout l'écran, en --k-texte sur --k-fond, inversés au claquement. Les tailles des mots sont des variables qu'ecrans/dictee.js
+   réduit si besoin, jamais sous 52 points (nom) et 100 points (chiffre).
+   --------------------------------------------------------------------------- */
+
+/* L'entrée, sous les commandes du poomsae (v24) : un bouton blanc à relief, un téléphone qui sonne. « Regarder » reste seul
+   en mandarine : l'élève regarde avec l'un, bouge avec l'autre. */
+/* Deux tuiles jumelles sur une rangée : « Dictée debout » et « Et après ? ». Fermées toutes deux, la rangée ne prend rien. */
+.eta-paire { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8px; padding: 0 12px; }
+#poomsae :is(.dic-entree, .eta-tuile) {
+  display: flex; align-items: center; gap: 9px; min-width: 0; min-height: var(--k-tactile); margin: 0 0 10px; padding: 5px 6px; color: var(--k-texte);
+  text-decoration: none; background: var(--k-fond); border: 2px solid var(--k-trait); border-bottom-width: 5px; border-radius: var(--k-rayon-tuile);
+}
+#poomsae :is(.dic-entree, .eta-tuile):focus-visible { outline: 2px solid var(--k-id); outline-offset: 2px; }
+.eta-tuile .eta-vue { flex: none; width: 44px; height: 46px; background-color: var(--k-ciel); border-radius: 10px; }
+.eta-tuile b { font: 900 19px/1.1 var(--k-police); white-space: nowrap; }
+@media (max-width: 385px) { .eta-tuile b, .eta-paire .dic-entree-textes b { font-size: 18px; } #poomsae :is(.dic-entree, .eta-tuile) { gap: 6px; } }
+@media (max-width: 339px) {
+  .eta-paire { column-gap: 6px; }
+  .eta-tuile b, .eta-paire .dic-entree-textes b { font-size: 15.5px; }
+  #poomsae :is(.dic-entree, .eta-tuile) { gap: 4px; padding-right: 2px; padding-left: 4px; }
+  .eta-tuile .eta-vue, .dic-entree .dic-tel { width: 28px; }
+}
+.dic-entree-textes { display: grid; flex: 1; min-width: 0; font: 800 16px/1.25 var(--k-police); color: var(--k-texte2); }
+.dic-entree-textes b { font: 900 19px/1.1 var(--k-police); color: var(--k-texte); }
+.dic-entree svg { flex: none; color: var(--k-texte2); }
+.dic-entree .dic-tel { width: 34px; height: 34px; color: var(--k-texte); }
+/* L'encadré de « prêt » (v24) : les deux textes partagent la même case, celui de l'autre niveau caché sans quitter sa place, les
+   boutons de niveau ne bougent pas sous le doigt. */
+#dic-pret .dic-regle { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; padding: 10px 12px; background: var(--k-surface); border-radius: var(--k-rayon-tuile); }
+@media (prefers-color-scheme: light) { #dic-pret .dic-regle { background: var(--k-fond); } }
+.dic-regle svg { flex: none; width: 38px; height: 38px; }
+.dic-regle-textes { display: grid; flex: 1; min-width: 0; font: 800 15px/1.3 var(--k-police); text-wrap: balance; }
+#dic-pret .dic-regle p { grid-area: 1 / 1; align-self: center; margin: 0; }
+.dic-regle b { display: block; margin-bottom: 2px; font: 900 18px/1.2 var(--k-police); }
+.dic-regle-grave { display: block; }
+#dic-pret .dic-regle .dic-regle-silence, #dic-pret .dic-regle.dic-muet .dic-regle-bruit { visibility: hidden; }
+#dic-pret .dic-regle.dic-muet .dic-regle-silence { visibility: visible; }
+.dic-regle.dic-muet .dic-ondes { display: none; }
+@media (max-height: 599px) {
+  #dic-pret .dic-regle { margin-bottom: 8px; padding: 5px 10px; }
+  .dic-regle b { font-size: 15px; }
+  .dic-regle svg, .dic-regle-grave { display: none; }
+}
+
+#dictee { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; padding-bottom: 0; }
+.dic-page { display: flex; flex: 1; flex-direction: column; }
+.dic-contenu { flex: 1; font-size: 16px; line-height: 1.35; }
+.dic-contenu p { margin: 0 0 8px; }
+.dic-contenu .dic-fort { font-weight: 900; }
+.dic-contenu .dic-petit { margin: 6px 0 8px; font-size: 15px; }
+.dic-savoir summary { display: flex; align-items: center; min-height: var(--k-tactile); font-weight: 900; cursor: pointer; }
+.dic-savoir summary::after { content: "▾"; margin-left: 8px; color: var(--k-texte2); }
+.dic-savoir[open] summary::after { content: "▴"; }
+.dic-savoir ul { display: grid; gap: 6px; margin: 0 0 8px; padding-left: 20px; }
+/* « Bon à savoir » ouvert, le texte défile sous les boutons : un trait, d'un bord à l'autre, dit où il passe dessous. */
+#dic-pret:has(.dic-savoir[open]) .fin-pied { margin: 0 -16px; padding-right: 16px; padding-left: 16px; border-top: 2px solid var(--k-trait); }
+#dictee .fin-pied { display: grid; gap: 12px; }
+#dictee .dic-note { margin: 0; font-size: 15px; line-height: 1.35; }
+.dic-duo { display: flex; gap: 12px; }
+/* « Tester le son » et « Commencer » côte à côte : sans capitales (règle du pied plus bas), chacun tient sur une ligne à 375 px. */
+#dictee .dic-duo .bouton { flex: 1 1 0; padding: 10px 4px; white-space: nowrap; }
+
+.dic-zone {
+  position: fixed; top: 0; right: 0; left: 0; z-index: 11; display: flex; flex-direction: column; height: 100vh; height: 100dvh;
+  padding: env(safe-area-inset-top) max(16px, env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  overflow: hidden; color: var(--k-texte); background: var(--k-fond); text-align: center;
+}
+.dic-texte { display: flex; flex: 1; flex-direction: column; min-height: 0; overflow: hidden; }
+.dic-bloc { margin: auto 0; }
+.dic-texte p { margin: 0; }
+.dic-mot { display: block; white-space: nowrap; }
+.dic-ensuite { min-height: 1.3em; font: 900 clamp(22px, 7vw, 32px)/1.3 var(--k-police); }
+.dic-chiffre { font: 800 var(--dic-chiffre, 200px)/1 var(--k-police); font-variant-numeric: tabular-nums; }
+.dic-mots .dic-mot, .dic-cote, .dic-kihap { font: 800 var(--dic-nom, 78px)/1.02 var(--k-police); }
+.dic-francais { font: 800 clamp(28px, 8vw, 34px)/1.3 var(--k-police); }
+.dic-sans-son { font: 800 18px/1.3 var(--k-police); }
+.dic-atoi .dic-mots .dic-mot { font-size: clamp(64px, 26vw, 120px); }
+.dic-pied { display: grid; flex: none; padding-top: 8px; }
+.dic-pied .bouton { width: 100%; min-height: 72px; font-size: 24px; }
+/* Le titre reçoit le focus à l'ouverture, pour VoiceOver : pas de cadre. */
+#dictee h2:focus, #dictee h2:focus-visible { outline: none; }
+/* Au claquement : fond et texte échangés, gauche et droite compris (leur couleur ne se lirait plus). */
+.dic-zone.dic-inverse { color: var(--k-fond); background: var(--k-texte); }
+.dic-inverse .dic-cote { color: inherit; }
+/* Téléphone couché : le chiffre passe à gauche du nom. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .dic-bloc { display: flex; align-items: center; justify-content: center; gap: 40px; }
+}
+/* Corrections du directeur artistique (24/12). */
+.dic-contenu h2 { font: 900 29px/1.1 var(--k-police); } /* « En pause » et « C'est fini. » aussi gras que les autres titres */
+#dic-reprise { font-size: 21px; line-height: 1.3; }
+.dic-texte { margin: 8px 0 12px; } /* en marge, pas en padding : ajuster() mesure clientHeight, qui compterait le padding */
+.dic-inverse .dic-pied .bouton { color: inherit; background: transparent; } /* au claquement, « Pause » ne domine pas le geste */
+#dictee .fin-pied .bouton { text-transform: none; letter-spacing: 0; }
+@media (min-height: 600px) {
+  .dic-contenu > p { margin-bottom: 14px; }
+  .dic-contenu .dic-petit { margin: 8px 0 22px; }
+}
+@media (max-height: 599px) {
+  /* Avec un message, le pied grandit : on le resserre pour que les boutons de rythme restent entiers. */
+  #dictee .fin-pied:has(.dic-note:not([hidden])) { gap: 8px; margin: 0 -16px; padding: 8px 16px calc(14px + env(safe-area-inset-bottom)); border-top: 2px solid var(--k-trait); }
+  #dictee .dic-note { font-size: 14px; line-height: 1.3; }
+  #dic-son-aide { padding-top: 8px; }
+}
+
+/* ---------------------------------------------------------------------------
+   « Dis son nom » : la carte en tête de Réviser, puis l'écran #nom.
+   --------------------------------------------------------------------------- */
+/* La carte, et les carrés qui rétrécissent pour lui laisser la place (--i : la hauteur de leur image). */
+#reviser { --reste: calc(100dvh - env(safe-area-inset-bottom) - 331px); --a: clamp(96px, var(--reste) * .3, 132px); --i: clamp(114px, (var(--reste) - var(--a)) / 2, 173px); }
+#reviser .tete-service { margin-bottom: 10px; }
+#reviser .carres { gap: 10px; margin-bottom: 10px; }
+#reviser .carre-image { height: var(--i); aspect-ratio: auto; background: radial-gradient(circle at 50% 54%, var(--k-rond) 0 calc(var(--i) * .43), var(--k-ciel) calc(var(--i) * .43 + .7px)); }
+#reviser .carre-image img { object-fit: contain; }
+.carre-cadre { position: absolute; top: 0; left: 50%; height: 100%; aspect-ratio: 169 / 176; transform: translateX(-50%); container-type: size; }
+.dsn-carte { position: relative; display: block; box-sizing: border-box; height: var(--a); margin-bottom: 10px; overflow: hidden; color: var(--k-planche-texte); text-decoration: none; border: 2px solid var(--k-trait); border-bottom-width: 5px; border-radius: var(--k-rayon-carte); background: radial-gradient(circle at calc(100% - 74px) 52%, var(--k-rond) 0 calc(var(--a) * .46), var(--k-ciel) calc(var(--a) * .46 + .7px)); }
+.dsn-carte:active { transform: translateY(2px); }
+.dsn-carte:focus-visible { outline: 2px solid var(--k-id); outline-offset: 2px; }
+.dsn-carte > img { position: absolute; right: 14px; bottom: 2px; height: calc(100% - 6px); }
+.dsn-bulle { position: absolute; top: 50%; left: 10px; right: calc(var(--a) * .78 + 26px); display: grid; align-content: center; justify-items: center; gap: 2px; box-sizing: border-box; height: calc(100% - 22px); transform: translateY(-50%); text-align: center; white-space: nowrap; background: var(--k-planche); border: 2.5px solid var(--k-planche-texte); border-radius: 18px; }
+.dsn-queue { position: absolute; right: -17px; top: 50%; width: 21px; height: 26px; margin-top: -8px; transform: scaleX(-1); }
+.dsn-queue-fond { fill: var(--k-planche); }
+.dsn-queue-trait { fill: none; stroke: var(--k-planche-texte); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.dsn-bulle b { font: 900 27px/1.1 var(--k-police); }
+.dsn-bulle span { font: 800 16px/1.2 var(--k-police); }
+@media (max-width: 359px) { .dsn-bulle b { font-size: 24px; } .dsn-bulle span { font-size: 14px; } }
+/* Téléphone couché : la carte passe sur la ligne du titre, et les quatre carrés gardent la taille et la place de la v25,
+   au-dessus de la barre d'onglets. */
+@media (orientation: landscape) and (max-height: 500px) {
+  #reviser { position: relative; --a: 44px; }
+  #reviser .carres { gap: 12px; }
+  #reviser .carre-image { height: auto; aspect-ratio: 169 / 176; background: radial-gradient(circle at 50% 54%, var(--k-rond) 0 50%, var(--k-ciel) 50.5%); }
+  .dsn-carte { position: absolute; top: 6px; right: 0; left: 160px; margin: 0; background: radial-gradient(circle at calc(100% - 30px) 52%, var(--k-rond) 0 19px, var(--k-ciel) 19.7px); }
+  .dsn-bulle { right: 66px; left: 10px; grid-auto-flow: column; align-items: center; justify-content: center; gap: 10px; height: calc(100% - 8px); border-radius: 14px; }
+  .dsn-queue { right: -11px; width: 17px; height: 20px; margin-top: -10px; }
+  .dsn-bulle b { font-size: 19px; }
+  .dsn-bulle span { font-size: 14px; }
+}
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 599px) {
+  .dsn-carte { left: 148px; }
+  .dsn-bulle { gap: 8px; }
+  .dsn-bulle b { font-size: 18px; }
+  .dsn-bulle span { font-size: 13px; }
+}
+
+/* La question. Une seule hauteur d'élève (--h) pour les quatre états. */
+:is(#nom, #sea-question) { padding: 0; }
+.dsn { --marge: max(16px, env(safe-area-inset-bottom)); --h: clamp(204px, calc(100dvh - 462px - var(--marge)), 350px); display: flex; flex-direction: column; box-sizing: border-box; min-height: 100vh; min-height: 100dvh; padding: 0 0 var(--marge); }
+/* La croix reste en haut quand la page remonte au-dessus du bandeau : l'en-tête colle, fond plein, sous la zone sûre. */
+.dsn .lecon-tete { position: sticky; top: 0; z-index: 10; margin-bottom: 4px; padding: max(10px, env(safe-area-inset-top)) 0 4px; background: var(--k-page); }
+.dsn-tete { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 30px; margin-bottom: 8px; }
+:is(#nom, #sea-question) h2.consigne { margin: 0; font-size: 24px; line-height: 30px; white-space: nowrap; }
+.dsn-tete .etiquette { margin: 0; padding: 5px 8px; white-space: nowrap; }
+/* Sous 375 de large, « Quel est ce geste ? » et « On le revoit » ne tenaient plus côte à côte : la page s'élargissait. */
+@media (max-width: 374px) {
+  :is(#nom, #sea-question) h2.consigne { font-size: 20px; }
+  .dsn-tete .etiquette { padding: 4px 6px; font-size: 11px; letter-spacing: .02em; }
+}
+:is(#nom, #sea-question) .geste-tapis { position: relative; flex: none; width: 100%; max-width: none; height: var(--h); margin: 0; overflow: hidden; border-radius: var(--k-rayon-carte); background: radial-gradient(circle at 50% 52%, var(--k-rond) 0 calc(var(--h) * .44), var(--k-ciel) calc(var(--h) * .44 + .7px)); }
+:is(#nom, #sea-question) .geste-cadre { width: 100%; height: 100%; aspect-ratio: auto; overflow: visible; background: none; border-radius: 0; }
+/* L'image d'attente à l'échelle du cadre de la 3D (contenu/dis_son_nom.js, placeDeLImage). */
+:is(#nom, #sea-question) .geste-cadre img { position: absolute; left: calc(50% + var(--dsn-dx) * var(--h)); bottom: calc(var(--dsn-bas) * var(--h)); width: auto; max-width: none; height: calc(var(--dsn-hauteur) * 100%); aspect-ratio: 1; transform: translateX(-50%); }
+/* « Rejouer » ne sert qu'avec « Réduire les animations » : sans elle, la boucle tourne d'elle-même. */
+:is(#nom, #sea-question) .geste-rejouer { display: none; }
+@media (prefers-reduced-motion: reduce) { :is(#nom, #sea-question) .geste-rejouer { display: grid; } }
+/* Un coup de pied qui ne peut pas bouger : deux cadres côte à côte, jamais deux élèves dans le même. */
+.dsn-duo { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex: none; height: var(--h); }
+.dsn-temps { --d: min(var(--h) * .82, 160px); position: relative; overflow: hidden; border-radius: var(--k-rayon-carte); background: radial-gradient(circle at 50% calc(100% - min(var(--h), 257px) * .5), var(--k-rond) 0 calc(var(--d) / 2), var(--k-ciel) calc(var(--d) / 2 + .7px)); }
+.dsn-temps img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.dsn-numero { position: absolute; top: 8px; left: calc(50% - 17px); z-index: 1; display: grid; place-items: center; box-sizing: border-box; width: 34px; height: 34px; font: 900 21px/1 var(--k-police); color: var(--k-planche-texte); background: var(--k-planche); border: 2px solid var(--k-planche-texte); border-radius: 50%; }
+.dsn-fleche { position: absolute; top: 8px; left: 50%; width: 34px; height: 34px; margin-left: -17px; }
+.dsn-duo:not(:has(.dsn-temps + .dsn-temps)) .dsn-fleche { display: none; }
+.dsn-fleche svg { display: block; width: 100%; height: 100%; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.dsn-fleche-fond { stroke: var(--k-planche); stroke-width: 9; }
+.dsn-fleche-trait { stroke: var(--k-planche-texte); stroke-width: 4.5; }
+/* Petit écran : les numéros en bas, dans le coin que l'élève laisse libre. */
+@media (max-height: 760px) { .dsn-numero, .dsn-fleche { top: auto; bottom: 8px; } .dsn-numero { left: 8px; } .dsn-duo.a-droite .dsn-numero { left: auto; right: 8px; } }
+/* En bâtons : les mêmes traits qu'au Lexique (« #images svg »), le pied fantôme caché. */
+:is(#nom, #sea-question) .geste-cadre svg .l { stroke: var(--k-gauche); stroke-linecap: round; }
+:is(#nom, #sea-question) .geste-cadre svg .r { stroke: var(--k-droite); stroke-linecap: round; }
+:is(#nom, #sea-question) .geste-cadre svg .k { stroke: var(--k-texte); stroke-linecap: round; }
+:is(#nom, #sea-question) .geste-cadre svg .fl { fill: var(--k-gauche); }
+:is(#nom, #sea-question) .geste-cadre svg .fr { fill: var(--k-droite); }
+:is(#nom, #sea-question) .geste-cadre svg .fist { stroke: var(--k-fond); stroke-width: 2.5; }
+:is(#nom, #sea-question) .geste-cadre svg .torso { fill: var(--k-torse); stroke: var(--k-torse); stroke-width: 4; stroke-linejoin: round; }
+:is(#nom, #sea-question) .geste-cadre svg .hd { fill: var(--k-fond); stroke: var(--k-texte); stroke-width: 3; }
+:is(#nom, #sea-question) .geste-cadre svg .footl { fill: var(--k-gauche); opacity: .85; }
+:is(#nom, #sea-question) .geste-cadre svg .footr { fill: var(--k-droite); opacity: .85; }
+:is(#nom, #sea-question) .geste-cadre svg .grid { stroke: var(--k-tapis-grille); stroke-width: 1; }
+:is(#nom, #sea-question) .geste-cadre svg .mark { stroke: var(--k-marque); stroke-linecap: round; fill: none; }
+:is(#nom, #sea-question) .geste-cadre svg .gz { stroke: var(--k-texte); stroke-width: 2; stroke-dasharray: 6 6; opacity: .3; fill: none; }
+:is(#nom, #sea-question) .geste-cadre svg .gz.on { opacity: .85; stroke-width: 3; }
+:is(#nom, #sea-question) .geste-cadre svg .gzh { fill: var(--k-texte); opacity: .3; }
+:is(#nom, #sea-question) .geste-cadre svg .gzh.on { opacity: .85; }
+:is(#nom, #sea-question) .geste-cadre svg :is(.ghostl, .ghostr) { display: none; }
+/* La consigne du juge, en deux tailles, sous l'élève ; l'espace jusqu'au bouton reste libre (la place du micro). */
+.dsn-invite { margin: 14px 0 0; font: 900 24px/1.2 var(--k-police); text-align: center; text-wrap: balance; }
+.dsn-invite span { display: block; margin-bottom: 4px; font: 800 17px/1.3 var(--k-police); color: var(--k-texte2); }
+.dsn-choisir { margin: 12px 0 0; font: 800 17px/23px var(--k-police); color: var(--k-texte2); text-align: center; }
+.dsn-choisir:focus { outline: none; }
+.dsn.temps1 .choix { margin-top: auto; padding-top: 10px; padding-bottom: 4px; }
+.dsn.temps2 .choix { margin-top: 8px; }
+.dsn.vu .choix { margin-top: 12px; }
+.dsn.temps2 .choix, .dsn.vu .choix { grid-template-columns: 1fr 1fr; }
+.dsn .reponse-mot { padding: 8px 6px; line-height: 1.15; }
+.dsn.vu .choix button:not(.juste, .faux) { display: none; }
+.dsn.vu .choix:not(:has(.faux)) .juste { grid-column: 1 / -1; justify-self: center; width: calc(50% - 5px); }
+
+/* Le bandeau : celui de la leçon, avec le nom, son écriture, le haut-parleur, puis la définition en pleine largeur. */
+:is(#nom, #sea-question, #et-apres) .correction { grid-template-columns: 40px minmax(0, 1fr); row-gap: 0; padding: 14px 20px max(18px, env(safe-area-inset-bottom)); }
+:is(#nom, #sea-question, #et-apres) .correction-pastille { grid-row: 1; }
+:is(#nom, #sea-question, #et-apres) .correction-detail { grid-column: 1 / -1; grid-row: 2; margin: 6px 0 0; line-height: 1.35; }
+:is(#nom-continuer, #sea-q-continuer, #eta-continuer) { grid-column: 1 / -1; grid-row: 3; width: 100%; margin: 12px 0 4px; text-transform: uppercase; letter-spacing: .04em; }
+:is(#nom, #sea-question, #et-apres) .correction.juste > .principal { color: var(--k-juste-sur); background: var(--k-juste); box-shadow: 0 var(--k-relief) 0 var(--k-juste-relief); }
+:is(#nom, #sea-question, #et-apres) .correction.faux > .principal { color: var(--k-faux-sur); background: var(--k-faux); box-shadow: 0 var(--k-relief) 0 var(--k-faux-relief); }
+:is(#nom, #sea-question, #et-apres) .correction > .principal:active:not(:disabled) { box-shadow: none; }
+.dsn-nom { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 10px; }
+.dsn-bonne { grid-column: 1 / -1; font-size: 15px; line-height: 20px; }
+.dsn-nom b { grid-column: 1; font: 900 26px/1.1 var(--k-police); }
+.dsn-nom .ecouter { grid-column: 2; margin: 0; }
+.dsn-ko { grid-column: 1; font: 800 19px/23px var(--k-police); }
+.dsn-nom .voix-courte { grid-column: 1 / -1; justify-self: end; margin-top: -20px; color: inherit; }
+.dsn-nom .ecouter-erreur { grid-column: 1 / -1; color: var(--k-texte); }
+.dsn-def { display: block; margin-top: 4px; }
+.dsn-plus { display: block; grid-column: 1 / -1; margin-top: 6px; font: 800 15px/1.3 var(--k-police); color: inherit; }
+
+/* La fin. */
+.dsn-fin { display: flex; flex-direction: column; box-sizing: border-box; min-height: 100vh; min-height: 100dvh; padding: 20px 0 0; }
+.dsn-haut { display: grid; justify-items: center; margin: auto 0; text-align: center; }
+.dsn-buste { display: block; width: clamp(96px, 100dvh - 604px, 176px); aspect-ratio: 1; overflow: hidden; border-radius: 50%; background: radial-gradient(circle at 50% 50%, var(--k-rond) 0 56%, var(--k-ciel) 56.5%); }
+.dsn-buste img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#nom h2.dsn-score { margin: 10px 0 0; font: 900 48px/1.05 var(--k-police); }
+#nom h2.dsn-score:focus { outline: none; }
+.dsn-premier { margin: 2px 0 0; font: var(--k-t-courant); color: var(--k-texte2); }
+.dsn-revoir { margin: 18px 0 14px; }
+.dsn-revoir h3 { margin: 0 0 8px; font: 900 19px/1.2 var(--k-police); }
+.dsn-liste { margin: 0; padding: 0; overflow: hidden; list-style: none; background: var(--k-fond); border: 2px solid var(--k-trait); border-bottom-width: 5px; border-radius: var(--k-rayon-carte); }
+.dsn-liste li { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: center; gap: 2px 12px; padding: 8px 12px 8px 8px; }
+.dsn-liste li + li { border-top: 2px solid var(--k-trait); }
+.dsn-vignette { display: block; width: 72px; height: 72px; overflow: hidden; border-radius: 12px; background: radial-gradient(circle at 50% 54%, var(--k-rond) 0 32px, var(--k-ciel) 32.7px); }
+.dsn-vignette img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.dsn-liste p { margin: 0; font: 900 19px/1.2 var(--k-police); }
+.dsn-liste p span { display: block; font: 800 16px/1.3 var(--k-police); color: var(--k-texte2); }
+.dsn-liste .ecouter { margin: 0; }
+.dsn-liste .ecouter-erreur { grid-column: 1 / -1; }
+.dsn-voix { margin: 6px 4px 0; font: 800 13px/1.3 var(--k-police); color: var(--k-texte2); text-align: right; }
+.dsn-fin .fin-pied { display: grid; gap: 10px; }
+.dsn-fin .fin-pied .bouton { box-sizing: border-box; text-align: center; text-decoration: none; text-transform: none; letter-spacing: 0; }
+
+/* ---------------------------------------------------------------------------
+   La séance de 15 minutes (#seance, ecrans/seance.js), version 1 « L'élève d'abord » de la maquette v2-seance : un tapis
+   dont le bord se remplit, un soleil qui se lève, l'élève en grand. Un écran de travail couvre la fenêtre et ne défile
+   pas ; les pages (avant, pause, « J'ai mal », fin) défilent et gardent leurs boutons en pied. La crème cernée d'encre
+   veut dire « ta santé », jour et nuit. Les tailles en grand sont réduites si besoin par ajuster(), jamais sous --sea-min.
+   --------------------------------------------------------------------------- */
+#seance { --sea-soleil: #FFD45E; --sea-contour: #231838; --sea-piste: #FFFFFF; --sea-encre: #231838; padding: 0; }
+@media (prefers-color-scheme: dark) { #seance { --sea-soleil: #7A5BA8; --sea-contour: #0B0A12; --sea-piste: #34304A; } }
+#seance p { margin: 0; }
+#seance h2 { color: var(--k-texte); }
+/* Le titre reçoit le focus à l'ouverture, pour VoiceOver : pas de cadre, comme à la dictée. */
+#seance h2:focus, #seance h2:focus-visible { outline: none; }
+
+/* ---- L'écran de travail ---- */
+#seance .sea-travail { position: fixed; inset: 0; z-index: 11; display: flex; flex-direction: column; padding: 12px 16px max(14px, env(safe-area-inset-bottom)); overflow: hidden; color: var(--k-texte); background: var(--k-page); }
+.sea-grand, .sea-compte, .sea-cote, .sea-temps, .sea-chiffre { font-family: var(--k-police); font-weight: 900; line-height: 1; white-space: nowrap; }
+.sea-grand span, .sea-cote > span { display: block; }
+.sea-temps, .sea-compte b, .sea-chiffre { font-variant-numeric: tabular-nums; }
+/* L'avancée : quatre parties, aussi longues que leur durée. Faite, pleine ; en cours, elle se remplit ; à venir, vide. */
+.sea-avance { display: flex; flex: none; gap: 5px; }
+.sea-avance i { position: relative; flex: var(--d) 0 0; box-sizing: border-box; height: 16px; overflow: hidden; background: var(--sea-piste); border: 2.5px solid var(--sea-contour); border-radius: 8px; }
+.sea-avance i::before { content: ""; position: absolute; inset: 0; background: var(--k-id); transform: scaleX(var(--p, 0)); transform-origin: 0 50%; }
+.sea-tete { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 12px; height: 64px; margin: 4px 2px 2px; }
+.sea-partie { font: 900 26px/1.1 var(--k-police); }
+.sea-compte { display: flex; flex: 0 1 auto; align-items: baseline; gap: 12px; min-width: 0; font-size: 64px; --sea-min: 40; }
+.sea-nom { flex: none; max-width: 45%; font: 900 20px/1.12 var(--k-police); text-align: right; }
+.sea-temps { flex: none; margin-left: auto !important; font-size: 52px; }
+.sea-cadre { position: relative; display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; min-height: 0; padding: 22px; }
+.sea-fond { position: absolute; inset: 8px; overflow: hidden; container-type: size; background: var(--k-ciel); border-radius: 26px; }
+.sea-fond::before { content: ""; position: absolute; top: calc(108% - 56% * var(--soleil, 1)); left: 50%; width: min(100cqw, 94cqh); aspect-ratio: 1; background: var(--sea-soleil); border-radius: 50%; transform: translate(-50%, -50%); }
+.sea-cadre > :not(.sea-fond, .sea-minuterie) { position: relative; }
+.sea-minuterie { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; pointer-events: none; }
+.sea-minuterie .bord { stroke: var(--sea-contour); stroke-width: 16; }
+.sea-minuterie .piste { stroke: var(--sea-piste); stroke-width: 11; }
+.sea-minuterie .fait { stroke: var(--k-id); stroke-width: 11; }
+.sea-minuterie .cran { stroke: var(--sea-contour); stroke-width: 5; }
+.sea-grand { max-width: 100%; font-size: 82px; line-height: 1.02; text-align: center; --sea-min: 52; }
+#seance .sea-travail.route .sea-grand, #seance .sea-travail.souffle .sea-grand { margin: auto 0; font-size: 66px; }
+.sea-travail.route .sea-cadre, .sea-travail.souffle .sea-cadre { padding-bottom: 8px; }
+.sea-travail.route .sea-fond::before, .sea-travail.souffle .sea-fond::before { width: 100cqw; }
+/* L'élève en buste : il accompagne, il ne montre aucun geste. Coupé net par le bord du tapis. */
+.sea-ami { display: block; flex: none; width: min(74%, 30dvh); }
+.sea-ami img { display: block; width: 100%; }
+.sea-chiffre { font-size: clamp(130px, 27dvh, 230px); line-height: .86; --sea-min: 100; }
+#seance #sea-sous-chiffre { margin-top: 6px; font-size: 56px; }
+.sea-ensuite { font: 900 24px/1.2 var(--k-police); text-align: center; }
+/* L'élève et la salle : ils prennent tout le tapis. Une seule toile 3D dans l'app (ecrans/figure.js). */
+.sea-eleve { display: flex; flex: 1; gap: 6px; align-self: stretch; align-items: center; justify-content: center; min-height: 0; }
+#seance .sea-eleve .geste-tapis { width: 100%; height: 100%; margin: 0; }
+#seance .sea-eleve .geste-cadre { width: 100%; height: 100%; aspect-ratio: auto; overflow: visible; background: none; border-radius: 0; }
+#seance .sea-eleve .geste-cadre img, #seance .sea-eleve > .geste-image img { object-fit: contain; }
+/* Les fichiers sont sans miroir, l'élève de la séance est en miroir : ses images d'attente, de repli et les vignettes de
+   l'écran d'avant sont retournées. Pas les deux temps de Bandal, vus de dos (classe posée par ecrans/gestes.js) : son pied
+   droit y est déjà du côté du tien. */
+#seance :is(.sea-eleve, .sea-vignette) img:not(.de-dos) { transform: scaleX(-1); }
+#seance .sea-eleve > .geste-image { width: 100%; height: 100%; aspect-ratio: auto; background: none; }
+/* Avant le bruit, l'élève attend, immobile : opaque (rien ne passe au travers) et décoloré, plein au bruit. De nuit, plus sombre. */
+.sea-estompe { filter: saturate(.35) contrast(.5) brightness(1.18); }
+@media (prefers-color-scheme: dark) { .sea-estompe { filter: saturate(.35) contrast(.6) brightness(.85); } }
+/* Les deux images fixes d'un coup de pied : leurs fichiers ont beaucoup d'air autour de l'élève, on le rogne. */
+.sea-eleve figure { display: grid; flex: 1; justify-items: center; gap: 4px; min-width: 0; margin: 0; }
+#seance .sea-eleve figure .geste-image { width: 100%; aspect-ratio: 0.7; max-height: 100%; background: var(--k-rond); border-radius: 16px; }
+#seance .sea-eleve figure img { object-fit: cover; }
+.sea-eleve figure b { display: grid; place-items: center; width: 28px; height: 28px; font: 900 18px/1 var(--k-police); color: var(--sea-encre); background: var(--k-planche); border: 2px solid var(--sea-encre); border-radius: 50%; }
+.sea-dessous { flex: none; margin-top: 10px; padding: 10px 8px 12px; text-align: center; background: var(--k-fond); border: 2px solid var(--k-trait); border-bottom-width: 5px; border-radius: var(--k-rayon-carte); }
+.sea-dessous.sea-nu { padding: 4px 0; background: none; border: 0; }
+.sea-dessous.sea-deux { display: grid; align-items: center; }
+.sea-deux > * { grid-area: 1 / 1; min-width: 0; }
+.sea-deux > .sea-reserve { visibility: hidden; }
+.sea-dessous .sea-grand { font-size: 52px; --sea-min: 44; }
+.sea-ligne { display: block; font: 900 21px/1.2 var(--k-police); text-wrap: balance; }
+.sea-petit { display: block; font: 900 21px/1.2 var(--k-police); }
+/* Ce qui se lit à trois mètres, au Souffle et à « En place » : grand, à l'encre (la couleur reste au membre qui bouge). */
+/* Interligne serré : sur deux lignes, le bloc reste sous la hauteur de la phrase de la série, et le tapis ne bouge pas. */
+.sea-loin { display: block; font: 900 40px/1 var(--k-police); text-wrap: balance; }
+.sea-cote { display: block; font-size: 52px; line-height: 1.02; --sea-min: 40; }
+.sea-basse { color: var(--k-texte); } /* la couleur dit le côté, rien d'autre */
+.sea-muet { flex: none; margin-top: 6px !important; font: 900 16px/1.2 var(--k-police); text-align: center; }
+.sea-annonce { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+/* Les trois boutons. « J'ai mal » : ovale, crème cerné d'encre, un pansement, à l'écart des deux autres. */
+.sea-boutons { display: flex; flex: none; gap: 10px; margin-top: 12px; }
+.sea-boutons .bouton { flex: 1 1 0; min-width: 0; min-height: 60px; padding: 6px 8px; font-size: 20px; }
+#seance .sea-boutons .sea-mal { margin-left: 8px; }
+.sea-mal { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 7px; min-height: 60px; padding: 6px 17px 6px 14px; font: 900 20px/1 var(--k-police); color: var(--sea-encre); white-space: nowrap; background: var(--k-planche); border: 3px solid var(--sea-encre); border-radius: 30px; cursor: pointer; }
+.sea-mal svg { width: 26px; height: 26px; }
+.sea-mal:focus-visible { outline: 3px solid var(--k-id); outline-offset: 3px; }
+
+/* Très étroit (320 px) : les grands mots passent à la ligne au lieu d'être coupés, les boutons se resserrent. */
+@media (max-width: 359px) {
+  .sea-cadre .sea-grand { white-space: normal; --sea-min: 40; }
+  .sea-partie { font-size: 20px; }
+  #seance .sea-travail { padding-right: 10px; padding-left: 10px; }
+  .sea-travail .sea-cadre { padding: 14px 22px; } /* la bordure du tapis fait 16 points : un grand mot ne la touche pas */
+  #seance .sea-ami { display: none; }
+  #seance .sea-travail.seul .sea-chiffre { font-size: clamp(110px, 23dvh, 195px); } /* seconde série : le chiffre et son nom touchaient le tapis */
+  .sea-eleve figure { display: flex; flex-direction: column; align-items: center; align-self: stretch; }
+  #seance .sea-eleve figure .geste-image { flex: 1 1 0; min-height: 0; aspect-ratio: auto; }
+  #seance .sea-boutons { gap: 8px; }
+  #seance .sea-boutons .bouton { padding: 6px 0; font-size: 16px; }
+  #seance .sea-boutons .sea-mal { margin-left: 4px; padding: 6px 12px 6px 10px; font-size: 18px; }
+}
+
+/* Téléphone couché pendant le travail : le tapis n'a plus la place de l'élève, on le dit ; le temps continue. Caché et non
+   retiré (la figure garde sa taille), et « J'ai mal » reste entier. */
+.sea-couche { display: none; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .sea-cadre > :not(.sea-fond, .sea-minuterie) { visibility: hidden; }
+  .sea-cadre > .sea-couche { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 16px; font: 900 34px/1.1 var(--k-police); text-align: center; visibility: visible; }
+  #seance .sea-dessous, #seance .sea-muet { display: none; } /* plus fort que « .sea-dessous.sea-deux » */
+}
+
+/* ---- Les questions : celle de « Dis son nom » (plus haut) ---- */
+#seance #sea-question .dsn-choisir { margin-top: 12px; }
+#sea-question h2.consigne { margin: 0; font-size: 24px; line-height: 30px; }
+.sea-reponses { margin-top: 10px !important; font: 900 22px/1.3 var(--k-police); }
+
+/* ---- Les pages ---- */
+#seance .sea-page { display: flex; flex-direction: column; box-sizing: border-box; min-height: 100vh; min-height: 100dvh; padding-top: 12px; }
+#seance .sea-page .fin-pied { display: grid; gap: 10px; margin-top: auto; }
+#seance .sea-page .fin-pied .bouton { text-transform: none; letter-spacing: 0; line-height: 1.15; }
+#seance .sea-page .lecon-tete { margin-bottom: 4px; }
+#seance .sea-page .lecon-tete h2 { margin: 0; font: 900 25px/1.1 var(--k-police); }
+/* L'écran d'avant défile et son bouton ne colle jamais : il vient après les lignes de santé, et n'en cache aucune. */
+#seance .sea-p-avant .fin-pied { position: static; }
+/* Fenêtre basse, debout ou couché : un pied collé cacherait le bas du texte, « J'ai mal » compris. */
+@media (max-height: 599px) { #seance .sea-page .fin-pied { position: static; } }
+.sea-chauffe { position: absolute; top: 0; left: 0; width: 200px; height: 200px; visibility: hidden; pointer-events: none; }
+#sea-avant { position: relative; }
+.sea-gestes { display: grid; gap: 7px; margin: 0 0 8px; padding: 0; list-style: none; }
+.sea-gestes li { display: grid; grid-template-columns: 84px minmax(0, 1fr); overflow: hidden; background: var(--k-fond); border: 2px solid var(--k-trait); border-bottom-width: 5px; border-radius: var(--k-rayon-carte); }
+.sea-vignette { display: block; overflow: hidden; background: radial-gradient(circle at 50% 54%, var(--k-rond) 0 41%, var(--k-ciel) 41.6%); }
+#seance .sea-vignette .geste-image { width: 100%; height: 100%; aspect-ratio: auto; background: none; border-radius: 0; }
+#seance .sea-vignette img { object-fit: contain; object-position: 50% 54%; } /* l'élève au milieu de son rond, quelle que soit la hauteur de la carte */
+.sea-gestes li > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 6px; padding: 5px 7px 6px 10px; }
+.sea-geste-nom { font: 900 17px/1.1 var(--k-police); }
+.sea-gestes .bouton { min-height: 44px; padding: 2px 8px; font-size: 15px; }
+.sea-consigne { grid-column: 1 / -1; margin-top: 2px !important; font: 800 15px/1.2 var(--k-police); }
+.sea-regles { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.sea-regles li { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: 10px; font: 800 16px/1.22 var(--k-police); }
+.sea-regles svg { justify-self: center; width: 30px; height: 30px; }
+.sea-regles .sea-grande-icone { width: 40px; height: 40px; }
+.sea-regles .sea-arrete { margin: 0 -2px; padding: 7px 12px; font-size: 17px; font-weight: 900; color: var(--sea-encre); background: var(--k-planche); border: 2.5px solid var(--sea-encre); border-radius: 14px; }
+.sea-milieu { display: grid; justify-items: center; margin: auto 0; text-align: center; }
+.sea-buste { display: block; width: clamp(120px, 26dvh, 220px); aspect-ratio: 1; overflow: hidden; background: var(--sea-soleil); border-radius: 50%; }
+.sea-buste img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#seance .sea-milieu h2 { margin: 16px 0 6px; font: 900 44px/1.05 var(--k-police); }
+.sea-milieu p { font: 800 19px/1.35 var(--k-police); }
+#seance .sea-milieu .sea-eteint { margin-top: 14px; font: 800 15px/1.35 var(--k-police); }
+.sea-milieu .sea-reprise { font-size: 26px; font-weight: 900; text-wrap: balance; }
+.sea-calme b { display: block; margin-top: 14px; font-size: 26px; font-weight: 900; }
+#seance .sea-poomsae { margin-top: 14px; text-wrap: balance; }
+.sea-deux { display: flex; gap: 14px; }
+.sea-deux .bouton { flex: 1; min-height: 54px; }
+.sea-deux .sea-mal { min-height: 54px; }
+#seance .sea-p-mal h2 { margin: 14px 0; font: 900 42px/1.08 var(--k-police); }
+.sea-urgence { padding: 14px; color: var(--sea-encre); background: var(--k-planche); border: 3px solid var(--sea-encre); border-radius: var(--k-rayon-carte); }
+.sea-urgence p { margin: 0 0 12px !important; font: 900 21px/1.25 var(--k-police); }
+#seance .sea-urgence .bouton { box-sizing: border-box; gap: 10px; width: 100%; min-height: 64px; font-size: 24px; }
+.sea-suite { margin: 14px 2px 0 !important; font: 800 17px/1.35 var(--k-police); }
+#seance .sea-p-mal .fin-pied { gap: 2px; }
+.sea-erreur { min-height: 44px; font: 800 16px/1 var(--k-police); color: var(--k-texte); text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; cursor: pointer; }
+/* Fenêtre basse : « On arrête » se serre pour que « Fin » dépasse du bas et dise qu'il y a une suite, sans rien cacher. */
+@media (max-height: 599px) {
+  #seance .sea-p-mal h2 { margin: 4px 0 10px; font-size: 34px; }
+  .sea-suite { margin-top: 10px !important; }
+}
+/* Les bâtons : les mêmes traits qu'au Lexique (« #images svg »), sans lesquels aucun ne se voit ; le pied fantôme caché. */
+#seance svg .sol { stroke: var(--k-marque); stroke-width: 2; stroke-linecap: round; }
+#seance svg .epaules { stroke: var(--k-torse); stroke-width: 4; stroke-linecap: round; }
+#seance svg .l { stroke: var(--k-gauche); stroke-linecap: round; }
+#seance svg .r { stroke: var(--k-droite); stroke-linecap: round; }
+#seance svg .k { stroke: var(--k-texte); stroke-linecap: round; }
+#seance svg .fl { fill: var(--k-gauche); }
+#seance svg .fr { fill: var(--k-droite); }
+#seance svg .fist { stroke: var(--k-fond); stroke-width: 2.5; }
+#seance svg .torso { fill: var(--k-torse); stroke: var(--k-torse); stroke-width: 4; stroke-linejoin: round; }
+#seance svg .hd { fill: var(--k-fond); stroke: var(--k-texte); stroke-width: 3; }
+#seance svg .footl { fill: var(--k-gauche); opacity: .85; }
+#seance svg .footr { fill: var(--k-droite); opacity: .85; }
+#seance svg .grid { stroke: var(--k-tapis-grille); stroke-width: 1; }
+#seance svg .mark { stroke: var(--k-marque); stroke-linecap: round; fill: none; }
+#seance svg .gz { stroke: var(--k-texte); stroke-width: 2; stroke-dasharray: 6 6; opacity: .3; fill: none; }
+#seance svg .gz.on { opacity: .85; stroke-width: 3; }
+#seance svg .gzh { fill: var(--k-texte); opacity: .3; }
+#seance svg .gzh.on { opacity: .85; }
+#seance svg :is(.ghostl, .ghostr) { display: none; }
+
+/* ---------------------------------------------------------------------------
+   Les étapes à débloquer (ecrans/etapes.js) : la barre qui ne montre que les onglets ouverts, la carte « Prochaine étape »,
+   la feuille « Pas encore ouvert » et sa variante la fenêtre « Tu as débloqué », la première ouverture.
+   --------------------------------------------------------------------------- */
+
+/* Moins de cinq onglets : chacun garde au plus 96 px, et l'espace se partage. */
+.onglets.peu { grid-template-columns: repeat(var(--onglets-n), minmax(0, 96px)); justify-content: space-evenly; }
+/* « Tu débutes ? » sans réponse : ni barre ni bandeau, ni leur place. */
+body.sans-onglets { padding-bottom: 0 !important; }
+body.sans-onglets .onglets, body.sans-onglets .maj-bandeau { display: none; }
+
+.etape-carte { display: flex; align-items: center; gap: 14px; width: 100%; margin-top: 16px; padding: 10px 14px 9px 10px; font: inherit; text-align: left; color: var(--k-texte); background: var(--k-fond); border: 2px solid var(--k-trait); border-bottom-width: 5px; border-radius: var(--k-rayon-carte); cursor: pointer; }
+.etape-carte:focus-visible { outline: 2px solid var(--k-id); outline-offset: 2px; }
+.etape-vignette { position: relative; flex: none; width: 84px; height: 84px; overflow: hidden; background: var(--k-etape-ciel); border-radius: 14px; }
+.etape-vignette img, .etape-image img { position: absolute; max-width: none; }
+/* Sur la planche de l'élève : vide, elle a l'air pas chargée. */
+.etape-vignette-son svg { position: absolute; left: 47px; top: 5px; width: 17px; height: 17px; color: var(--k-planche-texte); }
+.etape-carte-texte { display: grid; flex: 1; gap: 3px; min-width: 0; }
+.etape-carte-rang { font: 900 15px/1.2 var(--k-police); color: var(--k-id-texte); }
+.etape-carte-titre { font: 900 22px/1.1 var(--k-police); }
+.etape-carte-reste { font: 800 16px/1.25 var(--k-police); color: var(--k-texte2); }
+.etape-chevron { display: flex; flex: none; color: var(--k-texte2); }
+.etape-avance { display: flex; align-items: center; gap: 10px; margin-top: 7px; }
+.etape-avance .barre { flex: 1; height: 12px; border-radius: 6px; background: var(--k-fond); overflow: hidden; }
+.etape-avance .barre-rempli { border-radius: 6px; }
+.etape-avance span:last-child { font: 900 15px/1 var(--k-police); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.etape-carte .etape-avance { margin-top: 4px; }
+.etape-carte .etape-avance .barre { height: 10px; border: 2px solid var(--k-trait); }
+
+/* La feuille du bas : l'image de l'élève dépasse au-dessus du bord ; le texte défile sous elle s'il ne tient pas. */
+.etape-feuille[open] { display: flex; flex-direction: column; width: 100%; max-width: 40rem; max-height: 100dvh; margin: auto auto 0; padding: 0; overflow: visible; color: var(--k-texte); background: none; border: 0; }
+.etape-feuille::backdrop { background: var(--k-voile); }
+body:has(.etape-feuille[open]) { overflow: hidden; }
+.etape-corps { position: relative; display: flex; flex-direction: column; min-height: 0; margin-top: 100px; padding: 0 20px calc(10px + env(safe-area-inset-bottom)); background: var(--k-fond); border-radius: 26px 26px 0 0; }
+@media (prefers-color-scheme: dark) { .etape-corps { background: var(--k-surface); box-shadow: 0 0 0 2px var(--k-trait); } }
+.etape-image { position: relative; flex: none; width: 184px; height: 184px; margin: -100px auto 0; }
+.etape-image::before { content: ""; position: absolute; inset: 0; background: var(--k-etape-ciel); border: 5px solid var(--k-fond); border-radius: 50%; }
+.etape-image.soleil::before, .etape-vignette.soleil { background: var(--k-etape-soleil); }
+@media (prefers-color-scheme: dark) { .etape-image::before { border-color: var(--k-etape-ciel-bord); } }
+.etape-defile { min-height: 0; overflow-y: auto; margin: 0 -4px; padding: 0 4px 8px; }
+/* Le texte de la planche, comme sur le carré « Lexique » de Réviser. */
+.etape-planche { position: absolute; left: 131px; top: 22px; display: grid; justify-items: center; gap: 1px; transform: translate(-50%, -50%); font: 900 16px/1 var(--k-police); color: var(--k-planche-texte); }
+.etape-planche [lang=ko] { font-size: 23px; }
+.etape-cadenas, .etape-pastille { position: absolute; display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; color: #fff; background: var(--k-etape-sombre); border: 4px solid var(--k-fond); border-radius: 50%; }
+@media (prefers-color-scheme: dark) { .etape-cadenas, .etape-pastille { color: var(--k-fond); background: var(--k-texte); border-color: var(--k-surface); } }
+.etape-pastille { width: 44px; height: 44px; }
+.etape-croix.guide-croix { position: absolute; top: 14px; right: 14px; margin: 0; }
+@media (prefers-color-scheme: dark) { .etape-croix.guide-croix { background: var(--k-trait); color: var(--k-texte); } }
+.etape-titre { margin: 8px 0 0; font: 900 28px/1.12 var(--k-police); text-align: center; text-wrap: balance; }
+.etape-titre:focus { outline: none; }
+.etape-rang { margin: 8px 0 0; font: 900 15px/1.2 var(--k-police); text-align: center; color: var(--k-texte2); }
+.etape-rang + .etape-titre { margin-top: 2px; }
+.etape-bloc { margin: 14px 0 0; }
+.etape-bloc h3 { margin: 0 0 3px; font: 900 15px/1.2 var(--k-police); color: var(--k-id-texte); }
+.etape-bloc p { margin: 0; font: 800 18px/1.32 var(--k-police); text-wrap: pretty; }
+.etape-bloc p + p { margin-top: 8px; }
+.etape-bloc ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.etape-bloc li { display: grid; grid-template-columns: 24px 1fr; gap: 8px; font: 800 18px/1.32 var(--k-police); }
+.etape-bloc li svg { color: var(--k-id-texte); }
+.etape-noms { display: grid; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; font: 900 20px/1.25 var(--k-police); text-align: center; }
+.etape-boutons { display: grid; gap: 12px; margin-top: 18px; }
+.etape-boutons .bouton { width: 100%; }
+@media (prefers-color-scheme: dark) { .etape-boutons .bouton:not(.principal) { background: var(--k-fond); } }
+/* Ce qu'il reste à faire : la phrase et la barre des mots vus. */
+.etape-reste { margin-top: 16px; padding: 12px 14px; background: var(--k-id-doux); border: 2px solid var(--k-id-bord); border-radius: var(--k-rayon-tuile); }
+.etape-reste b { display: block; font: 900 19px/1.25 var(--k-police); }
+
+/* Le buste de la mission s'efface sous le voile : le coup de pied des Défis lui arrivait au visage. */
+body:has(.etape-feuille[open]) .acc-buste { visibility: hidden; }
+/* La fenêtre qui annonce : la fin de leçon se vide et deux ronds clairs se lèvent derrière l'élève. */
+body:has(.etape-feuille.fete[open]) #fin > * { visibility: hidden; }
+.etape-feuille.fete::backdrop { background: none; }
+.fete .etape-corps { background: none; box-shadow: none; }
+.fete .etape-corps::before { content: ""; position: absolute; left: 50%; top: -233px; width: 450px; height: 450px; margin-left: -225px; background: radial-gradient(circle, var(--k-etape-rond-1) 0 150px, var(--k-etape-rond-2) 150.6px 224px, transparent 224.6px); }
+.fete .etape-corps::after { content: ""; position: absolute; inset: 0; z-index: 0; background: var(--k-fond); border-radius: 26px 26px 0 0; }
+.fete .etape-corps > * { position: relative; z-index: 1; }
+@media (prefers-color-scheme: dark) { .fete .etape-corps::after { background: var(--k-surface); box-shadow: 0 0 0 2px var(--k-trait); } }
+@media (max-width: 379px) { .etape-titre { font-size: 26px; } .etape-carte { gap: 10px; padding-right: 8px; } .etape-carte-reste { font-size: 15px; } }
+@media (max-height: 599px) { .etape-image { zoom: .7; } .etape-corps { margin-top: 70px; } }
+
+/* La première ouverture : un écran entier, une question, deux réponses. */
+#premiere { display: flex; flex-direction: column; min-height: 100dvh; padding: calc(8px + env(safe-area-inset-top)) 0 calc(12px + env(safe-area-inset-bottom)); }
+.premiere-accueil { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.premiere-image { position: relative; width: 216px; height: 216px; overflow: hidden; background: var(--k-etape-halo); border-radius: 50%; }
+.premiere-image img { position: absolute; left: 6px; top: 22px; width: 204px; max-width: none; }
+.premiere-bienvenue { margin: 14px 0 0; font: 900 18px/1.3 var(--k-police); color: var(--k-texte2); }
+.ecran h2.premiere-question { margin: 2px 0 0; font: 900 38px/1.1 var(--k-police); }
+.premiere-reponses { display: grid; gap: 14px; margin-top: 16px; }
+.premiere-reponses .bouton { display: grid; gap: 4px; justify-items: start; width: 100%; padding: 14px 18px; text-align: left; }
+/* L'orange foncé de la mission : la petite phrase blanche y passe 4,5 (3,5 seulement sur l'orange des boutons). */
+.premiere-reponses .bouton.principal { color: var(--k-banniere-texte); background: var(--k-banniere); box-shadow: 0 var(--k-relief) 0 var(--k-banniere-relief); }
+.premiere-reponses b { font: 900 22px/1.15 var(--k-police); }
+.premiere-reponses span { font: 800 17px/1.3 var(--k-police); }
+.premiere-note { margin: 14px 0 0; font: 800 15px/1.35 var(--k-police); text-align: center; color: var(--k-texte2); text-wrap: balance; }
+.premiere-code { margin: 4px 0 0; text-align: center; }
+.premiere-code a { display: inline-flex; align-items: center; min-height: var(--k-tactile); font: 900 15px/1.3 var(--k-police); color: var(--k-texte); }
+@media (max-height: 659px) {
+  .premiere-image { zoom: .62; }
+  .premiere-bienvenue { margin-top: 8px; }
+  .ecran h2.premiere-question { font-size: 32px; }
+  .premiere-reponses { gap: 10px; margin-top: 10px; }
+  .premiere-note { margin-top: 8px; }
+  .premiere-code { margin-top: 0; }
+}
+
+/* ---- « Et après ? » (#et-apres) : l'élève, la question dessous, puis trois cartes de front. --h est la seule hauteur,
+   la même avant et après la réponse : l'élève ne bouge pas. Sous 660 de haut il descend jusqu'à 150 et la page défile. ---- */
+#et-apres { --marge: max(16px, env(safe-area-inset-bottom)); --h: clamp(190px, calc(100dvh - 459px - var(--marge)), 350px); display: flex; flex-direction: column; box-sizing: border-box; min-height: 100vh; min-height: 100dvh; padding: 0 0 var(--marge); }
+@media not all and (min-height: 660px) { #et-apres { --h: clamp(150px, calc(100dvh - 459px - var(--marge)), 350px); } }
+#et-apres .lecon-tete { position: sticky; top: 0; z-index: 10; margin-bottom: 4px; padding: max(10px, env(safe-area-inset-top)) 0 4px; background: var(--k-page); }
+.eta-cadre { position: relative; flex: none; margin-top: 4px; }
+#eta-repere { position: absolute; top: 10px; left: 10px; min-width: 46px; width: auto; height: 46px; padding: 0 8px; font-size: 24px; border-radius: 23px; }
+#eta-scene { position: relative; height: var(--h); overflow: hidden; border-radius: var(--k-rayon-carte); background: radial-gradient(circle at 50% 52%, var(--k-rond) 0 calc(var(--h) * .44), var(--k-ciel) calc(var(--h) * .44 + .7px)); }
+#eta-scene :is(canvas, svg) { position: absolute; inset: 0; width: 100%; height: 100%; }
+#et-apres h2.consigne { margin: 12px 0 0; font-size: 28px; line-height: 34px; text-align: center; }
+#et-apres h2:focus, #eta-correction:focus { outline: none; }
+#eta-choix { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.eta-carte.reponse { display: flex; position: relative; flex-direction: column; min-width: 0; padding: 0; text-align: center; }
+.eta-image { position: relative; display: block; flex: none; width: 100%; aspect-ratio: 164 / 224; overflow: hidden; border-radius: 12px 12px 0 0; background: radial-gradient(circle at 50% 52%, var(--k-rond) 0 41%, var(--k-ciel) 41.6%); }
+.eta-image :is(img, svg) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
+/* « Bâtons » : sous une vignette, le sol garde la ligne du poomsae où se fait le geste, et dirait la réponse. */
+:is(.eta-image, .eta-vue) svg :is(.grid, .mark, .gz, .gzh) { display: none; }
+/* La flèche du regard, sous le grand bonhomme, ne vient qu'avec le mouvement : avant la réponse on la prendrait pour elle. */
+#et-apres:not(.vu, .baro, .revue) #eta-scene :is(.gz, .gzh) { display: none; }
+.eta-mots { display: flex; flex: 1; flex-direction: column; justify-content: center; box-sizing: border-box; min-height: 62px; padding: 4px 1px 5px; font: 800 15.5px/1.15 var(--k-police); }
+.eta-mots b { font-weight: 900; font-size: 16px; letter-spacing: -.01em; }
+@media (max-width: 385px) { .eta-mots { font-size: 14.8px; } } /* « coup de poing » reste sur une ligne à 375 */
+@media (max-width: 339px) { .eta-mots { font-size: 13px; } .eta-mots b { font-size: 14.5px; } #eta-choix { gap: 6px; } }
+
+/* La réponse : il reste la tienne et la bonne, l'image à gauche des mots, une croix et une coche en plus des couleurs. */
+#et-apres.vu #eta-choix { grid-template-columns: 1fr 1fr; }
+#et-apres.vu .eta-carte { flex-direction: row; align-items: stretch; text-align: left; }
+#et-apres.vu .eta-carte:not(.juste, .faux) { display: none; }
+#et-apres.vu #eta-choix:not(:has(.faux)) .juste { grid-column: 1 / -1; justify-self: center; width: calc(50% + 10px); }
+#et-apres.vu .eta-carte::after { content: ""; position: absolute; top: -9px; right: -6px; box-sizing: border-box; width: 26px; height: 26px; border: 2px solid var(--k-page); border-radius: 50%; background: var(--k-juste) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4L18 8' fill='none' stroke='white' stroke-width='3.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100%; }
+#et-apres.vu .eta-carte.faux::after { background: var(--k-faux) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 7l10 10M17 7L7 17' fill='none' stroke='white' stroke-width='3.8' stroke-linecap='round'/%3E%3C/svg%3E") center / 100%; }
+#et-apres.vu .eta-image { width: 56px; min-height: 67px; height: auto; aspect-ratio: auto; border-radius: 12px 0 0 12px; }
+#et-apres.vu .eta-mots { min-width: 0; min-height: 0; padding: 2px 1px 2px 7px; font-size: 15px; }
+@media (max-width: 339px) { #et-apres.vu .eta-image { width: 40px; } #et-apres.vu .eta-mots { font-size: 13px; padding-left: 5px; } }
+@media (min-width: 340px) and (max-width: 374px) { #et-apres.vu .eta-mots b { font-size: 15px; } } /* la croix ne mord pas la virgule */
+/* Écran court, faute à un carrefour : le bandeau dit la bonne suite, les deux cartes pousseraient l'élève hors de l'écran. */
+@media (orientation: portrait) and (max-height: 620px) { #et-apres.vu:has(.eta-pourquoi) #eta-choix { display: none; } }
+
+/* Le bandeau : le numéro, le côté exact, le geste et son nom ; après une faute à un carrefour, le plan et la phrase. */
+#eta-correction { padding: 10px 20px max(16px, env(safe-area-inset-bottom)); }
+#eta-correction .correction-detail { margin-top: 4px; line-height: 1.2; overflow-wrap: break-word; }
+#eta-continuer { margin-top: 8px; }
+.eta-suite { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; column-gap: 12px; }
+.eta-numero { display: grid; grid-row: 1 / span 2; place-items: center; box-sizing: border-box; width: 40px; height: 40px; font: 900 21px/1 var(--k-police); color: var(--k-planche-texte); background: var(--k-planche); border: 2px solid var(--k-planche-texte); border-radius: 50%; }
+.eta-suite b { font: 900 20px/1.1 var(--k-police); text-wrap: balance; }
+.eta-nom { font: 800 16px/1.2 var(--k-police); }
+.eta-nom strong { font-weight: 900; }
+.eta-nom [lang="ko"] { white-space: nowrap; }
+.eta-pourquoi { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: center; gap: 10px; margin-top: 7px; padding: 5px 10px 5px 6px; font: 800 16px/1.2 var(--k-police); color: var(--k-texte); background: var(--k-fond); border-radius: 14px; }
+@media (max-width: 339px) { .eta-pourquoi { grid-template-columns: 80px minmax(0, 1fr); gap: 8px; font-size: 14px; } }
+@media (max-width: 339px) { .eta-pourquoi .eta-plan { overflow: visible; } .eta-pourquoi .eta-plan .eta-depart { font-size: 14.5px; } } /* 10,5 points à l'écran */
+/* Téléphone couché : des cartes basses, pas trois affiches ; le plan passe à côté du numéro, la bonne carte reste entière. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .eta-image { aspect-ratio: auto; height: 130px; }
+  #eta-correction .correction-detail { display: flex; align-items: center; gap: 14px; }
+  .eta-suite { flex: 0 1 auto; min-width: 0; } /* il se resserre : « flex: none » poussait le nom hors du bandeau */
+  .eta-suite:not(:only-child) { max-width: 46%; }
+  .eta-pourquoi { flex: 1; grid-template-columns: 80px minmax(0, 1fr); margin-top: 0; }
+}
+.eta-plan { display: block; width: 100%; }
+.eta-plan text { font: 900 14px/1 var(--k-police); fill: var(--k-texte2); text-anchor: middle; opacity: .75; }
+.eta-plan text.on { font-size: 17px; fill: var(--k-texte); opacity: 1; }
+.eta-plan .eta-depart { font-size: 12.5px; opacity: 1; }
+.eta-l { stroke: color-mix(in srgb, var(--k-trait) 75%, var(--k-texte2)); stroke-width: 7; stroke-linecap: round; opacity: .5; }
+.eta-l.on { stroke: color-mix(in srgb, var(--k-trait) 45%, var(--k-texte)); stroke-width: 10; opacity: 1; }
+.eta-axe { stroke: color-mix(in srgb, var(--k-trait) 75%, var(--k-texte2)); stroke-width: 3; opacity: .5; }
+.eta-va path { fill: none; stroke: var(--k-id); stroke-width: 6; stroke-linecap: round; }
+.eta-va .eta-pointe { fill: var(--k-id); stroke-width: 3; stroke-linejoin: round; }
+.eta-rond { fill: var(--k-id); }
+
+/* Baro : la phrase à la place du titre, plus longue, et « Continuer » en bas. La barre est pleine, sans compte. */
+#et-apres.baro h2.consigne { font-size: 22px; line-height: 28px; text-wrap: balance; }
+#et-apres.baro #eta-compte { visibility: hidden; }
+#eta-suite { margin-top: auto; width: 100%; text-transform: uppercase; letter-spacing: .04em; }
+
+/* « Regarde bien » : trois cases à la place des cartes, qui ne se touchent pas ; celle qu'il refait est cerclée. */
+.eta-case.reponse { cursor: default; }
+/* Deux cases (la reprise du 1) : au milieu, à la largeur qu'elles auraient à trois. */
+#eta-choix:has(> .eta-case:first-child:nth-last-child(2)) { grid-template-columns: repeat(2, calc((100% - 16px) / 3)); justify-content: center; }
+.eta-case b { font: 900 19px/30px var(--k-police); }
+.eta-case i { position: absolute; inset: 0; display: grid; place-items: center; font: 900 64px/1 var(--k-police); font-style: normal; color: var(--k-texte); }
+.eta-case.eta-joue { border-color: var(--k-id); box-shadow: 0 0 0 2px var(--k-id); }
+.eta-case.eta-joue b { color: var(--k-id-sur); background: var(--k-banniere); border-radius: 0 0 10px 10px; }
+
+/* La fin : le visage, le score, les passages où l'on a calé. Les boutons restent en pied, même quand la page défile. */
+#et-apres.finie { padding-bottom: 0; }
+#et-apres.finie > :not(#eta-fin) { display: none; }
+#eta-fin { display: flex; flex: 1; flex-direction: column; padding-top: 20px; text-align: center; }
+.eta-haut { display: grid; justify-items: center; margin: auto 0; }
+.eta-buste { display: block; width: clamp(84px, 100dvh - 640px, 170px); aspect-ratio: 1; overflow: hidden; border-radius: 50%; background: radial-gradient(circle, var(--k-rond) 0 56%, var(--k-ciel) 56.5%); }
+.eta-buste img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#eta-fin h2 { margin: 8px 0 0; font: 900 48px/1.05 var(--k-police); }
+#eta-fin p { margin: 2px 0 0; font: var(--k-t-courant); color: var(--k-texte2); }
+#eta-fin .eta-bravo { margin-top: 18px; font: 900 24px/1.2 var(--k-police); color: var(--k-texte); text-wrap: balance; }
+.eta-revoir { margin: 14px 0 0; }
+#eta-fin .eta-cale { margin: 0 0 8px; font: 900 22px/1.2 var(--k-police); text-wrap: balance; }
+.eta-revoir ul { margin: 0; padding: 0; list-style: none; }
+.eta-liste { overflow: hidden; background: var(--k-fond); border: 2px solid var(--k-trait); border-bottom-width: 5px; border-radius: var(--k-rayon-carte); }
+.eta-liste li { display: grid; grid-template-columns: 60px 20px 60px minmax(0, 1fr); align-items: center; gap: 6px; padding: 7px 8px; text-align: left; }
+.eta-liste li + li { border-top: 2px solid var(--k-trait); }
+.eta-fleche { color: var(--k-texte); }
+.eta-passage { margin-left: 6px; font: 800 17px/1.2 var(--k-police); }
+.eta-passage b { display: block; font-weight: 900; font-size: 18px; }
+@media (max-width: 339px) { .eta-liste li { grid-template-columns: 50px 16px 50px minmax(0, 1fr); gap: 4px; padding: 7px 6px; } .eta-passage { margin-left: 2px; font-size: 14px; } .eta-passage b { font-size: 15px; } }
+.eta-grille { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+/* Au-delà de douze : six colonnes, trois rangées pleines au plus, rien ne s'arrête à mi-image sur les boutons. */
+.eta-grille:has(> li:nth-child(13)) { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.eta-grille .eta-vignette { border: 2px solid var(--k-trait); }
+.eta-vignette { display: block; overflow: hidden; background: var(--k-ciel); border-radius: 10px; }
+.eta-vignette .eta-vue { height: 62px; }
+.eta-vue { display: block; background-image: radial-gradient(circle at 50% 52%, var(--k-rond) 0 41%, transparent 41.6%); }
+.eta-vue :is(img, svg) { display: block; width: 100%; height: 100%; object-fit: contain; }
+.eta-vignette b { display: block; font: 900 15px/20px var(--k-police); text-align: center; color: var(--k-planche-texte); background: var(--k-planche); }
+@media (max-width: 339px) { .eta-vignette b { font-size: 13px; } } /* « Joumbi » entier dans la vignette à 320 */
+#eta-fin .fin-pied { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-bottom: var(--marge); }
+#eta-fin .fin-pied .bouton { box-sizing: border-box; min-width: 0; padding-right: 4px; padding-left: 4px; text-align: center; text-decoration: none; text-transform: none; letter-spacing: 0; }
+#eta-fin .fin-pied .principal, #eta-fin .fin-pied .principal:first-child + .bouton:last-child { grid-column: 1 / -1; }
+@media (max-width: 339px) { #eta-fin .fin-pied .bouton:not(.principal) { font-size: 14px; } } /* « Retour à Poomsae » sur une ligne : le pied reste bas */

@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kihapp 2</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
+  <meta name="theme-color" content="#A8D8FF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14121C" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="entete"><h1>Kihapp 2</h1></header>
+  <main>
+    <section id="accueil" class="ecran">
+      <dialog id="guide" class="guide-feuille" aria-labelledby="guide-titre"></dialog>
+      <div class="acc-haut">
+        <span id="acc-haut-ceinture" class="acc-haut-ceinture"><svg class="acc-ceinture-icone" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect x="2" y="12" width="28" height="7" rx="3"/><rect x="12" y="10" width="8" height="11" rx="2"/><path d="M13 21 L10 29 M19 21 L22 29" fill="none" stroke-width="3" stroke-linecap="round"/></svg>Blanche</span>
+        <span id="acc-haut-serie" class="acc-haut-serie" role="img"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" focusable="false"><path class="fin-flamme-corps" d="M16 3 C18 10 25 12 25 19 A9 9 0 0 1 7 19 C7 14 11 12 11 8 C13 10 14 11 16 3 Z"/><path class="fin-flamme-coeur" d="M16 15 C17 18 20 19 20 22 A4 4 0 0 1 12 22 C12 19 15 18 16 15 Z"/></svg><span id="acc-haut-nombre"></span></span>
+      </div>
+      <div id="acc-bandeaux"></div>
+      <a id="acc-pret" class="acc-pret" href="#pret">
+        <span class="acc-pret-texte">
+          <span id="acc-pret-passage" class="acc-pret-passage"></span>
+          <span id="acc-pret-barre" class="barre acc-pret-barre" role="progressbar" aria-label="Mots dits sans aide" aria-valuemin="0"><span class="barre-rempli"></span></span>
+          <span id="acc-pret-phrase" class="acc-pret-phrase"></span>
+        </span>
+        <svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 7 L21 16 L12 25" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <div id="acc-mission" class="acc-mission" hidden>
+        <img id="acc-mission-buste" class="acc-buste" src="bustes/buste-concentre.webp" alt="" width="150" height="143">
+        <h2 id="acc-mission-titre" class="acc-mission-titre">Mission du jour</h2>
+        <ul id="acc-mission-cases" class="acc-mission-cases" aria-labelledby="acc-mission-titre"></ul>
+        <p id="acc-mission-remplie" class="acc-mission-remplie" hidden>Mission du jour remplie.</p>
+      </div>
+      <a id="acc-seance" class="sea-carte" href="#seance">
+        <span class="sea-vignette"><img alt="" loading="lazy" data-adresse="images/coups/ap-tchagui-boucle.webp"></span>
+        <span><b>Séance de 15 minutes</b><span>Debout, téléphone posé</span></span>
+        <svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 7 L21 16 L12 25" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <button type="button" id="acc-etape" class="etape-carte" hidden></button>
+      <h2 id="acc-ceinture" class="ceinture"></h2>
+      <div id="acc-banniere" class="acc-banniere"></div>
+      <ul id="acc-unites" class="unites"></ul>
+      <div id="acc-actions" class="actions"></div>
+      <div class="cours">
+        <p id="acc-serie" class="serie"></p>
+        <button type="button" id="acc-cours" class="bouton">J'étais au cours</button>
+        <div id="acc-cours-choix" class="cours-choix" hidden>
+          <button type="button" class="bouton" data-jour="aujourdhui">Aujourd'hui</button>
+          <button type="button" class="bouton" data-jour="hier">Hier</button>
+        </div>
+      </div>
+    </section>
+    <section id="reviser" class="ecran" hidden>
+      <div class="tete-service"><h2 id="reviser-titre">Réviser</h2></div>
+      <a id="rev-nom" class="dsn-carte" href="#nom" data-image="images/nom/lancer-a.webp"><span class="dsn-bulle"><svg class="dsn-queue" viewBox="0 0 21 26" aria-hidden="true" focusable="false"><path class="dsn-queue-fond" d="M18.5 2 L2 19 L18.5 21 Z"/><path class="dsn-queue-trait" d="M15.75 4.8 L2 19 L15.75 20.7"/></svg><b>Dis son nom</b><span>10 gestes, à voix haute</span></span></a>
+      <ul class="carres" aria-labelledby="reviser-titre">
+        <li><a id="rev-examen" class="carre" href="#examen"><span class="carre-image carre-passage" data-image="images/carres/passage.webp"><span class="carre-cadre"><span class="carre-planche" aria-hidden="true">Jour J</span></span></span><span class="carre-titre">Passage ceinture jaune</span></a></li>
+        <li><a id="rev-examen-blanc" class="carre" href="#examen-blanc"><span class="carre-image carre-examen" data-image="images/carres/examen.webp"><span class="carre-cadre"><span class="carre-planche carre-gros" aria-hidden="true">?</span></span></span><span class="carre-titre">Examen blanc de lexique</span></a></li>
+        <li><a id="rev-lexique" class="carre" href="#lexique"><span class="carre-image carre-lexique" data-image="images/carres/lexique.webp"><span class="carre-cadre"><span class="carre-planche" aria-hidden="true"><span class="carre-mot"><span lang="ko">막기</span><span>Maki</span></span></span></span></span><span class="carre-titre">Lexique</span></a></li>
+        <li><a id="rev-images" class="carre" href="#images"><span class="carre-image carre-images" data-image="images/carres/images.webp"><span class="carre-cadre"><span class="carre-planche" aria-hidden="true"><span class="carre-mot"><span>Nelyeu</span><span>Tchagui</span></span></span></span></span><span class="carre-titre">Lexique en images</span></a></li>
+      </ul>
+      <ul class="moi-lignes">
+        <li><a id="rev-sources" href="#sources"><span class="moi-ligne-titre">Sources et doutes</span><span class="moi-ligne-fin"><svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 7 L21 16 L12 25" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+      </ul>
+    </section>
+    <section id="moi" class="ecran" hidden>
+      <div class="moi-tete">
+        <span id="moi-ti" class="moi-ti"></span>
+        <div class="moi-tete-texte">
+          <h2 id="moi-ceinture">Ceinture blanche, vers la jaune</h2>
+          <div class="moi-progression">
+            <span id="moi-barre" class="barre moi-barre" role="progressbar" aria-label="Progression vers la ceinture jaune" aria-valuemin="0"><span class="barre-rempli"></span></span>
+            <span id="moi-unite" class="moi-unite"></span>
+          </div>
+        </div>
+      </div>
+      <nav class="liens-service" aria-label="Réglages">
+        <p id="moi-etiquette-reglages" class="moi-etiquette">Réglages</p>
+        <ul class="moi-lignes" aria-labelledby="moi-etiquette-reglages">
+          <li><a id="moi-rythme" href="#reglages"><span class="moi-ligne-titre">Rythme de la dictée</span><span class="moi-ligne-fin"><span id="moi-rythme-valeur"></span><svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 7 L21 16 L12 25" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          <li><a id="moi-tout" href="#reglages?tout"><span class="moi-ligne-titre">Tout ouvrir</span><span class="moi-ligne-fin"><svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 7 L21 16 L12 25" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+          <li><a id="moi-code" href="#reglages"><span class="moi-ligne-titre">Code de sauvegarde</span><span class="moi-ligne-fin"><svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 7 L21 16 L12 25" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+        </ul>
+      </nav>
+      <p id="moi-phrase" class="moi-phrase">L'app prépare, le professeur corrige.</p>
+      <p class="carte-perte">Ta progression reste sur ce téléphone, sans compte. Si tu changes de téléphone ou effaces les données du navigateur, elle est perdue. Installe Kihapp sur l'écran d'accueil, et copie ton code de sauvegarde de temps en temps.</p>
+    </section>
+    <section id="lecon" class="ecran" hidden>
+      <div class="lecon-tete">
+        <button type="button" id="lecon-quitter" class="lecon-croix" aria-label="Quitter la leçon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+        <span id="lecon-barre" class="barre" role="progressbar" aria-label="Avancée de la leçon" aria-valuemin="0"><span class="barre-rempli"></span></span>
+        <span id="lecon-compte" class="lecon-compte"></span>
+      </div>
+      <p id="lecon-nouveau" class="etiquette nouveau" hidden>Nouveau</p>
+      <p id="lecon-rattrapage" class="etiquette rattrapage" hidden>On le revoit</p>
+      <h2 id="lecon-consigne" class="consigne"></h2>
+      <div id="lecon-sous" class="lecon-sous" hidden><span id="lecon-aide"></span></div>
+      <div id="lecon-mot" class="lecon-mot">
+        <span id="lecon-ti" class="lecon-ti"></span>
+        <div class="carte-mot">
+          <p id="lecon-question" class="question"></p>
+          <p id="lecon-hangeul" class="question-hangeul" lang="ko"></p>
+        </div>
+      </div>
+      <div id="lecon-geste" class="geste-question" hidden></div>
+      <div id="lecon-figure" class="lecon-figure" hidden></div>
+      <div id="lecon-reponse" class="lecon-reponse"></div>
+      <div id="lecon-choix" class="choix"></div>
+      <button type="button" id="lecon-verifier" class="bouton principal" hidden disabled>Vérifier</button>
+      <div id="lecon-correction" class="correction" hidden>
+        <span class="correction-pastille" aria-hidden="true">
+          <svg class="pastille-coche" viewBox="0 0 24 24" width="22" height="22" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="pastille-croix" viewBox="0 0 24 24" width="22" height="22" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+        </span>
+        <p id="lecon-retour" class="correction-titre" role="status"></p>
+        <p id="lecon-retour-detail" class="correction-detail"></p>
+        <div id="lecon-ecoute" class="lecon-ecoute"></div>
+        <button type="button" id="lecon-continuer" class="bouton principal" aria-describedby="lecon-retour lecon-retour-detail" hidden>Continuer</button>
+      </div>
+    </section>
+    <section id="fin" class="ecran" hidden>
+      <div id="fin-bandeaux"></div>
+      <div id="fin-1" class="fin-panneau">
+        <div id="fin-ti" class="fin-ti"></div>
+        <h2 id="fin-titre">Leçon finie !</h2>
+        <p id="fin-sous-titre" class="fin-sous-titre"></p>
+        <div class="fin-cartes">
+          <div id="fin-precision" class="fin-carte juste">
+            <p class="fin-etiquette">Précision</p>
+            <p class="fin-valeur"><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true" focusable="false"><circle class="fin-pastille-fond" cx="16" cy="16" r="13"/><path class="fin-pastille-coche" d="M10 16 L14 20 L22 11" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="fin-precision-valeur"></span></p>
+          </div>
+          <div id="fin-temps" class="fin-carte">
+            <p class="fin-etiquette">Temps</p>
+            <p class="fin-valeur"><svg class="fin-chrono" viewBox="0 0 32 32" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="16" cy="17" r="11" stroke-width="3"/><path d="M16 11 V17 L20 20 M13 3 H19" stroke-width="3" stroke-linecap="round"/></svg><span id="fin-temps-valeur"></span></p>
+          </div>
+        </div>
+        <p id="fin-score" class="score"></p>
+        <p id="fin-montes-titre" class="montes-titre" hidden>Tu as fait avancer :</p>
+        <ul id="fin-montes" class="montes"></ul>
+      </div>
+      <div id="fin-2" class="fin-panneau" hidden>
+        <svg class="fin-flamme" viewBox="0 0 32 32" width="96" height="96" aria-hidden="true" focusable="false"><path class="fin-flamme-corps" d="M16 3 C18 10 25 12 25 19 A9 9 0 0 1 7 19 C7 14 11 12 11 8 C13 10 14 11 16 3 Z"/><path class="fin-flamme-coeur" d="M16 15 C17 18 20 19 20 22 A4 4 0 0 1 12 22 C12 19 15 18 16 15 Z"/></svg>
+        <div id="fin-serie-titre" class="fin-serie-titre" tabindex="-1">
+          <p id="fin-serie-chiffre"></p>
+          <p id="fin-serie-mot"></p>
+        </div>
+        <div class="fin-semaine-carte">
+          <ul id="fin-semaine" class="fin-semaine" role="list"></ul>
+          <p id="fin-cours" class="fin-cours" hidden><span class="fin-cours-pastille"></span>Cours au club : ça compte.</p>
+        </div>
+        <p class="fin-note"></p>
+        <p id="fin-serie"></p>
+      </div>
+      <div class="fin-pied">
+        <div id="fin-points" class="fin-points" aria-hidden="true"><span class="fin-point courant"></span><span class="fin-point"></span></div>
+        <button type="button" id="fin-suite" class="bouton principal">Continuer</button>
+        <a href="#accueil" id="fin-accueil" class="bouton principal">Continuer</a>
+      </div>
+    </section>
+    <section id="defis" class="ecran" hidden>
+      <div id="defis-bandeaux"></div>
+      <div id="defis-defi" class="defi-encart" hidden>
+        <p id="defis-defi-texte" class="defi-encart-texte"></p>
+        <button type="button" id="defis-defi-relever" class="bouton principal">Relever le défi</button>
+        <button type="button" id="defis-defi-fermer" class="lecon-croix defi-encart-croix" aria-label="Fermer le défi reçu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="tete-service"><h2 id="defis-titre">Défis</h2></div>
+      <p class="reglage-aide">Réponds vite, sans te tromper. Tes leçons ne bougent pas.</p>
+      <div class="defi-cartes defi-cartes-jour">
+        <article class="defi-carte" data-mode="jour" aria-labelledby="defi-jour-titre">
+          <h3 id="defi-jour-titre">Défi du jour</h3>
+          <p class="defi-description">20 questions, les mêmes pour tout le monde aujourd'hui. Ta première partie terminée compte.</p>
+          <p class="defi-fixe">Toujours sur Tout le programme.</p>
+          <p class="defi-aujourdhui" hidden></p>
+          <p class="defi-record"></p>
+          <p class="defi-medaille" hidden></p>
+          <button type="button" class="bouton principal defi-jouer">Jouer</button>
+        </article>
+      </div>
+      <h3 id="defis-sur-quoi" class="defi-sur-quoi">Sur quoi ?</h3>
+      <div id="defis-pastilles" class="defi-pastilles" role="group" aria-labelledby="defis-sur-quoi"></div>
+      <p id="defis-mots" class="defi-mots" role="status"></p>
+      <p class="defi-note">Les médailles se gagnent sur Tout le programme.</p>
+      <div class="defi-cartes">
+        <article class="defi-carte" data-mode="chrono" aria-labelledby="defi-chrono-titre">
+          <h3 id="defi-chrono-titre">Chrono 60 secondes</h3>
+          <p class="defi-description">Un maximum de bonnes réponses en 60 secondes. Une suite sans faute multiplie les points.</p>
+          <p class="defi-record"></p>
+          <p class="defi-medaille" hidden></p>
+          <button type="button" class="bouton defi-jouer">Jouer</button>
+        </article>
+        <article class="defi-carte" data-mode="sans-faute" aria-labelledby="defi-sansfaute-titre">
+          <h3 id="defi-sansfaute-titre">Sans-faute</h3>
+          <p class="defi-description">5 secondes par question. La première erreur arrête la partie.</p>
+          <p class="defi-record"></p>
+          <p class="defi-medaille" hidden></p>
+          <button type="button" class="bouton defi-jouer">Jouer</button>
+        </article>
+      </div>
+    </section>
+    <section id="defi" class="ecran" hidden>
+      <div class="lecon-tete defi-tete">
+        <button type="button" id="defi-quitter" class="lecon-croix" aria-label="Quitter le défi"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+        <span id="defi-barre" class="barre defi-barre" role="progressbar" aria-label="Temps restant, en secondes" aria-valuemin="0"><span class="barre-rempli"></span></span>
+        <span id="defi-score" class="defi-score">0</span>
+        <span id="defi-multi" class="defi-multi" aria-live="polite">x1</span>
+        <span id="defi-progression" class="defi-progression" hidden></span>
+      </div>
+      <div id="defi-decompte" class="defi-decompte" role="status"></div>
+      <div id="defi-jeu" hidden>
+        <div class="carte-mot defi-carte-mot"><p id="defi-question" class="question"></p></div>
+        <div id="defi-choix" class="choix"></div>
+      </div>
+    </section>
+    <section id="defi-fin" class="ecran" hidden>
+      <div id="defi-fin-bandeaux"></div>
+      <div class="fin-panneau">
+        <div id="defi-fin-ti" class="fin-ti"></div>
+        <h2 id="defi-fin-titre">Partie finie</h2>
+        <p id="defi-fin-score" class="defi-fin-score"></p>
+        <p id="defi-fin-medaille" class="defi-fin-medaille" hidden></p>
+        <p id="defi-fin-marche" class="defi-fin-ligne"></p>
+        <button type="button" id="defi-partager" class="bouton defi-partager" hidden>Partager</button>
+        <p id="defi-fin-copie" class="defi-fin-ligne" role="status"></p>
+        <div class="fin-cartes">
+          <div class="fin-carte">
+            <p class="fin-etiquette">Bonnes réponses</p>
+            <p id="defi-fin-justes" class="fin-valeur"></p>
+          </div>
+          <div id="defi-fin-suite-carte" class="fin-carte">
+            <p class="fin-etiquette">Meilleure suite</p>
+            <p id="defi-fin-suite" class="fin-valeur"></p>
+          </div>
+        </div>
+        <p id="defi-fin-record" class="defi-fin-ligne"></p>
+        <p id="defi-fin-abattre" class="defi-fin-ligne"></p>
+        <div id="defi-fin-revoir" class="defi-revoir" hidden>
+          <h3 id="defi-fin-revoir-titre">À revoir</h3>
+          <ul id="defi-fin-liste" class="defi-revoir-liste" aria-labelledby="defi-fin-revoir-titre"></ul>
+        </div>
+      </div>
+      <div class="fin-pied">
+        <button type="button" id="defi-rejouer" class="bouton principal">Rejouer</button>
+        <a href="#defis" id="defi-retour" class="bouton">Retour aux défis</a>
+      </div>
+    </section>
+    <section id="pret" class="ecran" hidden>
+      <div class="tete-service">
+        <p class="lien-retour"><a href="#accueil" aria-label="Retour"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" focusable="false"><path d="M20 7 L11 16 L20 25" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+        <h2>Prêt pour l'examen</h2>
+      </div>
+      <p id="pret-phrase" class="reglage-aide"></p>
+      <div id="pret-menus"></div>
+      <div class="reglage pret-examens">
+        <h3>Examens blancs</h3>
+        <ul id="pret-examens-liste" class="pret-examens-liste"></ul>
+        <p id="pret-examens-vide" class="reglage-aide" hidden>Pas encore d'examen blanc.</p>
+        <a id="pret-examen-lien" class="bouton" href="#examen-blanc" hidden>Passer un examen blanc</a>
+      </div>
+    </section>
+    <section id="lexique" class="ecran" hidden>
+      <div class="tete-service">
+        <p class="lien-retour"><a href="#reviser" aria-label="Retour"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" focusable="false"><path d="M20 7 L11 16 L20 25" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+        <h2>Lexique</h2>
+      </div>
+      <p id="lex-voix" class="reglage-aide lex-voix" hidden>Voix de synthèse, fabriquée par ordinateur. Au club, écoute ton professeur.</p>
+      <div id="lex-groupes"></div>
+    </section>
+    <section id="images" class="ecran" hidden>
+      <div class="tete-service">
+        <p class="lien-retour"><a href="#reviser" aria-label="Retour"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" focusable="false"><path d="M20 7 L11 16 L20 25" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+        <h2>Lexique en images</h2>
+      </div>
+      <div id="img-familles"></div>
+      <div id="img-tirage"></div>
+      <div id="img-fiches"></div>
+    </section>
+    <section id="sources" class="ecran" hidden>
+      <div class="tete-service">
+        <p class="lien-retour"><a href="#reviser" aria-label="Retour"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" focusable="false"><path d="M20 7 L11 16 L20 25" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+        <h2>Sources</h2>
+      </div>
+      <p class="reglage-aide">Kihapp est une app personnelle, non officielle. Elle n'a aucun lien avec la FFTDA, World Taekwondo ni le Kukkiwon.</p>
+      <ul id="src-documents" class="src-liste"></ul>
+      <h3>Les doutes</h3>
+      <p class="reglage-aide">Là où les sources se contredisent ou ne disent pas tout.</p>
+      <ol id="src-doutes" class="src-liste"></ol>
+      <div id="src-voix" hidden>
+        <h3>La voix</h3>
+        <p class="reglage-aide">Les mots coréens sont dits par une voix de synthèse, fabriquée par ordinateur avec VoxCPM2 (OpenBMB). Ce n'est pas une vraie personne. Prononciation pas encore vérifiée par une personne qui parle coréen : au club, écoute ton professeur.</p>
+      </div>
+      <p class="src-phrase">L'app prépare, le professeur corrige.</p>
+      <p>Tu vois une erreur ? Dis-le à Corentin au club.</p>
+      <div id="src-mentions">
+        <h3>Mentions légales</h3>
+        <p class="reglage-aide">Kihapp est publiée par un particulier, à titre non professionnel.</p>
+        <p class="reglage-aide">Hébergeur : GitHub, Inc., 88 Colin P Kelly Jr Street, San Francisco, CA 94107, États-Unis.</p>
+      </div>
+    </section>
+    <section id="nom" class="ecran" hidden>
+      <div id="nom-question" class="dsn">
+        <div class="lecon-tete">
+          <a class="lecon-croix" href="#reviser" aria-label="Quitter « Dis son nom »"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></a>
+          <span id="nom-barre" class="barre" role="progressbar" aria-label="Avancée de la série" aria-valuemin="0"><span class="barre-rempli"></span></span>
+          <span id="nom-compte" class="lecon-compte"></span>
+        </div>
+        <div class="dsn-tete">
+          <h2 class="consigne">Quel est ce geste&nbsp;?</h2>
+          <p id="nom-revoit" class="etiquette rattrapage" hidden>On le revoit</p>
+        </div>
+        <div id="nom-geste"></div>
+        <p id="nom-invite" class="dsn-invite"><span>Blocage, coup de poing ou coup de pied&nbsp;:</span> dis son nom en coréen,<br>à voix haute.</p>
+        <p id="nom-choisir" class="dsn-choisir" tabindex="-1" hidden>Choisis son nom en coréen</p>
+        <div id="nom-choix" class="choix"></div>
+        <div id="nom-correction" class="correction" hidden>
+          <span class="correction-pastille" aria-hidden="true">
+          <svg class="pastille-coche" viewBox="0 0 24 24" width="22" height="22" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="pastille-croix" viewBox="0 0 24 24" width="22" height="22" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+        </span>
+          <p id="nom-retour" class="correction-titre" role="status"></p>
+          <div id="nom-detail" class="correction-detail"></div>
+          <button type="button" id="nom-continuer" class="bouton principal" aria-describedby="nom-retour nom-detail">Continuer</button>
+        </div>
+      </div>
+      <div id="nom-fin" class="dsn-fin" hidden></div>
+    </section>
+    <section id="et-apres" class="ecran" hidden>
+      <div class="lecon-tete">
+        <a class="lecon-croix" href="#poomsae" aria-label="Quitter « Et après ? »"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></a>
+        <span id="eta-barre" class="barre" role="progressbar" aria-label="Avancée des questions" aria-valuemin="0" aria-valuemax="18"><span class="barre-rempli"></span></span>
+        <span id="eta-compte" class="lecon-compte"></span>
+      </div>
+      <div class="eta-cadre"><div id="eta-scene" role="img"></div><span id="eta-repere" class="eta-numero" aria-hidden="true" hidden></span></div>
+      <h2 id="eta-titre" class="consigne" tabindex="-1"></h2>
+      <div id="eta-choix" class="choix"></div>
+      <div id="eta-correction" class="correction" tabindex="-1" role="group" aria-labelledby="eta-retour eta-detail" hidden>
+        <span class="correction-pastille" aria-hidden="true">
+          <svg class="pastille-coche" viewBox="0 0 24 24" width="22" height="22" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="pastille-croix" viewBox="0 0 24 24" width="22" height="22" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+        </span>
+        <p id="eta-retour" class="correction-titre"></p>
+        <div id="eta-detail" class="correction-detail"></div>
+        <button type="button" id="eta-continuer" class="bouton principal" aria-describedby="eta-retour eta-detail">Continuer</button>
+      </div>
+      <button type="button" id="eta-suite" class="bouton principal" hidden>Continuer</button>
+      <div id="eta-fin" hidden></div>
+    </section>
+    <section id="examen" class="ecran" hidden>
+      <div class="tete-service">
+        <p class="lien-retour"><a href="#reviser" aria-label="Retour"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" focusable="false"><path d="M20 7 L11 16 L20 25" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+        <h2 id="exa-titre"></h2>
+      </div>
+      <p id="exa-sous-titre" class="reglage-aide"></p>
+      <ul id="exa-blocs" class="exa-liste"></ul>
+      <p id="exa-admission" class="exa-admission"></p>
+      <p id="exa-source" class="exa-source"></p>
+    </section>
+    <section id="examen-blanc" class="ecran" hidden>
+      <div id="eb-tete" class="lecon-tete">
+        <button type="button" id="eb-quitter" class="lecon-croix" aria-label="Quitter l'examen blanc"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+        <span id="eb-barre" class="barre" role="progressbar" aria-label="Avancée de l'examen" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" hidden><span class="barre-rempli"></span></span>
+        <span id="eb-compte" class="lecon-compte" hidden></span>
+      </div>
+      <div id="eb-confirmation" class="eb-confirmation" role="group" aria-labelledby="eb-confirmation-texte" hidden>
+        <p id="eb-confirmation-texte">Quitter l'examen ? Tes réponses seront perdues.</p>
+        <div class="cours-choix">
+          <button type="button" id="eb-continuer" class="bouton principal">Continuer l'examen</button>
+          <button type="button" id="eb-abandonner" class="bouton">Quitter</button>
+        </div>
+      </div>
+      <div id="eb-depart" class="eb-panneau">
+        <div id="eb-depart-bandeaux"></div>
+        <div class="eb-corps">
+          <h2 id="eb-titre" class="eb-titre">Examen blanc de lexique</h2>
+          <p class="eb-intro">5 termes tirés au sort. Réponds à voix haute, sans rien regarder. Les réponses viennent à la fin : 2 points si tu savais, 1 si tu as hésité, 0 sinon. Ce compte est celui de l'app : ta feuille dit seulement 5 mots, 10 points.</p>
+          <div class="eb-choix">
+            <button type="button" id="eb-vus" class="bouton principal" aria-describedby="eb-vus-compte eb-vus-manque">Sur ce que j'ai vu</button>
+            <p id="eb-vus-compte" class="eb-legende"></p>
+            <p id="eb-vus-manque" class="eb-legende eb-manque" hidden></p>
+          </div>
+          <div class="eb-choix">
+            <button type="button" id="eb-tout" class="bouton principal" aria-describedby="eb-tout-compte">Comme le jour J</button>
+            <p id="eb-tout-compte" class="eb-legende"></p>
+          </div>
+        </div>
+      </div>
+      <div id="eb-question" class="eb-panneau" hidden>
+        <div class="eb-corps">
+          <h2 id="eb-consigne" class="consigne" tabindex="-1"></h2>
+          <div class="carte-mot eb-carte">
+            <p id="eb-mot" class="question"></p>
+            <p id="eb-hangeul" class="question-hangeul" lang="ko"></p>
+          </div>
+        </div>
+        <div class="fin-pied"><button type="button" id="eb-suivant" class="bouton principal">Suivant</button></div>
+      </div>
+      <div id="eb-notation" class="eb-panneau" hidden>
+        <div class="eb-corps">
+          <h2 id="eb-notation-titre" class="consigne" tabindex="-1">Les réponses</h2>
+          <p class="reglage-aide">Note chaque terme : su, 2 points, hésité, 1 point, pas su, 0 point. Tu peux changer une note jusqu'à la validation.</p>
+          <ol id="eb-termes" class="eb-termes"></ol>
+        </div>
+        <div class="fin-pied">
+          <p id="eb-total" class="eb-total" role="status"></p>
+          <button type="button" id="eb-valider" class="bouton principal" disabled>Valider ma note</button>
+        </div>
+      </div>
+      <div id="eb-resultat" class="eb-panneau" hidden>
+        <div id="eb-resultat-bandeaux"></div>
+        <div class="eb-corps">
+          <h2 id="eb-resultat-titre" class="eb-titre eb-centre" tabindex="-1">Examen blanc</h2>
+          <p id="eb-resultat-type" class="eb-type"></p>
+          <p id="eb-resultat-score" class="defi-fin-score"></p>
+          <ul id="eb-resultat-lignes" class="eb-lignes"></ul>
+          <p id="eb-resultat-boites" class="defi-fin-ligne"></p>
+          <div id="eb-historique" class="eb-historique" hidden>
+            <h3>Tes derniers examens blancs</h3>
+            <p id="eb-historique-ligne"></p>
+          </div>
+        </div>
+        <div class="fin-pied">
+          <button type="button" id="eb-refaire" class="bouton principal">Refaire un examen blanc</button>
+          <a href="#accueil" id="eb-retour" class="bouton">Retour</a>
+        </div>
+      </div>
+    </section>
+    <section id="reglages" class="ecran" hidden>
+      <div class="tete-service">
+        <p class="lien-retour"><a href="#moi" aria-label="Retour"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" focusable="false"><path d="M20 7 L11 16 L20 25" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+        <h2>Réglages</h2>
+      </div>
+      <div class="reglage">
+        <h3>Ma sauvegarde</h3>
+        <p class="reglage-aide">Le code garde ta progression. Colle-le sur un autre téléphone pour la retrouver.</p>
+        <button type="button" id="reg-copier" class="bouton principal">Copier mon code</button>
+        <button type="button" id="reg-ancienne" class="bouton">Code pour l'ancienne app</button>
+        <p class="reglage-aide">Pour revenir à l'ancienne Kihapp. Avant de coller ce code, ouvre l'ancienne app, copie son code et garde-le dans tes notes : tout ce qu'elle contient sera remplacé.</p>
+        <p id="reg-copie" class="reglage-retour" role="status"></p>
+        <textarea id="reg-code-affiche" class="zone-code" rows="6" readonly spellcheck="false" aria-label="Mon code de sauvegarde" hidden></textarea>
+      </div>
+      <div class="reglage">
+        <h3>Coller un code</h3>
+        <label for="reg-coller" class="reglage-aide">Colle ici le code copié sur l'autre téléphone.</label>
+        <textarea id="reg-coller" class="zone-code" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"></textarea>
+        <button type="button" id="reg-verifier" class="bouton">Vérifier</button>
+        <p id="reg-ici" class="reglage-retour" hidden></p>
+        <p id="reg-verdict" class="reglage-retour" role="status"></p>
+        <p id="reg-cote" class="reglage-aide" hidden></p>
+        <p id="reg-manque" class="reglage-retour" role="status" hidden></p>
+        <div id="reg-confirmation" class="cours-choix" hidden>
+          <button type="button" id="reg-remplacer" class="bouton principal">Remplacer ma progression</button>
+          <button type="button" id="reg-annuler" class="bouton">Annuler</button>
+        </div>
+        <p id="reg-refus" class="reglage-retour" role="status"></p>
+        <button type="button" id="reg-revenir-ouvrir" class="bouton" hidden>Revenir à ma progression d'avant</button>
+        <div id="reg-retour" hidden>
+          <p id="reg-retour-ici" class="reglage-retour"></p>
+          <p id="reg-retour-copie" class="reglage-retour"></p>
+          <p id="reg-retour-manque" class="reglage-retour" hidden></p>
+          <div class="cours-choix">
+            <button type="button" id="reg-revenir" class="bouton principal">Reprendre celle d'avant</button>
+            <button type="button" id="reg-revenir-annuler" class="bouton">Annuler</button>
+          </div>
+          <p id="reg-retour-refus" class="reglage-retour" role="status"></p>
+        </div>
+      </div>
+      <div class="reglage">
+        <h3>Rythme de dictée par défaut</h3>
+        <div class="rythme" role="group" aria-label="Rythme de dictée par défaut">
+          <button type="button" class="bouton" data-rythme="4" aria-pressed="false">Lent 4 s</button>
+          <button type="button" class="bouton" data-rythme="2.5" aria-pressed="false">Moyen 2,5 s</button>
+        </div>
+      </div>
+      <div class="reglage" id="reg-figure">
+        <h3>La figure des gestes</h3>
+        <div class="rythme" role="group" aria-label="La figure des gestes">
+          <button type="button" class="bouton" data-figure="auto" aria-pressed="false">Automatique</button>
+          <button type="button" class="bouton" data-figure="personnage" aria-pressed="false">Élève</button>
+          <button type="button" class="bouton" data-figure="batons" aria-pressed="false">Bâtons</button>
+        </div>
+        <p class="reglage-aide">Automatique montre l'élève. Les bâtons le remplacent quand ça bouge si ton téléphone ralentit ou si tu as réduit les animations. Les images fixes gardent l'élève.</p>
+      </div>
+      <div class="reglage">
+        <div class="reglage-ligne">
+          <h3 id="reg-tout-titre">Tout ouvrir</h3>
+          <button type="button" id="reg-tout-ouvrir" class="interrupteur" role="switch" aria-checked="false" aria-labelledby="reg-tout-titre" aria-describedby="reg-tout-aide"></button>
+        </div>
+        <p id="reg-tout-aide" class="reglage-aide">Toutes les leçons et tous les onglets, tout de suite.</p>
+      </div>
+      <div class="reglage">
+        <h3>Stockage protégé</h3>
+        <p id="reg-stockage"></p>
+      </div>
+      <p class="carte-perte">Ta progression reste sur ce téléphone, sans compte. Si tu changes de téléphone ou effaces les données du navigateur, elle est perdue. Installe Kihapp sur l'écran d'accueil, et copie ton code de sauvegarde de temps en temps.</p>
+      <p id="reg-version" class="version"></p>
+    </section>
+    <section id="poomsae" class="ecran" hidden>
+      <div class="ligne-poom">
+        <h2 class="titre">Taegeuk Il Jang <span class="tri" aria-hidden="true">☰</span></h2>
+        <div class="legend">
+          <span class="cote-gauche">Gauche</span>
+          <span class="cote-droite">Droite</span>
+        </div>
+      </div>
+
+      <div class="main">
+        <section class="panel" aria-label="Animation">
+          <div class="scene" id="scene">
+            <svg id="stage" viewBox="0 0 600 400" role="img" aria-label="Figure animée qui exécute le mouvement en cours"></svg>
+            <p class="fig-message" id="figMessage" role="status"></p>
+            <button type="button" class="coin" id="ouvrirVue" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 5 H9 M13 5 H16 M4 10 H6 M10 10 H16 M4 15 H11 M15 15 H16 M11 3 V7 M8 8 V12 M13 13 V17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Vue et voix</button>
+            <!-- Le grand écran, téléphone couché (V2-1) : « En grand » le rouvre (debout, il dit comment), puis ses boutons. -->
+            <button type="button" class="engrand" id="engrand"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 8 V3 H8 M12 3 H17 V8 M17 12 V17 H12 M8 17 H3 V12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>En grand</span></button>
+            <p class="grand-aide" id="grand-aide" role="status"></p>
+            <div class="grand" id="grand">
+              <button type="button" class="grand-croix" id="grand-fermer" aria-label="Fermer le grand écran"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 4 L16 16 M16 4 L4 16" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></button>
+              <div class="grand-barre">
+                <button type="button" id="grand-vue"><svg viewBox="0 0 24 24" width="24" height="22" aria-hidden="true" focusable="false"><path d="M2 12 C5 6.5 8.5 5 12 5 S19 6.5 22 12 C19 17.5 15.5 19 12 19 S5 17.5 2 12 Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/></svg><small></small></button>
+                <button type="button" id="grand-vitesse"></button>
+                <button type="button" class="grand-jeu" id="grand-jeu" aria-label="Regarder"></button>
+                <button type="button" id="grand-prec" aria-label="Mouvement précédent"><svg viewBox="0 0 20 20" width="21" height="21" aria-hidden="true" focusable="false"><path d="M16.5 4 V16 L7.5 10 Z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3.8 4 V16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+                <span id="grand-num" role="img" aria-label="Départ">0</span>
+                <button type="button" id="grand-suiv" aria-label="Mouvement suivant"><svg viewBox="0 0 20 20" width="21" height="21" aria-hidden="true" focusable="false"><path d="M3.5 4 V16 L12.5 10 Z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16.2 4 V16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+              </div>
+              <p class="grand-nom" id="grand-nom">Départ</p>
+            </div>
+          </div>
+          <div class="controls">
+            <button id="prev" title="Temps précédent (flèche gauche)">← Temps</button>
+            <button id="play" class="primary" title="Regarder ou pause (espace)"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 2.6 V17.4 L17.5 10 Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Regarder</span></button>
+            <button id="next" title="Temps suivant (flèche droite)">Temps →</button>
+            <div class="ligne-vitesse">
+              <div class="seg" role="group" aria-label="Vitesse">
+                <button data-speed="0.25" aria-pressed="false">Très lent</button>
+                <button data-speed="0.5" aria-pressed="true">Lent</button>
+                <button data-speed="1" aria-pressed="false">Normal</button>
+              </div>
+              <button type="button" id="repeat" class="bascule" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 9 A6 6 0 0 1 15 6 M15.5 2.5 V6.5 H11.5 M16 11 A6 6 0 0 1 5 14 M4.5 17.5 V13.5 H8.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Répéter<small>le mouvement</small></span></button>
+            </div>
+            <!-- Cachée, gardée : cinq bancs et la page d'essai posent l'instant par cette glissière. -->
+            <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Position dans l'enchaînement" hidden>
+          </div>
+          <div class="bande" id="bande" role="group" aria-label="Les mouvements"></div>
+          <div class="eta-paire">
+          <a class="dic-entree" href="#dictee">
+            <svg class="dic-tel" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="14" height="24" rx="3.5"/><path d="M9 23.5 H12"/><g class="dic-ondes"><path d="M22 11.5 A6.5 6.5 0 0 1 22 20.5"/><path d="M26 7.5 A12 12 0 0 1 26 24.5"/></g></g></svg>
+            <span class="dic-entree-textes"><b>Dictée debout</b></span>
+          </a>
+          <a class="eta-tuile" href="#et-apres"><span id="eta-tuile-image" class="eta-vue" aria-hidden="true"></span><b>Et après&nbsp;?</b></a>
+          </div>
+        </section>
+
+        <section class="panel carte" id="carte" aria-label="Le mouvement en cours">
+          <div class="stagehead">
+            <div>
+              <div class="mvtitle" id="mvTitle">Départ</div>
+              <div class="mvsub" id="mvSub">Joumbi, position prête</div>
+            </div>
+          </div>
+          <div class="stills" id="stills" hidden>
+            <figure class="still"><button id="still0" aria-current="false" title="Aller à cette position"><svg viewBox="116 24 368 356" aria-hidden="true"></svg></button><figcaption id="stillc0">Avant</figcaption></figure>
+            <figure class="still"><button id="still1" aria-current="false" title="Aller à cette position"><svg viewBox="116 24 368 356" aria-hidden="true"></svg></button><figcaption id="stillc1">Un</figcaption></figure>
+            <figure class="still"><button id="still2" aria-current="false" title="Aller à cette position"><svg viewBox="116 24 368 356" aria-hidden="true"></svg></button><figcaption id="stillc2">Deux</figcaption></figure>
+          </div>
+          <div class="depart" id="depart"></div>
+          <ol class="temps" id="temps"></ol>
+          <p class="annonce" id="caption" aria-live="polite"></p>
+          <details class="plus" id="plus"><summary>Tous les détails</summary><div id="details"></div></details>
+          <p class="prof">Ton professeur dit autre chose&nbsp;?<br>C'est lui qui a raison.</p>
+        </section>
+
+        <div class="entrees">
+          <button type="button" class="entree" id="ouvrirListe" aria-haspopup="dialog"><span class="dessin" aria-hidden="true"></span><span id="mvCount">Les mouvements</span></button>
+          <button type="button" class="entree" id="ouvrirSol" aria-haspopup="dialog"><svg id="map" viewBox="10 48 260 244" aria-hidden="true"></svg><span>Le tracé au sol</span></button>
+          <button type="button" class="entree" id="ouvrirAide" aria-haspopup="dialog"><span class="dessin" aria-hidden="true"></span><span>Comment m'entraîner</span></button>
+        </div>
+      </div>
+
+      <!-- Les quatre feuilles (ecrans/poomsae_volets.js). -->
+      <dialog class="feuille" id="vue-feuille" aria-labelledby="vue-titre">
+        <div class="feuille-tete">
+          <h3 id="vue-titre">Vue et voix</h3>
+          <button type="button" class="feuille-fermer">Fermer</button>
+        </div>
+        <div class="feuille-corps">
+          <div class="grille vues" role="group" aria-label="Point de vue">
+            <button type="button" class="tuile" data-cam="miroir" aria-pressed="true"><span class="photo" aria-hidden="true"></span>De face</button>
+            <button type="button" class="tuile" data-cam="tq" aria-pressed="false"><span class="photo" aria-hidden="true"></span>Trois-quarts</button>
+            <button type="button" class="tuile" data-cam="dos" aria-pressed="false"><span class="photo" aria-hidden="true"></span>De dos</button>
+            <button type="button" class="tuile" data-cam="cote" aria-pressed="false"><span class="photo" aria-hidden="true"></span>De côté</button>
+            <button type="button" class="tuile" data-cam="dessus" aria-pressed="false"><span class="photo" aria-hidden="true"></span>Dessus</button>
+          </div>
+          <label class="regle" id="voiceLab"><span>Compter « un, deux » à voix haute</span><input type="checkbox" role="switch" id="voice"></label>
+          <label class="regle"><span>La caméra tourne avec toi</span><input type="checkbox" role="switch" id="follow" checked></label>
+        </div>
+      </dialog>
+      <dialog class="feuille" id="liste-feuille" aria-labelledby="liste-titre">
+        <div class="feuille-tete">
+          <h3 id="liste-titre">Les mouvements</h3>
+          <button type="button" class="feuille-fermer">Fermer</button>
+        </div>
+        <div class="feuille-corps" id="liste-corps">
+        </div>
+      </dialog>
+      <dialog class="feuille" id="sol-feuille" aria-labelledby="sol-titre">
+        <div class="feuille-tete">
+          <h3 id="sol-titre">Le tracé au sol</h3>
+          <button type="button" class="feuille-fermer">Fermer</button>
+        </div>
+        <div class="feuille-corps">
+          <p>Vu du plafond. L'avant de la salle est en haut. Le tracé reprend le trigramme ☰.</p>
+          <svg id="map-feuille" viewBox="0 0 280 310" role="img" aria-label="Le tracé au sol, vu du plafond"></svg>
+          <p>Au passage, tu finis sur ton point de départ. Ici, l'élève finit trop loin derrière.</p>
+        </div>
+      </dialog>
+      <dialog class="feuille" id="aide-feuille" aria-labelledby="aide-titre">
+        <div class="feuille-tete">
+          <h3 id="aide-titre">Comment m'entraîner</h3>
+          <button type="button" class="feuille-fermer">Fermer</button>
+        </div>
+        <div class="feuille-corps" id="aide-corps">
+        </div>
+      </dialog>
+    </section>
+    <section id="dictee" class="ecran" hidden>
+      <div id="dic-pret" class="dic-page">
+        <div class="dic-contenu">
+          <div class="tete-service">
+            <p class="lien-retour"><a href="#poomsae" aria-label="Retour"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" focusable="false"><path d="M20 7 L11 16 L20 25" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+            <h2 tabindex="-1">Dictée debout</h2>
+          </div>
+          <div id="dic-regle" class="dic-regle">
+            <svg class="dic-tel" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="14" height="24" rx="3.5"/><path d="M9 23.5 H12"/><g class="dic-ondes"><path d="M22 11.5 A6.5 6.5 0 0 1 22 20.5"/><path d="M26 7.5 A12 12 0 0 1 26 24.5"/></g></g></svg>
+            <div class="dic-regle-textes">
+              <p class="dic-regle-bruit"><b>À chaque bruit, fais le mouvement suivant.</b>Tiens la position jusqu'au bruit. <span class="dic-regle-grave">Bruit plus grave : un commandement.</span></p>
+              <p class="dic-regle-silence"><b>Après Sijak, plus aucun bruit.</b>Enchaîne tout de mémoire.</p>
+            </div>
+          </div>
+          <p>Place libre : trois mètres jusqu'au téléphone, à hauteur de poitrine. Un mètre et demi de chaque côté, un bon mètre derrière.</p>
+          <p class="dic-fort">Regarde droit devant, du côté où part ton geste, pas le téléphone.</p>
+          <div class="rythme" role="group" aria-label="L'écran t'aide">
+            <button type="button" class="bouton" data-niveau="nom" aria-pressed="true">Nom</button>
+            <button type="button" class="bouton" data-niveau="numero" aria-pressed="false">Numéro</button>
+            <button type="button" class="bouton" data-niveau="silence" aria-pressed="false">Silence</button>
+          </div>
+          <p id="dic-niveau-phrase" class="dic-petit"></p>
+          <div class="rythme dic-sauf-silence" role="group" aria-label="Rythme">
+            <button type="button" class="bouton" data-dic-rythme="4" aria-pressed="false">Lent 4 s</button>
+            <button type="button" class="bouton" data-dic-rythme="2.5" aria-pressed="false">Moyen 2,5 s</button>
+          </div>
+          <details class="dic-savoir">
+            <summary>Bon à savoir</summary>
+            <ul>
+              <li>Tu vas avancer d'un mètre et demi vers le téléphone.</li>
+              <li>De côté ou de dos, ne tourne pas la tête pour lire.</li>
+              <li class="dic-sauf-silence">Bruit plus grave : un commandement, pas un mouvement.</li>
+              <li class="dic-sauf-silence">Aux 14 et 16, un seul bruit : le coup de poing part quand le pied se pose.</li>
+              <li class="dic-sauf-silence">Double bruit : c'est le 18, crie sur le coup de poing.</li>
+              <li class="dic-silence-seul">En Silence, finis seul : Baro, puis Tchalyot et Kyongnye.</li>
+              <li>Ta musique s'arrête pendant la dictée.</li>
+              <li>Au passage, c'est toi qui annonces le nom du poomsae, à voix haute. Dis-le ici aussi, quand il s'affiche.</li>
+            </ul>
+          </details>
+        </div>
+        <div class="fin-pied">
+          <p id="dic-son-aide" class="dic-note" hidden>Rien entendu ? Monte le volume et coupe le mode silencieux. La dictée marche aussi sans le son.</p>
+          <p class="dic-note dic-eteint" hidden>Ton écran peut s'éteindre : dans les réglages de l'iPhone, mets Verrouillage automatique sur 5 minutes et coupe l'économie d'énergie.</p>
+          <div class="dic-duo">
+            <button type="button" id="dic-tester" class="bouton">Tester le son</button>
+            <button type="button" id="dic-commencer" class="bouton principal">Commencer</button>
+          </div>
+        </div>
+      </div>
+      <div id="dic-zone" class="dic-zone" hidden>
+        <div class="dic-texte" aria-live="off">
+          <div class="dic-bloc">
+            <div>
+              <p id="dic-ensuite" class="dic-ensuite"></p>
+              <p id="dic-chiffre" class="dic-mot dic-chiffre"></p>
+              <p id="dic-sans-son" class="dic-sans-son" hidden>Sans le son</p>
+            </div>
+            <div>
+              <p id="dic-mots" class="dic-mots"></p>
+              <p id="dic-cote" class="dic-mot dic-cote"></p>
+              <p id="dic-francais" class="dic-mot dic-francais"></p>
+              <p id="dic-kihap" class="dic-mot dic-kihap" hidden>Kihap !</p>
+            </div>
+          </div>
+        </div>
+        <div class="dic-pied">
+          <button type="button" id="dic-pause-bouton" class="bouton">Pause</button>
+          <button type="button" id="dic-fini" class="bouton principal" hidden>J'ai fini</button>
+        </div>
+      </div>
+      <div id="dic-pause" class="dic-page" hidden>
+        <div class="dic-contenu">
+          <h2 tabindex="-1">En pause</h2>
+          <p id="dic-reprise" class="dic-fort"></p>
+        </div>
+        <div class="fin-pied">
+          <p class="dic-note dic-eteint" hidden>Ton écran peut s'éteindre : dans les réglages de l'iPhone, mets Verrouillage automatique sur 5 minutes et coupe l'économie d'énergie.</p>
+          <button type="button" id="dic-arreter" class="bouton">Arrêter</button>
+          <button type="button" id="dic-reprendre" class="bouton principal">Reprendre</button>
+        </div>
+      </div>
+      <div id="dic-fin" class="dic-page" hidden>
+        <div class="dic-contenu">
+          <h2 tabindex="-1">C'est fini.</h2>
+          <p>Au dojang, on finit par Tchalyot, Kyongnye.</p>
+          <p>Tu as calé ? Revois ce mouvement dans l'onglet Poomsae, puis recommence.</p>
+          <p class="dic-sauf-silence">Le bruit donne le départ, pas le rythme d'Il Jang. Avant ton passage, refais-le en Silence.</p>
+          <p>L'app ne voit pas tes gestes : ton professeur les corrige.</p>
+        </div>
+        <div class="fin-pied">
+          <p class="dic-note dic-eteint" hidden>Ton écran peut s'éteindre : dans les réglages de l'iPhone, mets Verrouillage automatique sur 5 minutes et coupe l'économie d'énergie.</p>
+          <a class="bouton" href="#poomsae">Revoir les gestes</a>
+          <button type="button" id="dic-recommencer" class="bouton principal">Recommencer</button>
+        </div>
+      </div>
+    </section>
+    <section id="seance" class="ecran" hidden>
+      <div id="sea-avant" class="sea-page sea-p-avant">
+        <div class="lecon-tete">
+          <a class="lecon-croix" href="#accueil" aria-label="Quitter"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></a>
+          <h2 tabindex="-1">Séance de 15 minutes</h2>
+        </div>
+        <ul class="sea-gestes">
+          <li data-partie="bras"><span class="sea-vignette"></span><div><b class="sea-geste-nom"></b><button type="button" class="bouton sea-changer" data-changer="bras">Changer</button><p class="sea-consigne"></p></div></li>
+          <li data-partie="jambe"><span class="sea-vignette"></span><div><b class="sea-geste-nom"></b><button type="button" class="bouton sea-changer" data-changer="jambe">Changer</button><p class="sea-consigne"></p></div></li>
+        </ul>
+        <ul class="sea-regles">
+          <li><svg class="sea-grande-icone" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 V3 H10 M22 3 H29 V10 M29 22 V29 H22 M10 29 H3 V22"/><path d="M16 16 V20 M10 17.5 H22 M12.5 27 L16 20 L19.5 27"/></g><circle cx="16" cy="10.5" r="3.4" fill="currentColor"/></svg><p>Fais de la place&nbsp;: 3&nbsp;mètres jusqu'au téléphone, un mètre de chaque côté, un mètre derrière toi. Sol sec, pas de chaussettes.</p></li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M5 7 H27 V21 H15 L9 27 V21 H5 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><g fill="currentColor"><circle cx="11" cy="14" r="1.8"/><circle cx="16" cy="14" r="1.8"/><circle cx="21" cy="14" r="1.8"/></g></svg><p>Va lentement, jambe basse. Tu dois pouvoir parler.</p></li>
+          <li class="sea-arrete"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 H21 L28 11 V21 L21 28 H11 L4 21 V11 Z" stroke-width="3"/><path d="M12 12 V20 M20 12 V20" stroke-width="3.6"/></g></svg><p>Arrête-toi si tu as mal, si ta tête tourne ou si tu manques d'air.</p></li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M12 4 H20 V12 H28 V20 H20 V28 H12 V20 H4 V12 H12 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg><p>Malade ou blessé&nbsp;? Pas de séance aujourd'hui. Encore des courbatures aux jambes&nbsp;? Passe le coup de pied aujourd'hui. Douleur dans la poitrine, malaise ou cœur qui s'emballe cette année, ou un doute sur ta santé&nbsp;? Vois d'abord un médecin.</p></li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16 C8 8 24 8 29 16 C24 24 8 24 3 16 Z"/><path d="M6 27 L26 5"/></g></svg><p>L'app ne te voit pas. C'est ton professeur qui corrige.</p></li>
+        </ul>
+        <details class="dic-savoir">
+          <summary>En savoir plus</summary>
+          <ul>
+            <li>Au passage, c'est 6 fois en avançant. Ici, un pas à la fois&nbsp;: il faut moins de place. Pour la position, fais comme en cours.</li>
+            <li>Nelyeu Tchagui n'est pas dans la séance&nbsp;: la jambe monte haut. Travaille-le en cours.</li>
+          </ul>
+        </details>
+        <div class="fin-pied">
+          <p class="dic-note sea-eteint" hidden>Ton écran peut s'éteindre : dans les réglages de l'iPhone, mets Verrouillage automatique sur 5 minutes et coupe l'économie d'énergie.</p>
+          <button type="button" id="sea-commencer" class="bouton principal">Je connais ces deux gestes,<br>commencer</button>
+        </div>
+        <div id="sea-chauffe" class="sea-chauffe" aria-hidden="true"></div>
+      </div>
+      <div id="sea-travail" class="sea-travail" hidden>
+        <div class="sea-avance" role="img" aria-label="En route, partie 1 sur 4"><i style="--d:300"></i><i style="--d:223"></i><i style="--d:283"></i><i style="--d:95"></i></div>
+        <div class="sea-tete">
+          <p id="sea-partie" class="sea-partie"></p>
+          <p id="sea-compte" class="sea-compte sea-ajuste" hidden></p>
+          <p id="sea-nom" class="sea-nom" hidden></p>
+          <p id="sea-temps" class="sea-temps" aria-label="Temps restant"></p>
+        </div>
+        <div class="sea-cadre">
+          <div class="sea-fond" aria-hidden="true"></div>
+          <p class="sea-couche">Tourne le téléphone debout.</p>
+          <p id="sea-ensuite" class="sea-ensuite" hidden></p>
+          <p id="sea-chiffre" class="sea-chiffre sea-ajuste" hidden></p>
+          <p id="sea-sous-chiffre" class="sea-grand sea-ajuste" hidden></p>
+          <p id="sea-grand" class="sea-grand sea-ajuste" hidden></p>
+          <div id="sea-eleve" class="sea-eleve" hidden></div>
+          <span id="sea-buste" class="sea-ami" hidden><img alt="" data-adresse="bustes/buste-sourire.webp"></span>
+          <svg class="sea-minuterie" aria-hidden="true" focusable="false"></svg>
+        </div>
+        <div id="sea-dessous" class="sea-dessous" hidden></div>
+        <p id="sea-muet" class="sea-muet" hidden>Sans le son</p>
+        <p id="sea-annonce" class="sea-annonce" aria-live="polite"></p>
+        <div class="sea-boutons">
+          <button type="button" id="sea-pause-bouton" class="bouton">Pause</button>
+          <button type="button" id="sea-passer" class="bouton" hidden>Passer</button>
+          <button type="button" class="sea-mal"><svg class="sea-pansement" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g transform="rotate(-45 16 16)"><rect x="2.5" y="9.5" width="27" height="13" rx="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11.5 9.5 V22.5 M20.5 9.5 V22.5" stroke="currentColor" stroke-width="2.6"/></g></svg>J'ai mal</button>
+        </div>
+      </div>
+      <div id="sea-pause" class="sea-page sea-p-pause" hidden>
+        <div class="sea-milieu">
+          <span class="sea-buste"><img alt="" data-adresse="bustes/buste-sourire.webp"></span>
+          <h2 tabindex="-1">En pause</h2>
+          <p id="sea-reprise" class="sea-reprise"></p>
+          <p class="dic-note sea-eteint" hidden>Ton écran peut s'éteindre : dans les réglages de l'iPhone, mets Verrouillage automatique sur 5 minutes et coupe l'économie d'énergie.</p>
+        </div>
+        <div class="fin-pied">
+          <button type="button" id="sea-reprendre" class="bouton principal">Reprendre</button>
+          <div class="sea-deux">
+            <a class="bouton" href="#accueil">Arrêter</a>
+            <button type="button" class="sea-mal"><svg class="sea-pansement" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g transform="rotate(-45 16 16)"><rect x="2.5" y="9.5" width="27" height="13" rx="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11.5 9.5 V22.5 M20.5 9.5 V22.5" stroke="currentColor" stroke-width="2.6"/></g></svg>J'ai mal</button>
+          </div>
+        </div>
+      </div>
+      <div id="sea-mal" class="sea-page sea-p-mal" hidden>
+        <h2 tabindex="-1">On arrête.<br>Assieds-toi.</h2>
+        <div class="sea-urgence">
+          <p>Douleur dans la poitrine, malaise, du mal à respirer&nbsp;: appelle le 15 ou le 112.</p>
+          <a class="bouton principal" href="tel:15"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Appeler le 15</a>
+        </div>
+        <p class="sea-suite">Tu as du mal à t'appuyer, ça gonfle, ou la douleur t'a fait arrêter&nbsp;: montre-le à un médecin, dans les 24 heures si tu peux.</p>
+        <p class="sea-suite">Sinon, repose-toi. Reprends un autre jour, sans douleur. Si tu es mineur, préviens un adulte.</p>
+        <div class="fin-pied">
+          <a class="bouton" href="#accueil">Fin</a>
+          <button type="button" id="sea-erreur" class="sea-erreur">Touché par erreur</button>
+        </div>
+      </div>
+      <div id="sea-question" class="dsn" hidden>
+        <div class="lecon-tete">
+          <a class="lecon-croix" href="#accueil" aria-label="Quitter la séance"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></a>
+          <span id="sea-q-barre" class="barre" role="progressbar" aria-label="Les questions" aria-valuemin="0"><span class="barre-rempli"></span></span>
+          <span id="sea-q-compte" class="lecon-compte"></span>
+        </div>
+        <div class="dsn-tete"><h2 class="consigne" tabindex="-1"></h2></div>
+        <div id="sea-q-geste"></div>
+        <p class="dsn-choisir">Choisis son nom en coréen</p>
+        <div class="choix"></div>
+        <div class="correction" hidden>
+          <span class="correction-pastille" aria-hidden="true">
+          <svg class="pastille-coche" viewBox="0 0 24 24" width="22" height="22" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="pastille-croix" viewBox="0 0 24 24" width="22" height="22" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+          </span>
+          <p class="correction-titre" role="status"></p>
+          <div class="correction-detail"></div>
+          <button type="button" id="sea-q-continuer" class="bouton principal">Continuer</button>
+        </div>
+      </div>
+      <div id="sea-fin" class="sea-page sea-p-fin" hidden>
+        <div class="sea-milieu">
+          <span class="sea-buste"><img alt="" data-adresse="bustes/buste-sourire.webp"></span>
+          <h2 id="sea-fin-titre" tabindex="-1"></h2>
+          <p id="sea-fin-reponses" class="sea-reponses"></p>
+          <p class="sea-calme"><b>Reste au calme 3 minutes.</b>Une séance par jour suffit.</p>
+          <p class="sea-poomsae">Il Jang se travaille dans Poomsae&nbsp;: regarde-le, puis fais la dictée debout.</p>
+        </div>
+        <div class="fin-pied">
+          <a class="bouton principal" href="#accueil">Retour</a>
+        </div>
+      </div>
+    </section>
+    <section id="premiere" class="ecran" hidden>
+      <div id="premiere-bandeaux"></div>
+      <div class="premiere-accueil">
+        <div class="premiere-image"><img alt="" data-adresse="bustes/buste-sourire.webp"></div>
+        <p class="premiere-bienvenue">Bienvenue dans Kihapp&nbsp;2&nbsp;!</p>
+        <h2 class="premiere-question">Tu débutes&nbsp;?</h2>
+      </div>
+      <div class="premiere-reponses">
+        <button type="button" id="premiere-pas" class="bouton principal"><b>Oui, pas à pas</b><span>Tu commences par les leçons. Le reste s'ouvre petit à petit.</span></button>
+        <button type="button" id="premiere-tout" class="bouton"><b>Non, ouvre-moi tout</b><span>Toutes les leçons et tous les onglets, tout de suite.</span></button>
+      </div>
+      <p class="premiere-note">Tu pourras tout ouvrir plus tard, dans Moi, Réglages.</p>
+      <p class="premiere-code"><a href="#reglages">J'ai un code de sauvegarde</a></p>
+    </section>
+  </main>
+  <dialog id="etape-feuille" class="etape-feuille" aria-labelledby="etape-titre"></dialog>
+  <nav class="onglets" aria-label="Onglets">
+    <a href="#accueil"><span class="onglet-pastille"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 15 L16 6 L26 15 V26 H19 V19 H13 V26 H6 Z" fill="currentColor"/></svg></span>Apprendre</a>
+    <a href="#poomsae"><span class="onglet-pastille"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="16" cy="6" r="3.5" fill="currentColor"/><path d="M16 10 V19 M16 13 L7 10 M16 13 L25 16 M16 19 L10 28 M16 19 L22 28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>Poomsae</a>
+    <a href="#defis"><span class="onglet-pastille"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" focusable="false"><path d="M9 5 H23 V13 A7 7 0 0 1 9 13 Z M9 8 H5 V10 A4 4 0 0 0 9 14 M23 8 H27 V10 A4 4 0 0 1 23 14 M16 20 V24 M10 27 H22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Défis</a>
+    <a href="#reviser"><span class="onglet-pastille"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 7 Q11 5 16 9 Q21 5 27 7 V25 Q21 23 16 27 Q11 23 5 25 Z M16 9 V27" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg></span>Réviser</a>
+    <a href="#moi"><span class="onglet-pastille"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="16" cy="11" r="5.5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M6 27 Q6 19 16 19 Q26 19 26 27" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>Moi</a>
+  </nav>
+  <div id="maj-bandeau" class="maj-bandeau" role="status" hidden>
+    <p class="maj-texte">Nouvelle version prête</p>
+    <button type="button" id="maj-bouton" class="bouton principal">Mettre à jour</button>
+  </div>
+</body>
+</html>
