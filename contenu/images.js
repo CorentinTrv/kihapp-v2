@@ -229,7 +229,7 @@ export const FAMILLES = [
     fiches: [
       // Sa boucle est à lui (coups/coups.js, réglée dans coups/boucles.js) : la jambe du 14, la garde ouverte jusqu'au bout, sans le coup de poing.
       ficheGeste('ap-tchagui', 't1-14', { mention: MENTION_APRES_LE_PIED, image: 'images/coups/ap-tchagui-boucle.webp', vue: { off: 90, el: 5 } }),
-      ficheCoup('bandal-tchagui', ['Le genou est monté, de dos', 'La frappe, de dos'],
+      ficheCoup('bandal-tchagui', ['Le genou est monté', 'La frappe'],
         "Ici, on touche avec le bol du pied, l'avant de la plante. On peut aussi toucher avec le dessus du pied. Le pied d'appui tourne de 45°. Sur la feuille du club : Bandal (ou Pit) Tchagui."),
       ficheCoup('nelyeu-tchagui', ['En haut, avant de descendre', 'La frappe, en descendant'],
         'Le genou monte plié et la jambe se tend vers le haut. Puis elle redescend, tendue, de haut en bas. On touche avec le talon ou le dessous du pied.'),

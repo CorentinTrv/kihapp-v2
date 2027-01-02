@@ -221,19 +221,33 @@ export function idsRestants(c, etat, le) {
 
 // ---------------------------------------------------------------- les textes
 
-/** Le texte d'une case. `titreUnite` : le titre de l'unité d'une case « Découvrir » (UNITES), à fournir par l'appelant. */
-export function texteCase(c, titreUnite) {
+const compte = (n, nom) => `${n} ${nom}${n > 1 ? "s" : ""}`;
+
+// « Revoir 2 mots », « Revoir 1 geste » (un mouvement des poomsae) ou « Revoir 3 mots et gestes ».
+function aRevoir(mots, elements) {
+  const gestes = mots.filter((id) => elements.find((e) => e.id === id)?.categorie === "mouvement").length;
+  if (gestes === 0) return compte(mots.length, "mot");
+  return gestes === mots.length ? compte(gestes, "geste") : `${mots.length} mots et gestes`;
+}
+
+/**
+ * Les deux lignes d'une case : { fort, petit }, quoi faire puis pourquoi. `elements` : ELEMENTS (pour dire « gestes ») ;
+ * `titreUnite` : le titre de l'unité d'une case « Découvrir » (UNITES) ; `passe` : la date du passage est derrière, la petite
+ * ligne qui parle du jury ou d'être prêt s'efface (chaîne vide).
+ */
+export function texteCase(c, { titreUnite, elements = [], passe = false } = {}) {
+  const avant = (petit) => (passe ? "" : petit);
   switch (c.type) {
     case "reviser":
-      return `Réviser : ${c.mots.length} à revoir`;
+      return { fort: `Revoir ${aRevoir(c.mots, elements)}`, petit: "Avant de les oublier" };
     case "nouveaux":
-      return `Découvrir : ${titreUnite ?? "de nouveaux mots"}`;
+      return { fort: `Découvrir : ${titreUnite ?? "de nouveaux mots"}`, petit: "La suite de ton parcours" };
     case "examen":
-      return "Un examen blanc";
+      return { fort: "Un examen blanc", petit: avant("Pour voir si tu es prêt") };
     case "redire":
-      return `Redire ${c.mots.length} ${c.mots.length > 1 ? "mots" : "mot"} à voix haute`;
+      return { fort: `Redire ${compte(c.mots.length, "mot")} à voix haute`, petit: avant("Comme devant le jury") };
     case "voix":
-      return `Dire ${c.mots.length} ${c.mots.length > 1 ? "mots" : "mot"} à voix haute`;
+      return { fort: `Dire ${compte(c.mots.length, "mot")} à voix haute`, petit: avant("Comme devant le jury") };
     default:
       throw new Error(`Type de case inconnu : ${c.type}`);
   }

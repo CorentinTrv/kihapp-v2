@@ -2,7 +2,7 @@
 //
 // Les éléments du vocabulaire. Depuis le complément 3 du lot « grille du club » (16/12/2026), les unités 1 à 7 ne
 // contiennent que les mots de la grille du club (source C), avec ses noms et ses définitions mot pour mot ; les autres
-// mots (14, hors grille) sont dans l'unité 8 « plus-loin », ids et définitions inchangés. Les nombres 11 à 18 et les
+// mots (12, hors grille) sont dans l'unité 8 « plus-loin », ids et définitions inchangés. Les nombres 11 à 18 et les
 // mots de famille n'ont pas d'unité. Le nom d'avant (FFTDA) d'un mot renommé est en tête de ses variantes
 // (sauf « Montong Maki » : son ancien nom est celui d'un autre blocage, voir plus bas).
 // Données pures : aucun accès à window, document ni localStorage.
@@ -19,22 +19,24 @@
 // - seuil : présent (et faux) seulement sur les onze mots ajoutés par le lot « grille du club », plus Tchaliot Seugui
 //   (devenu interrogeable dans ce lot) : ils comptent dans le total de leur unité, pas dans le 80 % qui ouvre
 //   l'unité suivante (voir HORS_SEUIL) ;
-// - uniteAvant : présent seulement sur les 14 mots partis en unité 8 « Pour aller plus loin » : l'unité où ils étaient avant le
-//   complément 3 du lot grille du club (voir UNITE_AVANT). etatUnites s'en sert pour ne pas refermer une unité déjà franchie.
+// - uniteAvant : présent seulement sur les 14 mots que la grille du club a sortis de leur unité (12 sont en unité 8 « Pour aller
+//   plus loin », Bandé et Baro sont revenus en unité 7) : l'unité où ils étaient avant elle (voir UNITE_AVANT). etatUnites s'en sert pour ne pas refermer une unité déjà franchie.
 
-// Le second nom que la feuille du club donne à un mot, dit sous lui au Lexique, avec ou sans les sons.
+// Dit sous un mot au Lexique, avec ou sans les sons : le second nom que la feuille du club lui donne, ou d'où vient un nom
+// qu'elle n'a pas.
 export const NOTE_DE_LA_FEUILLE = {
+  "montong-bande-jileugui": "Ce nom n'est pas sur ta feuille\u00a0: c'est celui du coup de poing des mouvements 2, 4, 14, 16 et 18, bras du côté de la jambe avant. Ta feuille dit Montong Jileugui pour tous.",
+  "montong-baro-jileugui": "Ce nom n'est pas sur ta feuille\u00a0: c'est celui du coup de poing des mouvements 6, 8, 10 et 12, bras du côté de la jambe arrière. Ta feuille dit Montong Jileugui pour tous. Baro seul est le commandement «\u00a0Revenez\u00a0».",
   "bandal-tchagui": "La feuille du club écrit aussi\u00a0: Pit Tchagui.",
+  "montong-an-maki-arriere": "Ce nom n'est pas sur ta feuille\u00a0: c'est celui des mouvements 7 et 9, bras du côté de la jambe arrière. Montong Maki, lui, se fait du côté de la jambe avant.",
 };
 
 // Les textes des doutes, écrits une seule fois et partagés. Un élément porte un seul doute. Les numéros sont des clés :
-// l'écran Sources renumérote ceux qu'il montre. 5 (mots partis en unité 8) et 7 (nombres de la dictée) restent ici sans se
-// montrer.
+// l'écran Sources renumérote ceux qu'il montre. 7 (nombres de la dictée) reste ici sans se montrer.
 const DOUTES = {
   1: "Ta feuille écrit Tchaliot Seugui puis Tchalyot, Jounbi Seugui puis Joumbi, Ale Maki puis Alé : ce sont les mêmes mots, écrits de deux façons.",
   2: "Ta feuille écrit Poumse. Ailleurs dans l'app, tu lis poomsae : c'est le même mot, 품새.",
   4: "Ta feuille écrit Ap Koubi Seugui, et la voix le dit en entier. En coréen, la position s'appelle 앞굽이 tout court.",
-  5: "Bandé : le poing du côté de la jambe avant. Baro : le poing du côté opposé. Les noms se lisent facilement à l'envers : regarde l'image.",
   6: "Écrit 1장, se dit il-jang (일장).",
   7: "Composé pour Kihapp : le lexique FFTDA donne Yeul et les unités, pas les nombres de 11 à 19.",
 };
@@ -62,7 +64,7 @@ const HORS_SEUIL = new Set([
   "nelyeu-tchagui", "mireu-tchagui", "taekwondo", "kyorugui", "gwan-jang-nim", "montong-jileugui", "tchaliot-seugui",
 ]);
 
-// Les 14 mots partis en unité 8 et l'unité où ils étaient avant la grille du club : ils comptaient dans le 80 % de cette unité,
+// Les 14 mots sortis de leur unité (12 en unité 8, Bandé et Baro en unité 7) et celle d'avant la grille du club : ils comptaient dans son 80 %,
 // et un élève qui l'avait franchie ne doit pas la voir se refermer parce qu'ils n'y sont plus (moteur/parcours_logique.js).
 const UNITE_AVANT = {
   "dwiro-dora": "commandements", "dora": "commandements", "ann-ja": "commandements", "jesari": "commandements",
@@ -142,7 +144,7 @@ export const VOCABULAIRE = [
   // Techniques (10)
   el("ale-maki", "technique", "techniques", "Ale Maki", ["Arae Makgi", "Ale Makki"], "Blocage circulaire niveau bas, côté jambe avant", "아래막기", ["T1", "C"], 1, true),
   // Id trompeur : « an maki » est le nom du blocage du côté de la jambe arrière (mouvements 7 et 9), pas de celui-ci. Il ne change
-  // pas, les sauvegardes le portent. D'où aucune variante « An Maki » : ce serait un autre blocage.
+  // pas, les sauvegardes le portent. D'où aucune variante « An Maki » : ce serait un autre blocage (montong-an-maki-arriere).
   el("montong-an-maki", "technique", "techniques", "Montong Maki", [], "Blocage circulaire niveau moyen vers l'intérieur, côté jambe avant", "몸통막기", ["T1", "C"], null, true),
   el("eulgoul-maki", "technique", "techniques", "Eulgoul Maki", ["Eolgul Makgi", "Olgul Makgi", "Eulgoul Makki"], "Blocage ascendant niveau haut, côté jambe avant", "얼굴막기", ["T1", "C"], null, true),
   el("ale-jileugui", "technique", "techniques", "Ale Jileugui", [], "Attaque directe niveau bas (en dessous de la ceinture)", "아래지르기", ["C"], null, true),
@@ -153,13 +155,16 @@ export const VOCABULAIRE = [
   el("nelyeu-tchagui", "technique", "techniques", "Nelyeu Tchagui", [], "Coup de pied marteau direct", "내려차기", ["C"], null, true),
   el("mireu-tchagui", "technique", "techniques", "Mireu Tchagui", [], "Coup de pied de face en poussant, plat du pied", "밀어차기", ["C"], null, true),
 
-  // Le poomsae (1)
+  // Le poomsae (1), puis les noms d'Il Jang qui ne sont pas sur la feuille : Bandé, Baro, An Maki
   el("taegueug-il-jang", "poomsae", "taegeuk-il-jang", "Taegeuk Il Jang", ["Taegueug Il Jang", "Taeguk Il Jang"], "Premier poomsae", "태극 1장", ["T1", "K", "C"], 6, true, "태극 일장"),
+  // Ces noms viennent du livret du club, pas de la feuille de la jaune : ils s'apprennent sans compter au passage (horsFeuille).
+  // Bandé et Baro gardent leur uniteAvant et comptent dans les 80 % de leur unité, comme avant (anciennes sauvegardes).
+  { ...el("montong-bande-jileugui", "technique", "taegeuk-il-jang", "Montong Bandé Jileugui", ["Momtong Bandae Jireugi", "Montong Bande Jileugi"], "Attaque directe niveau moyen (plexus), côté jambe avant", "몸통반대지르기", ["T1", "K", "LC"], null, true), horsFeuille: true },
+  { ...el("montong-baro-jileugui", "technique", "taegeuk-il-jang", "Montong Baro Jileugui", ["Momtong Baro Jireugi", "Montong Baro Jileugi"], "Attaque directe niveau moyen (plexus), côté jambe arrière", "몸통바로지르기", ["T1", "K", "LC"], null, true), horsFeuille: true },
+  { ...el("montong-an-maki-arriere", "technique", "taegeuk-il-jang", "Montong An Maki", ["Momtong An Maki"], "Blocage circulaire niveau moyen vers l'intérieur, côté jambe arrière", "몸통안막기", ["LC"], null, true), horsFeuille: true, seuil: false },
 
-  // Pour aller plus loin (14) : hors grille du club, ids et définitions d'avant le complément 3
+  // Pour aller plus loin (12) : hors grille du club, ids et définitions d'avant le complément 3
   el("moa-seugui", "position", "plus-loin", "Moa Seugui", ["Moa Seogi", "Moa Seugi"], "Pieds joints, jambes tendues", "모아서기", ["P", "T1"], null, true),
-  el("montong-bande-jileugui", "technique", "plus-loin", "Montong Bandé Jileugui", ["Momtong Bandae Jireugi", "Montong Bande Jileugi"], "Coup de poing au milieu, du côté de la jambe avant", "몸통반대지르기", ["T1", "K"], 5, true),
-  el("montong-baro-jileugui", "technique", "plus-loin", "Montong Baro Jileugui", ["Momtong Baro Jireugi", "Montong Baro Jileugi"], "Coup de poing au milieu, du côté opposé à la jambe avant", "몸통바로지르기", ["T1", "K"], 5, true),
   el("dwiro-dora", "commandement", "plus-loin", "Dwiro Dora", ["Dwiro Dola"], "Demi-tour", "뒤로 돌아", ["L"], null, true),
   el("dora", "commandement", "plus-loin", "Dora", ["Dola"], "Tournez", "돌아", ["L"], null, true),
   el("ann-ja", "commandement", "plus-loin", "Ann ja", ["Anja"], "Assis", "앉아", ["L"], null, true),

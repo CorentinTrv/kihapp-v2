@@ -90,7 +90,8 @@ function entete(unite, feuille) {
 function corps(unite, guide, feuille) {
   const defile = creer('div', 'guide-defile');
   const phrases = creer('ul', 'guide-phrases');
-  phrases.append(...ELEMENTS.filter((e) => e.unite === unite.id).map(phrase));
+  // Le mot hors de la feuille n'a pas de ligne à lui : celles des 7 et 9 disent déjà son nom et son français.
+  phrases.append(...ELEMENTS.filter((e) => e.unite === unite.id && !e.horsFeuille).map(phrase));
   defile.append(
     bloc('Pour retenir', AMPOULE, liste('guide-astuces', guide.retenir.map((r) => typographie(r.texte)))),
     bloc('Phrases clés', BULLE, phrases),

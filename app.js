@@ -23,7 +23,7 @@
 // d'onglets pendant une leçon et sur la fin), et la barre marque d'un aria-current l'onglet de cet écran.
 // v24 : #poomsae, #examen-blanc et #nom ignorent tout appui, glissière comprise, pendant 400 ms après qu'on y arrive (le second appui
 // d'un double appui sur l'écran d'avant). L'accueil et la barre d'onglets aussi, quand on arrive de l'examen blanc.
-// V2 : #lexique et #images aussi ; sur #images, également entre les carrés et une famille.
+// V2 : #badges (les peintures, sous l'onglet Moi) ; #lexique et #images aussi ; sur #images, également entre les carrés et une famille.
 // V2 : #fin et #defi-fin aussi, et l'accueil et la barre d'onglets quand on arrive de la fin d'une leçon.
 // v24 : un écran neuf s'ouvre en haut de page, sauf la leçon, qui garde sa place.
 // v24 : au retour dans l'app un autre jour, l'écran qui parle du jour ou de la série se redessine.
@@ -31,6 +31,7 @@
 // écran encore fermé ramène à #accueil ; arriver sur un écran d'étape l'inscrit ; la barre ne montre que les onglets ouverts.
 
 import { afficherAccueil } from "./ecrans/accueil.js";
+import { afficherBadges } from "./ecrans/badges.js";
 import { afficherFinDefi } from "./ecrans/defi_fin.js";
 import { afficherDefi, arreterDefi, defiCourant, defiTermine } from "./ecrans/defi_jeu.js";
 import { afficherDefis } from "./ecrans/defis.js";
@@ -62,7 +63,7 @@ const ONGLET_DE = {
   poomsae: "poomsae", "et-apres": "poomsae",
   defis: "defis",
   reviser: "reviser", nom: "reviser", examen: "reviser", "examen-blanc": "reviser", lexique: "reviser", images: "reviser", sources: "reviser",
-  moi: "moi", reglages: "moi",
+  moi: "moi", reglages: "moi", badges: "moi",
 };
 
 // Un double appui sur un bouton qui change d'écran : le second tombe sur ce que l'écran d'arrivée met au même endroit.
@@ -96,7 +97,7 @@ let venuDUnResultat = false;
 const apresUnResultat = (e) => { if (venuDUnResultat) ignorerLAppuiDArrivee(e); };
 for (const type of ["touchstart", "mousedown", "click"]) {
   const options = { capture: true, passive: false };
-  for (const id of ["poomsae", "examen-blanc", "images", "lexique", "et-apres", "fin", "defi-fin", "nom"]) document.getElementById(id).addEventListener(type, ignorerLAppuiDArrivee, options);
+  for (const id of ["badges", "poomsae", "examen-blanc", "images", "lexique", "et-apres", "fin", "defi-fin", "nom"]) document.getElementById(id).addEventListener(type, ignorerLAppuiDArrivee, options);
   for (const zone of [document.getElementById("accueil"), document.getElementById("reviser"), document.querySelector(".onglets")]) zone.addEventListener(type, apresUnResultat, options);
   document.querySelector(".onglets").addEventListener(type, apresUneFeuille, options);
 }
@@ -166,6 +167,7 @@ function afficherEcran() {
   if (cible === "images") afficherImages(racine, precedent === "images");
   else if (precedent === "images") quitterImages(document.getElementById("images"));
   if (cible === "moi") afficherMoi(racine);
+  if (cible === "badges") afficherBadges(racine);
   if (cible === "sources") afficherSources(racine);
   if (cible === "examen") afficherExamen(racine);
   if (cible === "examen-blanc") afficherExamenBlanc(racine);

@@ -1,7 +1,7 @@
 // Kihapp, ecrans/defis.js (lots D2 et D3 des Défis) : la page de l'onglet Défis.
 // De haut en bas : la carte du Défi du jour (elle ignore « Sur quoi ? », toujours Tout le programme, et dit si le jour est déjà
-// joué), puis « Sur quoi ? » : des cases à cocher en pastilles (Tout le programme, les sept unités de la grille, Pour aller plus
-// loin) et la ligne qui dit combien de mots on va jouer, puis les cartes Chrono 60 secondes et Sans-faute qu'il commande. Chaque
+// joué), puis « Sur quoi ? » : des cases à cocher en pastilles (Tout le programme, les sept unités de la grille)
+// et la ligne qui dit combien de mots on va jouer, puis les cartes Chrono 60 secondes et Sans-faute qu'il commande. Chaque
 // carte a son record, la médaille du mode et « Jouer ». La sélection est gardée dans une variable du module : elle survit au
 // passage d'un écran à l'autre pendant la session, mais n'est jamais écrite dans l'état.
 // Pas à pas (moteur/etapes.js), tant que toute la grille n'est pas ouverte : la carte du jour passe sous les deux autres, et

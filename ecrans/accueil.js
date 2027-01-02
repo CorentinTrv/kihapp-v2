@@ -1,10 +1,10 @@
 // Kihapp, ecrans/accueil.js (lot K6, refait au lot R7b d'après E2-Accueil) : l'écran #accueil.
-// La barre du haut (la série), la bannière de l'unité en cours, le chemin (un rond par
+// La barre du haut (la ceinture), la bannière de l'unité en cours, le chemin (un rond par
 // unité : coche si finie, étoile si ouverte, cadenas si fermée (étoile en mandarine douce si « Tout ouvrir » l'a rendue
 // accessible sans que le parcours l'ait ouverte), Ti à côté de la courante,
-// une barre de progression), « Réviser », « Mes points faibles », la série et « J'étais au
-// cours ». La barre du haut (la ceinture) et sa mise en page sont du HTML
-// fixe (index.html) ; les ronds sont dessinés par le CSS.
+// une barre de progression). La page finit sur le chemin : la série et le cours au club sont dans Moi
+// (ecrans/moi.js). La barre du haut et sa mise en page sont du HTML fixe (index.html) ; les ronds sont
+// dessinés par le CSS.
 //
 // Étapes (ecrans/etapes.js) : la carte de la séance n'est là qu'une fois la séance ouverte, et « Prochaine étape » suit.
 // P2 : le résumé « prêt pour l'examen » (#acc-pret, un lien vers #pret) est en haut, sous les bandeaux.
@@ -13,20 +13,16 @@
 // une case faite n'est plus un bouton, elle porte sa coche et « fait » dans son nom.
 //
 // afficherAccueil(racine) est appelé à chaque affichage de l'écran : les parties
-// vivantes sont reconstruites à partir de l'état courant. Les gestes de
-// « J'étais au cours » sont branchés une seule fois.
+// vivantes sont reconstruites à partir de l'état courant.
 
 import { CEINTURES, DATE_DU_PASSAGE, UNITES_AU_PROGRAMME } from '../contenu/parcours.js';
 import { ELEMENTS } from '../contenu/elements.js';
 import { GUIDES } from '../contenu/guides.js';
 import { VOCABULAIRE } from '../contenu/vocabulaire.js';
-import { ajouterJours } from '../moteur/dates.js';
 import { ouvertes } from '../moteur/etapes.js';
-import { dusDuJour } from '../moteur/lecon_composer.js';
-import { etatUnites, pointsFaibles, uniteEnCours } from '../moteur/parcours_logique.js';
-import { tableauPret, texteBarre, texteCompteARebours } from '../moteur/pret_examen.js';
+import { etatUnites, uniteEnCours } from '../moteur/parcours_logique.js';
+import { joursAvantPassage, tableauPret, texteBarre, texteCompteARebours } from '../moteur/pret_examen.js';
 import { avecMissionDuJour, idsRestants, suivreMission, texteCase } from '../moteur/mission.js';
-import { marquerJour, peutMarquerCours, serieCourante, texteSerie } from '../moteur/serie.js';
 import { dessinerLaCarte, estOuverte, ouvrirEtAller } from './etapes.js';
 import { demanderStockageProtege } from './reglages.js';
 import { ouvrirGuide } from './guide.js';
@@ -159,32 +155,6 @@ function banniere(unites, rang) {
   return [creer('p', 'acc-banniere-rang', `Unité ${rang + 1}`), creer('p', 'acc-banniere-titre', unites[rang].titre)];
 }
 
-// Éléments vus et à revoir aujourd'hui (la boîte 1 est due le jour même).
-function nombreARevoir(etat) {
-  return dusDuJour(ELEMENTS, etat, aujourdhui()).length;
-}
-
-function bouton(id, texte, mode) {
-  const b = creer('button', 'bouton', texte);
-  b.type = 'button';
-  b.id = id;
-  b.addEventListener('click', () => lancer(mode));
-  return b;
-}
-
-function actions(etat) {
-  const gestes = [];
-  const aRevoir = nombreARevoir(etat);
-  if (aRevoir > 0) gestes.push(bouton('acc-reviser', `Réviser (${aRevoir} à revoir)`, 'revision'));
-  if (pointsFaibles(etat, ELEMENTS).length > 0) gestes.push(bouton('acc-faibles', 'Mes points faibles', 'points-faibles'));
-  else {
-    const rien = creer('p', 'rien-fragile', "Rien de fragile pour l'instant.");
-    rien.id = 'acc-rien-fragile';
-    gestes.push(rien);
-  }
-  return gestes;
-}
-
 // Le résumé « prêt pour l'examen » (lot P2) : une carte qui est un seul lien vers #pret. La ligne du compte à rebours (cachée une fois
 // le passage derrière), la barre des mots dits sans aide et sa phrase. Lecture seule. Le nom du lien dit le compte à rebours puis la phrase.
 function remplirPret(racine, etat) {
@@ -212,29 +182,38 @@ function lancerCase(c, restants) {
   else ouvrirEtAller('examen-blanc'); // la mission du matin peut précéder « Tout ouvrir » éteint : Réviser se rouvre
 }
 
-// Une case de la mission. Faite : une ligne qui garde son texte d'origine, sa coche, et dont le nom accessible dit « fait ».
+// Les deux lignes d'une case. L'espace entre elles sépare les deux phrases dans le nom que lit le lecteur d'écran.
+function texteDeCase(fort, petit) {
+  const texte = creer('span', 'acc-case-texte');
+  texte.append(creer('b', '', fort));
+  if (petit) texte.append(' ', creer('small', '', petit));
+  return texte;
+}
+
+// Une case de la mission. Faite : une ligne qui garde son texte fort, sa coche, et dont le nom accessible dit « fait ».
 // À faire : un bouton pleine largeur ; « À voix haute » et « Redire » à moitié faites comptent les mots qui restent.
-function caseDeMission(c, etat) {
-  const titreUnite = UNITES_AU_PROGRAMME.find((u) => u.id === c.unite)?.titre;
+function caseDeMission(c, etat, passe) {
+  const textes = { titreUnite: UNITES_AU_PROGRAMME.find((u) => u.id === c.unite)?.titre, elements: ELEMENTS, passe };
   const li = creer('li', c.faite ? 'acc-case faite' : 'acc-case');
   li.dataset.case = c.type;
   const rond = creer('span', 'acc-case-rond');
   rond.setAttribute('aria-hidden', 'true');
   if (c.faite) {
-    const texte = texteCase(c, titreUnite);
+    const { fort } = texteCase(c, textes);
     const ligne = creer('span', 'acc-case-ligne');
     ligne.setAttribute('role', 'img');
-    ligne.setAttribute('aria-label', `${texte}, fait`);
+    ligne.setAttribute('aria-label', `${fort}, fait`);
     rond.innerHTML = COCHE_FAITE;
-    ligne.append(rond, creer('span', 'acc-case-texte', texte));
+    ligne.append(rond, texteDeCase(fort));
     li.append(ligne);
     return li;
   }
   const restants = idsRestants(c, etat, etat.mission.le);
   const avecRestants = c.type === 'voix' || c.type === 'redire';
+  const { fort, petit } = texteCase(avecRestants ? { ...c, mots: restants } : c, textes);
   const bouton = creer('button', 'acc-case-bouton');
   bouton.type = 'button';
-  bouton.append(rond, creer('span', 'acc-case-texte', texteCase(avecRestants ? { ...c, mots: restants } : c, titreUnite)));
+  bouton.append(rond, texteDeCase(fort, petit));
   bouton.insertAdjacentHTML('beforeend', CHEVRON);
   bouton.addEventListener('click', () => lancerCase(c, restants));
   li.append(bouton);
@@ -247,6 +226,9 @@ export function phraseDeMissionRemplie(etat, jour) {
   return etat.jours[jour] ? phrase : `${phrase} Il te reste une leçon à finir pour que ta journée compte.`;
 }
 
+/** « À faire pour réussir ton passage. » : jusqu'au jour du passage compris, et tant qu'il reste une case. Pur. */
+export const pourquoiVisible = (remplie, jour, datePassage) => !remplie && joursAvantPassage(jour, datePassage) >= 0;
+
 /** Le buste de l'élève dans le bloc de la mission (v24) : concentré tant qu'il reste une case, grand sourire quand elle est remplie. */
 export const busteDeLaMission = (remplie) => `bustes/buste-${remplie ? 'sourire' : 'concentre'}.webp`;
 
@@ -255,19 +237,14 @@ export const busteDeLaMission = (remplie) => `bustes/buste-${remplie ? 'sourire'
 function remplirMission(racine, etat) {
   const { cases, remplie } = suivreMission(etat, etat.mission);
   racine.querySelector('#acc-mission').hidden = cases.length === 0;
-  racine.querySelector('#acc-mission-cases').replaceChildren(...cases.map((c) => caseDeMission(c, etat)));
+  const passe = joursAvantPassage(aujourdhui(), DATE_DU_PASSAGE) < 0;
+  racine.querySelector('#acc-mission-cases').replaceChildren(...cases.map((c) => caseDeMission(c, etat, passe)));
+  racine.querySelector('#acc-mission-pourquoi').hidden = !pourquoiVisible(remplie, aujourdhui(), DATE_DU_PASSAGE);
   const fin = racine.querySelector('#acc-mission-remplie');
   fin.hidden = !remplie;
   fin.textContent = phraseDeMissionRemplie(etat, aujourdhui());
   const buste = racine.querySelector('#acc-mission-buste');
   if (buste.getAttribute('src') !== busteDeLaMission(remplie)) buste.setAttribute('src', busteDeLaMission(remplie));
-}
-
-function marquerCours(quand) {
-  const jour = quand === 'hier' ? ajouterJours(aujourdhui(), -1) : aujourdhui();
-  if (!peutMarquerCours(jour, aujourdhui())) return;
-  enregistrer(marquerJour(etatCourant(), jour, 'c'));
-  afficherAccueil(racineBranchee);
 }
 
 /** De combien descendre pour que le bas des réponses passe au-dessus de ce qui couvre l'écran (hauts mesurés), 8 d'air. Pur. */
@@ -277,26 +254,16 @@ export function descentePourVoir(basDesReponses, hautsCouvrants) {
 }
 
 // La barre des onglets et le bandeau de mise à jour sont posés par-dessus le bas : sans cette descente, ce qu'on vient
-// d'ouvrir en bas de page (les réponses de « J'étais au cours », la raison d'une étape fermée) est dessous. La page ne bouge
+// d'ouvrir en bas de page (les réponses du cours au club dans Moi, la raison d'une étape fermée) est dessous. La page ne bouge
 // que si elle le doit.
-function montrerAuDessusDeLaBarre(bloc) {
+export function montrerAuDessusDeLaBarre(bloc) {
   const couvrants = [...document.querySelectorAll('.onglets, .maj-bandeau:not([hidden])')];
   window.scrollBy(0, descentePourVoir(bloc.getBoundingClientRect().bottom, couvrants.map((e) => e.getBoundingClientRect().top)));
-}
-
-function brancherCours(racine) {
-  const choix = racine.querySelector('#acc-cours-choix');
-  racine.querySelector('#acc-cours').addEventListener('click', () => {
-    choix.hidden = !choix.hidden;
-    if (!choix.hidden) montrerAuDessusDeLaBarre(choix);
-  });
-  for (const b of choix.querySelectorAll('button')) b.addEventListener('click', () => marquerCours(b.dataset.jour));
 }
 
 export function afficherAccueil(racine) {
   if (racineBranchee !== racine) {
     racineBranchee = racine;
-    brancherCours(racine);
     // La carte de la séance : son image se pose ici (la page d'essai retouche cette ligne).
     for (const image of racine.querySelectorAll('img[data-adresse]')) image.src = image.dataset.adresse;
   }
@@ -316,12 +283,6 @@ export function afficherAccueil(racine) {
   const courante = uniteEnCours(unites); // la première unité est toujours ouverte : jamais -1 ; l'unité hors grille n'est jamais la courante
   racine.querySelector('#acc-banniere').replaceChildren(...banniere(unites, courante));
   racine.querySelector('#acc-unites').replaceChildren(...unites.map((u, i) => ligneUnite(u, i === courante, unites[i - 1])));
-  racine.querySelector('#acc-actions').replaceChildren(...actions(etat));
-  const phrase = texteSerie(etat, aujourdhui());
-  racine.querySelector('#acc-serie').textContent = phrase;
-  racine.querySelector('#acc-haut-nombre').textContent = String(serieCourante(etat, aujourdhui()));
-  racine.querySelector('#acc-haut-serie').setAttribute('aria-label', phrase);
-  racine.querySelector('#acc-cours-choix').hidden = true;
   // Au retour d'une leçon finie, une progression d'au moins un jour vaut d'être protégée (une seule demande).
   if (leconTerminee() && Object.keys(etat.jours).length > 0) demanderStockageProtege();
 }

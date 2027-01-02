@@ -1,19 +1,21 @@
 // Kihapp, ecrans/et_apres.js : l'écran #et-apres, « Et après ? ». L'élève tient la pose, on choisit la suite parmi trois,
 // le bandeau corrige, l'élève fait le mouvement, et ainsi jusqu'au 18 ; puis il fait Baro, et la fin dit le score. « Revoir
 // ces passages » : pour chaque raté, il refait les deux mouvements d'avant (« Regarde bien »), puis la question revient.
-// Rien n'est écrit : de la session on ne prend que `creer` et `graineNeuve`, quitter l'écran oublie la partie, la rouvrir
-// recommence à 1. Avant la réponse, rien dans la page ne désigne la bonne : ni classe, ni attribut, ni texte.
+// Seuls les badges s'écrivent, à chaque première réponse (`noterMouvement`). La partie, elle, n'est pas gardée : quitter
+// l'écran l'oublie, la rouvrir recommence à 1. Avant la réponse, rien dans la page ne désigne la bonne : ni classe, ni
+// attribut, ni texte.
 //
 // Les textes et les boutons fixes sont dans index.html. La partie est dans moteur/et_apres.js, les mots dans
 // contenu/et_apres.js, l'élève et les images des cartes dans ecrans/gestes.js. Le bandeau est celui de « Dis son nom ».
 
 import { BARO, COTE, dire, geste, nomCoreen, position, POURQUOI, TEXTES } from '../contenu/et_apres.js';
 import { creerAlea } from '../moteur/aleatoire.js';
-import { bilan, composerPartie, composerReprise, mouvementsAvant, questionCourante, repondre, suivante } from '../moteur/et_apres.js';
+import { bilan, composerPartie, composerReprise, mouvementsAvant, premieresReponses, questionCourante, repondre, suivante } from '../moteur/et_apres.js';
+import { annoncerLesBadges } from './badges.js';
 import { corriger, reserverSousLeBandeau } from './dis_son_nom.js';
 import { tropTotPourSuivant } from './examen_blanc.js';
 import { chronoIlJang, eleveDeSuite, imageDeCarte, mouvementReduit, poserLImage } from './gestes.js';
-import { creer, graineNeuve } from './session.js';
+import { creer, graineNeuve, noterMouvement } from './session.js';
 
 let racineBranchee = null;
 let partie = null, eleve = null;
@@ -189,9 +191,7 @@ function detail(n, juste) {
   const { nom: fftda, hangeul } = nomCoreen(n);
   const coreen = creer('span', '', hangeul);
   coreen.lang = 'ko';
-  // Les 7 et 9 n'ont pas de nom coréen à la jaune : leur nom français, en gras, et rien derrière.
-  if (hangeul) nom.append(creer('strong', '', geste(n)), `, ${insecable(fftda)} `, coreen);
-  else nom.append(creer('strong', '', insecable(fftda)));
+  nom.append(creer('strong', '', geste(n)), `, ${insecable(fftda)} `, coreen);
   suite.append(creer('span', 'eta-numero', String(n)), creer('b', '', insecable(COTE[n])), nom);
   if (juste || !POURQUOI[n]) return [suite];
   const [phrase, quoi] = POURQUOI[n];
@@ -205,6 +205,9 @@ function repondreALaCarte(racine, choisi, evenement) {
   const q = questionCourante(partie);
   if (!q || q.choisi !== null || tropTot(evenement)) return;
   partie = repondre(partie, choisi);
+  // Écrit à chaque réponse, pas à la fin : quitter effacerait les fautes du jour, et l'iPhone peut tuer l'app.
+  const premiere = premieresReponses(partie).at(-1); // une reprise n'en a pas
+  if (premiere) noterMouvement(premiere.id, premiere.juste);
   // Avant le bandeau : les deux cartes prennent la place du titre, et la réserve se calcule sur elles.
   racine.className = 'ecran vu';
   racine.querySelector('#eta-titre').hidden = true;
@@ -292,6 +295,8 @@ function montrerFin(racine) {
   const recommencer = boutonDeFin(rates.length ? 'bouton' : 'bouton principal', TEXTES.recommencer, () => commencer(racine));
   const retour = creer('a', 'bouton', TEXTES.retour);
   retour.href = '#poomsae';
+  // Un badge gagné s'annonce en repartant, jamais sur la croix, « Recommencer » ni « Revoir ces passages ».
+  retour.addEventListener('click', (evenement) => { if (annoncerLesBadges('#poomsae')) evenement.preventDefault(); });
   if (rates.length) {
     pied.append(boutonDeFin('bouton principal', TEXTES.revoir, () => {
       partie = composerReprise(origine, creerAlea(graineNeuve()));

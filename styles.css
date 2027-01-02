@@ -316,11 +316,8 @@ body.grand-ecran #poomsae .grand.efface { opacity: 0; }
 #poomsae #grand-num { text-align: center; font: 900 17px/20px var(--k-police); color: var(--k-texte); }
 #poomsae .grand .grand-croix { position: absolute; top: 10px; right: calc(max(8px, env(safe-area-inset-right)) + 6px); width: 44px; height: 44px; background: var(--k-fond); border: 2px solid var(--k-trait); border-radius: 50%; }
 #poomsae .grand-nom { position: absolute; bottom: calc(env(safe-area-inset-bottom) + 10px); left: max(8px, env(safe-area-inset-left)); max-width: 110px; margin: 0; padding: 3px 10px; font: 900 16px/1.2 var(--k-police); color: var(--k-texte); background: var(--k-fond); border: 2px solid var(--k-trait); border-radius: 14px; }
-/* Les noms longs : la case s'élargit. Plus encore aux 7 et 9, en français sur une ligne de moins, pour laisser lire
-   « avant de la salle » en bâtons ; à cette largeur, la case du 14 passait sur le corps de l'élève. Au-delà de 170, celle du
-   9 passait sur son bras à 667 x 375. */
+/* Les noms longs (14 et 16) : la case s'élargit. Au-delà, celle du 14 passait sur le corps de l'élève. */
 #poomsae .grand-nom.long { width: 138px; max-width: 138px; }
-#poomsae .grand-nom.francais { width: 170px; max-width: 170px; }
 /* Le message « trop lent » en grand : en bas, entre le nom et la colonne, sous les pieds. En haut, il cachait le poing levé
    des bâtons dans les vues De dos et 3/4. */
 body.grand-ecran #poomsae .fig-message { top: auto; bottom: calc(env(safe-area-inset-bottom) + 10px); right: calc(max(8px, env(safe-area-inset-right)) + 66px); left: calc(max(8px, env(safe-area-inset-left)) + 206px); z-index: 2; width: fit-content; margin-inline: auto; padding: 3px 12px; font-size: 13px; line-height: 1.25; background: var(--k-fond); border: 2px solid var(--k-trait); border-radius: 14px; }
@@ -515,7 +512,6 @@ body:has(#poomsae dialog[open]) { overflow: hidden; }
 .acc-haut-ceinture { display: flex; align-items: center; gap: 8px; font: 900 19px/1 var(--k-police); }
 .acc-ceinture-icone rect { fill: var(--k-ti); stroke: var(--k-ti-trait); stroke-width: 2; }
 .acc-ceinture-icone path { stroke: var(--k-ti-trait); }
-.acc-haut-serie { display: flex; align-items: center; gap: 6px; font: 900 17px/1 var(--k-police); color: var(--k-id-texte); }
 #acc-bandeaux .bandeau:first-child { margin-top: 12px; }
 
 .ecran h2.ceinture {
@@ -540,8 +536,9 @@ body:has(#poomsae dialog[open]) { overflow: hidden; }
 /* La mission du jour (lot M2) : un titre, 2 ou 3 cases en tuiles pleine largeur (44 px au moins, le relief de 5 px en bas comme les boutons).
    Une case à faire est un bouton avec un rond vide ; une case faite n'est plus un bouton : son rond se remplit de vert (le vert dit « juste »,
    la coche le redit), son relief tombe à 2 px, son texte passe au gris. Jetons seulement, ni rouge ni bleu des côtés. */
-/* v24, B : le bloc mandarine foncé entoure la mission ; l'élève en buste passe derrière la première case (top -24 : le filet de ses
-   cheveux s'arrête au bord du bloc). Le titre laisse la place du buste, il passe sur deux lignes quand l'écran est étroit. */
+/* v24, B : le bloc mandarine foncé entoure la mission. L'en-tête porte le titre et la phrase qui dit pourquoi, à gauche de l'élève en
+   buste ; le buste descend 9 points derrière la première case (les cases, positionnées, passent devant), son haut dépasse un peu du
+   bloc quand la phrase fait deux lignes. Sans la phrase, le titre est centré en hauteur. */
 /* La séance de 15 minutes se lance ici, sous la mission (maquette v2-seance) : une carte, un seul lien, ni coche ni compteur. */
 .sea-carte { display: grid; grid-template-columns: 80px minmax(0, 1fr) auto; align-items: center; gap: 12px; margin-top: 16px; padding-right: 12px; overflow: hidden; color: var(--k-texte); text-decoration: none; background: var(--k-fond); border: 2px solid var(--k-trait); border-bottom-width: 5px; border-radius: var(--k-rayon-carte); }
 .sea-carte:focus-visible { outline: 2px solid var(--k-id); outline-offset: 2px; }
@@ -552,8 +549,13 @@ body:has(#poomsae dialog[open]) { overflow: hidden; }
 .sea-carte > svg { color: var(--k-texte2); }
 @media (max-width: 359px) { .sea-carte { grid-template-columns: 60px minmax(0, 1fr) auto; gap: 8px; } }
 .acc-mission { position: relative; margin-top: 30px; padding: 0 12px 14px; background: var(--k-banniere); border-radius: var(--k-rayon-carte); box-shadow: 0 5px 0 var(--k-banniere-relief); }
-.ecran h2.acc-mission-titre { display: flex; align-items: center; min-height: 110px; margin: 0; padding: 0 112px 0 4px; font: var(--k-t-titre); color: var(--k-banniere-texte); }
-.acc-buste { position: absolute; top: -24px; right: 4px; width: 150px; height: 143px; pointer-events: none; }
+.acc-mission-tete { position: relative; display: flow-root; min-height: 119px; }
+.ecran h2.acc-mission-titre { display: flex; align-items: center; margin: 0; padding: 16px 112px 0 4px; font: var(--k-t-titre); color: var(--k-banniere-texte); }
+.acc-mission-pourquoi { margin: 4px 0 14px; padding: 0 150px 0 4px; font: 800 16px/1.3 var(--k-police); color: var(--k-banniere-texte); }
+@media (max-width: 359px) { .acc-mission-pourquoi { padding-right: 132px; } }
+@media (min-width: 360px) { .acc-mission-pourquoi { text-wrap: balance; } }
+.ecran .acc-mission-tete:has(.acc-mission-pourquoi[hidden]) h2.acc-mission-titre { min-height: 119px; padding-top: 0; }
+.acc-buste { position: absolute; right: -8px; bottom: -9px; width: 150px; height: 143px; pointer-events: none; }
 .acc-mission-cases, .acc-mission-remplie { position: relative; }
 .acc-mission .acc-case-bouton:focus-visible { outline-color: var(--k-banniere-texte); }
 .acc-mission-cases { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
@@ -565,10 +567,15 @@ body:has(#poomsae dialog[open]) { overflow: hidden; }
 .acc-case-bouton { cursor: pointer; }
 .acc-case-bouton:focus-visible { outline: 2px solid var(--k-id); outline-offset: 2px; }
 .acc-case-texte { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.acc-case-texte b, .acc-case-texte small { display: block; }
+.acc-case-texte b { font: inherit; }
+.acc-case-texte small { margin-top: 2px; font: 800 15px/1.25 var(--k-police); color: var(--k-texte2); }
+.acc-case-texte, #moi-jours-texte { text-wrap: balance; }
 .acc-case-bouton > svg { flex: none; color: var(--k-texte2); }
 .acc-case-rond { display: inline-flex; flex: none; align-items: center; justify-content: center; box-sizing: border-box; width: 28px; height: 28px; border: 3px solid var(--k-trait); border-radius: 50%; }
 .acc-case.faite .acc-case-ligne { color: var(--k-texte2); border-bottom-width: 2px; }
 .acc-case.faite .acc-case-rond { color: var(--k-juste-sur); background: var(--k-juste); border-color: var(--k-juste); }
+@media (prefers-color-scheme: dark) { .acc-case:not(.faite) .acc-case-rond { border-color: var(--k-texte2); } }
 .acc-mission-remplie { margin: 10px 0 0; padding: 12px 16px; font: 900 17px/1.3 var(--k-police); color: var(--k-juste-texte); background: var(--k-juste-doux); border: 2px solid var(--k-juste); border-radius: var(--k-rayon-tuile); }
 .acc-banniere-rang { margin: 0; font: var(--k-t-etiquette); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; color: var(--k-texte2); }
 .acc-banniere-titre { flex: 1; min-width: 0; margin: 0; font: 900 21px/1.1 var(--k-police); overflow-wrap: anywhere; }
@@ -621,15 +628,7 @@ button.unite-ligne { font: inherit; color: inherit; text-align: left; background
 .barre { display: block; height: 8px; overflow: hidden; background: var(--k-trait); border-radius: 4px; }
 .barre-rempli { display: block; width: 100%; height: 100%; background: var(--k-id); border-radius: 4px; transform: scaleX(0); transform-origin: left center; transition: transform .2s; }
 
-/* Sous le chemin : « Réviser » et « Mes points faibles » sont des tuiles pleine largeur ; « Rien de fragile » et
-   « J'étais au cours » des cartes (2 px de trait, relief de 5 px en bas). */
-.actions { display: grid; gap: 10px; margin: 0 0 16px; }
-.actions .bouton { width: 100%; }
-.rien-fragile { margin: 0; padding: 12px 16px; color: var(--k-texte2); border: 2px solid var(--k-trait); border-bottom-width: 5px; border-radius: var(--k-rayon-tuile); }
-/* #accueil > : la fin de leçon a aussi un rond .cours (la semaine de Fin2), qui ne doit pas devenir une carte. */
-#accueil > .cours { margin-bottom: 12px; padding: 16px; border: 2px solid var(--k-trait); border-bottom-width: 5px; border-radius: var(--k-rayon-carte); }
-.serie { margin: 0 0 12px; font-weight: 800; }
-#accueil > .cours > .bouton { width: 100%; }
+/* Deux boutons côte à côte : « Aujourd'hui » et « Hier » (Moi), l'examen blanc, les Réglages. */
 .cours-choix { display: flex; gap: 8px; margin-top: 8px; }
 .cours-choix .bouton { flex: 1; }
 .acc-lexique {
@@ -808,6 +807,8 @@ p.geste-fr { margin: 4px 0 0; }
 .geste-case:empty { background: var(--k-surface); border: 2px dashed var(--k-trait); }
 .choix.choix-ordre { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: -2px; row-gap: 6px; } /* à 14 px de la case 4, plus que ses rangées */
 .reponse.reponse-ordre { display: flex; align-items: center; gap: 10px; width: 100%; height: 100%; min-height: 63px; padding: 0 10px 0 6px; font: 900 15px/1.2 var(--k-police); text-align: left; overflow-wrap: anywhere; }
+/* Au plus étroit (320), « Montong » se coupait à côté de l'image. */
+@media (max-width: 343px) { .choix-ordre .reponse.reponse-ordre { gap: 4px; padding-right: 4px; } }
 /* La vignette fait 48 sur 64 points (v22) : l'image carrée de l'élève y perd ses côtés, vides. Elle a sa propre marge : la
    tuile n'en ajoute pas en haut ni en bas, et les rangées se serrent, pour que « Vérifier » se voie sans défiler. */
 .reponse-ordre .geste-image { flex: none; width: 48px; height: 64px; background: none; } /* l'élève posé sur la tuile, verte ou rose comprise */
@@ -1338,6 +1339,17 @@ body[data-ecran="lecon"] .onglets, body[data-ecran="fin"] .onglets, body[data-ec
 .moi-lignes a:focus-visible { outline: 2px solid var(--k-id); outline-offset: -2px; }
 .moi-ligne-titre { font-size: 19px; font-weight: 900; }
 .moi-ligne-fin { display: flex; flex: none; align-items: center; gap: 4px; color: var(--k-texte2); }
+/* « Mes jours » : la flamme et les jours d'affilée, pourquoi, la semaine (les ronds de la fin de leçon), le cours au club.
+   Aujourd'hui a ici un contour foncé, rond vide ou rempli : le seul halo ne se voyait pas. La fin de leçon ne change pas. */
+.moi-jours { padding: 14px 12px; background: var(--k-fond); border: 2px solid var(--k-trait); border-bottom-width: 5px; border-radius: 16px; }
+.moi-jours-tete { display: flex; align-items: center; gap: 8px; margin: 0; font: 900 19px/1.2 var(--k-police); }
+.moi-jours-tete svg { flex: none; margin-left: -4px; }
+.moi-jours-phrase { margin: 4px 0 14px; font: 800 16px/1.3 var(--k-police); color: var(--k-texte2); }
+.moi-jours .fin-rond.aujourdhui { border-color: var(--k-id-texte); }
+.moi-jours .bouton { width: 100%; margin-top: 16px; }
+.moi-jours .cours-choix .bouton { margin-top: 0; }
+.moi-cours-dit { margin: 10px 0 0; font: 900 16px/1.3 var(--k-police); text-align: center; }
+.moi-cours-dit:empty { margin: 0; }
 .moi-phrase { margin: 14px 0 0; text-align: center; font: 900 16px/1.35 var(--k-police); color: var(--k-texte2); }
 #moi .carte-perte { margin-top: 16px; }
 
@@ -2037,8 +2049,8 @@ body:has(.etape-feuille[open]) { overflow: hidden; }
 
 /* Le buste de la mission s'efface sous le voile : le coup de pied des Défis lui arrivait au visage. */
 body:has(.etape-feuille[open]) .acc-buste { visibility: hidden; }
-/* La fenêtre qui annonce : la fin de leçon se vide et deux ronds clairs se lèvent derrière l'élève. */
-body:has(.etape-feuille.fete[open]) #fin > * { visibility: hidden; }
+/* La fenêtre qui annonce : l'écran de fin (leçon, « Et après ? ») se vide et deux ronds clairs se lèvent derrière l'élève. */
+body:has(.etape-feuille.fete[open]) :is(#fin, #et-apres) > * { visibility: hidden; }
 .etape-feuille.fete::backdrop { background: none; }
 .fete .etape-corps { background: none; box-shadow: none; }
 .fete .etape-corps::before { content: ""; position: absolute; left: 50%; top: -233px; width: 450px; height: 450px; margin-left: -225px; background: radial-gradient(circle, var(--k-etape-rond-1) 0 150px, var(--k-etape-rond-2) 150.6px 224px, transparent 224.6px); }
@@ -2191,3 +2203,90 @@ body:has(.etape-feuille.fete[open]) #fin > * { visibility: hidden; }
 #eta-fin .fin-pied .bouton { box-sizing: border-box; min-width: 0; padding-right: 4px; padding-left: 4px; text-align: center; text-decoration: none; text-transform: none; letter-spacing: 0; }
 #eta-fin .fin-pied .principal, #eta-fin .fin-pied .principal:first-child + .bouton:last-child { grid-column: 1 / -1; }
 @media (max-width: 339px) { #eta-fin .fin-pied .bouton:not(.principal) { font-size: 14px; } } /* « Retour à Poomsae » sur une ligne : le pied reste bas */
+
+/* ---- Les badges « La peinture » : la carte de Moi, la grille (#badges), le détail et la fenêtre. La peinture est sur son
+   papier, encadrée comme les carrés de Réviser ; de nuit elle se voile un peu. Bronze, argent et or sont peints dans
+   l'image : les couleurs des médailles restent aux Défis. ---- */
+.bdg-peinture { position: relative; display: block; width: 100%; aspect-ratio: 1; overflow: hidden; }
+.bdg-peinture img { display: block; width: 100%; height: 100%; }
+.bdg-peinture img + img { position: absolute; inset: 0; }
+.bdg-peinture.manque { display: grid; place-items: center; font: 900 40px/1 var(--k-police); color: var(--k-planche-texte); }
+@media (prefers-color-scheme: dark) { .bdg-peinture { filter: brightness(.86); } }
+.bdg-tete { margin: -6px 0 12px; font: 800 15px/1.3 var(--k-police); color: var(--k-texte2); }
+.bdg-tete b { margin-right: 10px; font: 900 17px/1.3 var(--k-police); color: var(--k-texte); }
+.bdg-grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+.bdg-tuile { display: block; width: 100%; padding: 0; overflow: hidden; color: var(--k-texte); font: 900 15px/1.2 var(--k-police); text-align: center; background: var(--k-fond); border: 2px solid var(--k-trait); border-bottom-width: 5px; border-radius: 16px; cursor: pointer; }
+.bdg-tuile:active { transform: translateY(2px); }
+.bdg-tuile:focus-visible { outline: 3px solid var(--k-id); outline-offset: 2px; }
+.bdg-tuile .bdg-mot { display: block; padding: 5px 2px; }
+.bdg-tuile.attend .bdg-mot { font-weight: 800; color: var(--k-texte2); }
+/* À partir de 600 points de large (téléphone couché), six par rang : à trois, une rangée remplissait tout l'écran. */
+@media (min-width: 600px) { .bdg-grille { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
+.bdg-entree { display: grid; gap: 8px; margin: 18px 0 0; padding: 12px 14px 10px; color: var(--k-texte); text-decoration: none; background: var(--k-fond); border: 2px solid var(--k-trait); border-bottom-width: 5px; border-radius: var(--k-rayon-carte); }
+.bdg-entree[hidden] { display: none; }
+.bdg-entree:focus-visible { outline: 2px solid var(--k-id); outline-offset: 2px; }
+.bdg-entree-tete { display: flex; align-items: center; justify-content: space-between; gap: 8px; font: 900 19px/1.2 var(--k-police); }
+.bdg-entree-tete small { display: block; margin-top: 2px; font: 800 15px/1.3 var(--k-police); color: var(--k-texte2); }
+.bdg-entree-tete svg { flex: none; color: var(--k-texte2); }
+.bdg-entree-images { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.bdg-entree-images .bdg-peinture { border-radius: 10px; }
+.bdg-entree-images .bdg-peinture.manque { font-size: 24px; }
+
+/* Le détail et la fenêtre, dans le dialogue des étapes. Le détail n'a pas d'élève qui dépasse en haut. */
+.bdg-detail .etape-corps { margin-top: 0; padding-top: 10px; }
+.bdg-detail .etape-rang { margin: 10px 52px 2px; }
+.bdg-detail .etape-titre { margin: 2px 44px 10px; font-size: 21px; line-height: 1.2; }
+.bdg-detail .bdg-peinture { width: min(256px, 36vh); margin: 0 auto 10px; border-radius: 14px; box-shadow: 0 0 0 2px var(--k-trait); }
+.bdg-detail .etape-boutons { margin-top: 6px; }
+/* Petit écran, puis téléphone couché : la peinture se serre pour que la barre et ses paliers restent entiers. */
+@media (max-height: 599px) { .bdg-detail .bdg-peinture { width: 30vh; } }
+@media (max-height: 500px) {
+  .bdg-detail .bdg-peinture { width: 80px; }
+  /* Couché, les blancs se serrent : la ligne d'aide sous la barre reste entière au-dessus du bouton. */
+  .bdg-detail .etape-rang { margin-top: 4px; }
+  .bdg-detail .etape-titre, .bdg-detail .bdg-peinture, .bdg-detail .bdg-reste { margin-bottom: 6px; }
+  .bdg-detail .bdg-paliers { margin-bottom: 4px; }
+  .bdg-detail .etape-boutons { margin-top: 2px; }
+}
+.bdg-compte { margin: 0; font: 900 26px/1.15 var(--k-police); text-align: center; }
+.bdg-reste { margin: 3px 0 12px; font: 900 18px/1.3 var(--k-police); text-align: center; text-wrap: balance; }
+.bdg-regle { position: relative; height: 12px; margin: 0 6px; background: var(--k-surface); border-radius: 6px; box-shadow: 0 0 0 1.5px var(--k-trait); }
+@media (prefers-color-scheme: light) { .bdg-regle { background: var(--k-etape-halo); } }
+.bdg-regle i { position: absolute; top: 0; bottom: 0; left: 0; background: var(--k-texte); border-radius: 6px; }
+.bdg-regle u { position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1.5px; background: var(--k-trait); border-radius: 2px; }
+/* De nuit, le trait est presque de la couleur de la feuille : la barre vide disparaissait. */
+@media (prefers-color-scheme: dark) { .bdg-regle { box-shadow: 0 0 0 1.5px var(--k-texte2); } .bdg-regle u { background: var(--k-texte2); } }
+.bdg-paliers { position: relative; height: 2.6em; margin: 5px 6px 8px; font: 800 14px/1.2 var(--k-police); color: var(--k-texte2); text-align: center; }
+.bdg-paliers span { position: absolute; transform: translateX(-50%); }
+.bdg-paliers span:last-child { transform: translateX(-100%); text-align: right; }
+.bdg-paliers b { display: block; font-weight: 900; color: var(--k-texte); }
+.bdg-aide { margin: 0 0 10px; font: 800 15px/1.35 var(--k-police); color: var(--k-texte2); text-align: center; text-wrap: balance; }
+.bdg-fete { display: flex; justify-content: center; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+.bdg-fete li { display: grid; grid-template-columns: minmax(0, 1fr); flex: 0 1 112px; justify-items: center; align-content: start; min-width: 0; overflow-wrap: anywhere; font: 900 14px/1.25 var(--k-police); text-align: center; }
+.bdg-fete li span:last-child { font-weight: 800; color: var(--k-texte2); }
+.bdg-fete.un li { flex-basis: 200px; font-size: 16px; }
+.bdg-fete .bdg-peinture { margin-bottom: 4px; border-radius: 12px; box-shadow: 0 0 0 2px var(--k-trait); }
+/* Debout, la peinture monte dans le rond, comme l'image des étapes, et le palier se lit. La feuille garde au-dessus d'elle
+   la place de ce qui dépasse : jamais sous le bord haut, même quand elle prend tout l'écran. */
+@media (min-height: 501px) {
+  .bdg-fete { margin-top: -62px; }
+  .bdg-fete li span:last-child { font-size: 17px; font-weight: 900; color: var(--k-texte); }
+  .bdg-fete.un { margin-top: -60px; }
+  .bdg-fete.un li { flex-basis: 170px; }
+  .bdg-fete.un li span:last-child { font-size: 22px; }
+}
+@media (min-height: 600px) {
+  .bdg-fenetre .etape-corps { margin-top: 120px; }
+  .bdg-fete.un { margin-top: -120px; }
+  .bdg-fete.un li { flex-basis: 240px; }
+}
+.bdg-nom { margin: 8px 0 0; font: 900 19px/1.25 var(--k-police); text-align: center; text-wrap: balance; }
+/* Téléphone couché : la hauteur manque. Les peintures entières d'abord, les deux boutons côte à côte. */
+@media (max-height: 500px) {
+  .bdg-fenetre .etape-corps { margin-top: 10px; }
+  .bdg-fete { margin-top: 10px; }
+  .bdg-fete li, .bdg-fete.un li { flex-basis: 96px; }
+  .bdg-fenetre .etape-boutons { grid-template-columns: 1fr 1fr; margin-top: 8px; }
+}
+@media (max-width: 339px) { #badges .tete-service h2 { font-size: 25px; } .bdg-fete li { font-size: 13px; } }

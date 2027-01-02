@@ -27,7 +27,7 @@ const DECOMPTE_DE_REPRISE = 5;
 const GARDE_MS = 400; // après un changement d'état, un doigt qui rebondit ne touche pas le bouton arrivé à sa place
 const VERROU_EN_SILENCE_MS = 180000; // en Silence, l'écran reste allumé trois minutes puis on le rend
 const ESSAI_DU_SON_APRES_PERTE = 3; // secondes : un son perdu aussitôt après « Reprendre » n'est pas revenu, on continue à l'œil
-const NOM = { max: 78, min: 52 }; // tailles en points des mots et du chiffre, à trois mètres
+const NOM = { max: 78, min: 44 }; // tailles en points des mots et du chiffre, à trois mètres ; à 320, « puis Montong » coupait à 52
 const CHIFFRE = { max: 200, min: 100 };
 
 let ecran = null; // la section branchée (une seule dans l'app)

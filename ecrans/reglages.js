@@ -101,9 +101,9 @@ async function sortirLeCode(racine, code, messages) {
 
 const copierMonCode = (racine) => sortirLeCode(racine, encoder(etatCourant(), aujourdhui()), MESSAGES);
 
-// Une progression vide viderait l'ancienne app : aucun code ne sort.
+// Une progression vide viderait l'ancienne app : aucun code ne sort. Elle ignore les badges : seuls, ils ne comptent pas.
 function copierPourLAncienne(racine) {
-  if (estVide(etatCourant())) {
+  if (estVide({ ...etatCourant(), badges: null })) {
     racine.querySelector('#reg-code-affiche').hidden = true;
     direApresLaSortie(racine, RIEN_A_RENDRE);
     return;

@@ -64,11 +64,11 @@ export function cleSelection(selection) {
   return ids.length === 0 || toutLaGrille ? "tout" : ids.join("+");
 }
 
-/** Les mots interrogeables des unités choisies ; 'tout' = les 7 unités de la grille. */
+/** Les mots interrogeables des unités choisies ; 'tout' = les 7 unités de la grille. Un mot hors de la feuille n'y est jamais. */
 export function motsDe(selection, vocabulaire) {
   const cle = cleSelection(selection);
   const ids = cle === "tout" ? UNITES_DE_LA_GRILLE : cle.split("+");
-  return vocabulaire.filter((e) => e.exercice && e.categorie !== "mouvement" && ids.includes(e.unite));
+  return vocabulaire.filter((e) => e.exercice && !e.horsFeuille && e.categorie !== "mouvement" && ids.includes(e.unite));
 }
 
 /** Vrai si la sélection donne au moins MOTS_MINIMUM mots (de quoi faire quatre choix). */

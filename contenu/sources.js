@@ -1,8 +1,8 @@
 // sources.js, lot K2 de Kihapp
 //
 // Les sources du contenu. Chaque élément de vocabulaire cite ses clés
-// (L, T1, P, K, C, J...). C et J n'ont pas d'adresse : C est la grille du club
-// (reçue le 16/12/2026), J du texte composé pour Kihapp. Une source sans adresse porte une
+// (L, T1, P, K, C, J...). C, LC et J n'ont pas d'adresse : C est la grille du club
+// (reçue le 16/12/2026), LC son livret (reçu le 01/01/2027), J du texte composé pour Kihapp. Une source sans adresse porte une
 // `mention`, le texte que l'écran Sources met devant sa date (« Reçue le 16/12/2026 »).
 
 export const SOURCES = {
@@ -51,6 +51,12 @@ export const SOURCES = {
     date: "16/12/2026",
     url: null,
     mention: "Reçue le",
+  },
+  LC: {
+    titre: "Livret du club, 2025",
+    date: "01/01/2027",
+    url: null,
+    mention: "Reçu le",
   },
   J: {
     titre: "Composé pour Kihapp à partir du lexique FFTDA",

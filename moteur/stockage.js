@@ -33,12 +33,12 @@ export function etatNeuf(aujourdhui) {
 }
 
 /**
- * Une progression où il n'y a rien à perdre : aucun élément, jour, examen ni record de Défi. Les réglages et la mission du
- * jour ne comptent pas (l'accueil ajoute la mission tout seul).
+ * Une progression où il n'y a rien à perdre : aucun élément, jour, examen, record de Défi ni badge. Les réglages et la
+ * mission du jour ne comptent pas (l'accueil ajoute la mission tout seul). Un champ nul vaut vide.
  */
-export function estVide({ elements = {}, jours = {}, examens = [], defis } = {}) {
-  return Object.keys(elements).length === 0 && Object.keys(jours).length === 0 && examens.length === 0 &&
-    Object.values(defis?.records ?? {}).every((parMode) => Object.keys(parMode).length === 0) && !defis?.jour;
+export function estVide({ elements, jours, examens, defis, badges } = {}) {
+  const rien = (champ) => Object.keys(champ ?? {}).length === 0;
+  return [elements, jours, examens, badges, ...Object.values(defis?.records ?? {})].every(rien) && !defis?.jour;
 }
 
 // Le même contenu, quel que soit l'ordre des champs.
@@ -65,6 +65,8 @@ export function memeProgression({ mission: _a, ...a }, { mission: _b, ...b }) {
 // au plus une fois par jour. etatNeuf ne le porte pas, aucune migration ne l'ajoute, et tout code qui
 // écrit l'état garde les champs de tête qu'il ne connaît pas : un code v13 qui le croise l'ignore,
 // et si jamais il se perdait on ne perdrait qu'un cache du jour.
+// Le champ `badges` (moteur/badges.js) est lui aussi un champ de tête facultatif, schéma 3 inchangé. Lui n'est pas un
+// cache : il compte pour estVide, et un code collé qui ne l'a pas le laisse en place (ecrans/session.js).
 const MIGRATIONS = {
   0: (etat) => ({ ...etat, schema: 1 }),
   1: (etat) => ({ ...etat, schema: 2, defis: { records: {}, jour: null } }),

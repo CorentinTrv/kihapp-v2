@@ -2,7 +2,8 @@
 // la barre d'onglets, la carte « Prochaine étape », la feuille « Pas encore ouvert », la fenêtre « Tu as débloqué » et la
 // première ouverture (« Tu débutes ? »).
 //
-// La feuille et la fenêtre sont le même <dialog id="etape-feuille">. Un changement d'écran le ferme. Tout ce qui fait
+// La feuille et la fenêtre sont le même <dialog id="etape-feuille">, que les badges prennent aussi (ecrans/badges.js).
+// Un changement d'écran le ferme. Tout ce qui fait
 // apparaître quelque chose sous le doigt avale le second appui d'un double appui pendant 400 ms.
 
 import { ELEMENTS } from '../contenu/elements.js';
@@ -30,7 +31,7 @@ const ICONES = {
   dire: trait('M5 6 H27 V21 H15 L9 27 V21 H5 Z'),
 };
 const CADENAS = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h1zm2 0h6V8a3 3 0 0 0-6 0v2z"/></svg>';
-const CROIX = trait('M9 9 L23 23 M23 9 L9 23', 3.5, 20);
+export const CROIX = trait('M9 9 L23 23 M23 9 L9 23', 3.5, 20);
 const CHEVRON = trait('M12 7 L21 16 L12 25', 3.5, 18);
 
 // `titre` : le nom après « Tu as débloqué », s'il prend un article. `image` : fichier, largeur, gauche et haut dans le rond
@@ -223,7 +224,7 @@ export function avalerLeDoubleAppui() {
 
 // Au clavier (detail 0), le focus suit sur le titre de l'écran d'arrivée, sinon il retombe en haut de page. À poser avant de
 // changer d'adresse : l'écouteur de app.js, plus ancien, aura déjà dessiné l'écran.
-function focaliserALArrivee(evenement) {
+export function focaliserALArrivee(evenement) {
   if (evenement.detail !== 0) return;
   addEventListener('hashchange', () => {
     const titre = [...document.querySelectorAll('main > section:not([hidden]) h2')].find((h) => h.offsetParent !== null);
@@ -235,7 +236,7 @@ function focaliserALArrivee(evenement) {
 
 // `aLaSortie` : ce qui suit une fermeture voulue (croix, « Plus tard », Échap) ; `retour` : où rendre le focus. Un changement
 // d'écran ferme le dialogue sans l'un ni l'autre.
-function ouvrirLeDialogue(noeuds, { classe = '', aLaSortie = null, retour = null } = {}) {
+export function ouvrirLeDialogue(noeuds, { classe = '', aLaSortie = null, retour = null } = {}) {
   const dialogue = document.getElementById('etape-feuille');
   if (dialogue.open) return;
   const corps = creer('div', 'etape-corps');
@@ -258,9 +259,9 @@ function ouvrirLeDialogue(noeuds, { classe = '', aLaSortie = null, retour = null
   dialogue.querySelector('#etape-titre').focus();
 }
 
-const fermerLeDialogue = () => document.getElementById('etape-feuille').close();
+export const fermerLeDialogue = () => document.getElementById('etape-feuille').close();
 
-function bouton(classe, texte, action) {
+export function bouton(classe, texte, action) {
   const b = creer('button', classe, texte);
   b.type = 'button';
   b.addEventListener('click', action);
@@ -280,7 +281,7 @@ function illustration(id, fermee) {
   return rond;
 }
 
-const titre = (texte) => Object.assign(creer('h2', 'etape-titre', texte), { id: 'etape-titre', tabIndex: -1 });
+export const titre = (texte) => Object.assign(creer('h2', 'etape-titre', texte), { id: 'etape-titre', tabIndex: -1 });
 
 function bloc(nom, ...contenu) {
   const b = creer('div', 'etape-bloc');
@@ -289,7 +290,7 @@ function bloc(nom, ...contenu) {
 }
 
 // Le corps défile sous l'image quand le texte ne tient pas (petit téléphone, texte agrandi).
-function defile(...noeuds) {
+export function defile(...noeuds) {
   const d = creer('div', 'etape-defile');
   d.append(...noeuds);
   return d;

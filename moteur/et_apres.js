@@ -1,5 +1,6 @@
-// Kihapp, moteur/et_apres.js : la partie « Et après ? ». Module pur, le hasard est reçu (creerAlea). Rien n'est gardé :
-// ni progression, ni série. Les 18 questions dans l'ordre d'Il Jang, une seule réponse chacune ; `n` est le mouvement
+// Kihapp, moteur/et_apres.js : la partie « Et après ? ». Module pur, le hasard est reçu (creerAlea). La partie n'est pas
+// gardée : ni boîtes, ni série (seuls les badges comptent ses premières réponses). Les 18 questions dans l'ordre d'Il Jang,
+// une seule réponse chacune ; `n` est le mouvement
 // cherché, et les choix sont des numéros de mouvement. Chaque fonction rend une partie neuve ou celle reçue, sans la modifier.
 
 import { MAUVAISES } from '../contenu/et_apres.js';
@@ -46,6 +47,6 @@ export function bilan(partie) {
 
 /**
  * [{ id, juste }] des premières réponses, partie inachevée comprise ; `id` est le mouvement cherché. Une reprise n'en a pas.
- * Personne ne le lit encore : c'est l'accroche des badges.
+ * C'est ce que comptent les badges (ecrans/et_apres.js).
  */
 export const premieresReponses = (partie) => (partie.reprise ? [] : repondues(partie).map((q) => ({ id: T.mouvements[q.n - 1].id, juste: q.choisi === q.n })));

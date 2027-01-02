@@ -124,8 +124,12 @@ export const GUIDES = [
         mots: ["ap-seugui", "ale-maki", "ap-koubi-seugui"],
       },
       {
-        texte: "Le blocage monte d'une partie à l'autre : Ale Maki, puis le blocage au milieu, puis Eulgoul Maki.",
-        mots: ["ale-maki", "eulgoul-maki"],
+        texte: "Le blocage monte d'une partie à l'autre : Ale Maki, puis Montong An Maki, puis Eulgoul Maki.",
+        mots: ["ale-maki", "montong-an-maki-arriere", "eulgoul-maki"],
+      },
+      {
+        texte: "Le coup de poing a deux noms. Montong Bandé Jileugui, côté jambe avant : 2, 4, 14, 16 et 18. Montong Baro Jileugui, côté jambe arrière : 6, 8, 10 et 12.",
+        mots: ["montong-bande-jileugui", "montong-baro-jileugui"],
       },
       {
         texte: "Dans la troisième partie, Ap Tchagui vient avant les coups de poing ; le Kihap tombe sur le tout dernier, le 18.",

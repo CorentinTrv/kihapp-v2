@@ -98,9 +98,15 @@ function typePourGeste(element, boite, etatElement, exclus) {
   return ordre.find(possible) ?? null;
 }
 
-// Bandé et Baro sont les deux façons de faire Montong Jileugui : proposés face à face avec lui, il y aurait deux bonnes réponses.
-const FACONS_DU_COUP = ["montong-bande-jileugui", "montong-baro-jileugui"];
-const aussiJuste = (a, b) => a.id === "montong-jileugui" && FACONS_DU_COUP.includes(b.id);
+// Les mauvaises réponses d'un mot hors de la feuille sont fixes, et il n'est la mauvaise réponse d'aucun mot. An Maki n'a
+// jamais Montong Maki, Bandé n'a jamais Baro : un seul mot les sépare, on piégerait la lecture, pas le savoir. Bandé et Baro
+// n'ont pas non plus Montong Jileugui, qui serait juste aussi.
+const FAUX_DU_COUP = ["ale-jileugui", "eulgoul-jileugui", "montong-an-maki"];
+const FAUX_FIXES = {
+  "montong-bande-jileugui": FAUX_DU_COUP,
+  "montong-baro-jileugui": FAUX_DU_COUP,
+  "montong-an-maki-arriere": ["ale-maki", "eulgoul-maki", "montong-jileugui"],
+};
 
 /**
  * Trois distracteurs : même catégorie, puis même unité, puis même ceinture.
@@ -114,14 +120,13 @@ function choisirDistracteurs(element, elements, alea) {
     (e) => e.unite === element.unite,
     memeCeinture,
   ];
-  const candidats = elements.filter((e) => e.exercice && auProgramme(e) && e.id !== element.id && !estMouvement(e));
+  const fixes = FAUX_FIXES[element.id];
+  const candidats = elements.filter((e) => e.exercice && auProgramme(e) && !e.horsFeuille && e.id !== element.id && !estMouvement(e) && (!fixes || fixes.includes(e.id)));
   const vus = new Set([cle(element.fftda), cle(element.fr)]);
   const pris = [];
   for (const rang of rangs) {
     for (const e of melanger(candidats.filter(rang), alea)) {
       if (pris.length === 3) break;
-      // Écarté ici, après le mélange : le hasard consommé reste le même, les autres questions ne changent pas.
-      if (aussiJuste(element, e) || aussiJuste(e, element)) continue;
       if (pris.includes(e) || vus.has(cle(e.fftda)) || vus.has(cle(e.fr))) continue;
       pris.push(e);
       vus.add(cle(e.fftda));

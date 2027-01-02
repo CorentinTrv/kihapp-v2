@@ -12,6 +12,7 @@
 // protège de rien d'hostile (le code est public, l'élève le recolle chez lui),
 // elle détecte un code recopié de travers ou coupé en route.
 
+import { lireBadge } from "./badges.js";
 import { ajouterJours } from "./dates.js";
 import { estUneNote } from "./leitner.js";
 import { estVide, migrer } from "./stockage.js";
@@ -124,8 +125,13 @@ export function mesure(etat) {
   if (estVide(etat)) return "rien encore";
   const record = etat.record ? `record de ${pluriel(etat.record, "jour", "jours")}` : "";
   const jour = derniereActivite(etat);
+  const travailles = Object.keys(etat.elements ?? {}).length;
+  const vus = Object.keys(etat.badges ?? {}).length;
+  // Des badges sans un seul élément (gagnés en leçon ou avec « Et après ? ») : « 0 éléments travaillés » les taisait.
   return [
-    pluriel(Object.keys(etat.elements).length, "élément travaillé", "éléments travaillés"),
+    travailles === 0 && vus > 0
+      ? pluriel(vus, "mouvement travaillé", "mouvements travaillés")
+      : pluriel(travailles, "élément travaillé", "éléments travaillés"),
     record,
     jour ? `dernière activité le ${jourEtMois(jour)}` : "",
   ].filter(Boolean).join(", ");
@@ -171,9 +177,14 @@ function defisPerdus(ici, autre) {
   return plusHauts("chrono") + plusHauts("sans-faute") + (partie || plusHauts("jour") > 0 ? 1 : 0);
 }
 
+// Les mouvements dont les badges ont plus de jours ici. Un code sans champ `badges` les laisse en place (ecrans/session.js) :
+// il n'en manque alors aucun.
+const badgesPerdus = (ici, autre) =>
+  autre.badges == null ? 0 : Object.keys(ici.badges ?? {}).filter((id) => lireBadge(ici, id).n > lireBadge(autre, id).n).length;
+
 /**
  * Ce que la progression `ici` a et que `autre` n'a pas, donc ce que l'on perdrait en remplaçant `ici` par `autre` :
- * { jours, mots, examens, defis }. Un champ absent ou null vaut vide.
+ * { jours, mots, examens, defis, badges }. Un champ absent ou null vaut vide (pour `badges` de `autre` : gardés).
  */
 export function manque(ici, autre) {
   return {
@@ -181,12 +192,17 @@ export function manque(ici, autre) {
     mots: motsPerdus(ici.elements ?? {}, autre.elements ?? {}),
     examens: examensPerdus(ici.examens ?? [], autre.examens ?? []),
     defis: defisPerdus(ici.defis, autre.defis),
+    badges: badgesPerdus(ici, autre),
   };
 }
 
-/** « 1 jour, 8 mots, 1 examen et 2 Défis » : seulement ce qui n'est pas nul, ou "". Chiffre et mot ne se coupent pas. */
-export function nommerLeManque({ jours, mots, examens, defis }) {
-  const noms = [[jours, "jour", "jours"], [mots, "mot", "mots"], [examens, "examen", "examens"], [defis, "Défi", "Défis"]]
+/**
+ * « 1 jour, 8 mots, 1 examen et 2 Défis », les mouvements en dernier : seulement ce qui n'est pas nul, ou "". Chiffre et mot
+ * ne se coupent pas. `badges` se dit « mouvements » : un badge n'existe qu'à partir de 50 jours, l'élève n'en a peut-être
+ * vu aucun.
+ */
+export function nommerLeManque({ jours, mots, examens, defis, badges }) {
+  const noms = [[jours, "jour", "jours"], [mots, "mot", "mots"], [examens, "examen", "examens"], [defis, "Défi", "Défis"], [badges, "mouvement", "mouvements"]]
     .filter(([n]) => n > 0)
     .map(([n, un, plusieurs]) => pluriel(n, un, plusieurs).replace(" ", "\u00a0"));
   return noms.length < 2 ? noms.join("") : `${noms.slice(0, -1).join(", ")} et ${noms.at(-1)}`;

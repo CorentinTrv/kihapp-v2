@@ -36,7 +36,7 @@ export function geste(n) {
   return mots[0].toUpperCase() + mots.slice(1);
 }
 
-/** { nom, hangeul } du mouvement n (contenu/elements.js) : les 7 et 9 en français, sans hangeul. */
+/** { nom, hangeul } du mouvement n (contenu/elements.js) : les 7 et 9 disent « Montong An Maki ». */
 export function nomCoreen(n) {
   const { fftda, hangeul } = nomCoreenDe(mouvement(n));
   return { nom: fftda, hangeul };
@@ -54,12 +54,10 @@ export const imagesDuNumero = (n) => poses(n, capDe(n));
 
 // Les quatre sens dans la salle, en degrés.
 const SENS = { 0: "vers l'avant de la salle", 90: 'vers la droite', '-90': 'vers la gauche', 180: 'vers le départ' };
-/** Lu par le lecteur d'écran sur l'élève en grand : là où il est (0 : Joumbi), jamais la suite. */
+/** Lu par le lecteur d'écran sur l'élève en grand : là où il est (0 : Jounbi Seugui), jamais la suite. */
 export function position(n) {
-  if (!n) return `Joumbi, tourné ${SENS[capDe(n)]}`;
-  const { nom, hangeul } = nomCoreen(n);
-  // Un nom en français (sans hangeul) suit la virgule sans majuscule.
-  return `Mouvement ${n}, ${hangeul ? nom : nom[0].toLowerCase() + nom.slice(1)}, tourné ${SENS[capDe(n)]}`;
+  if (!n) return `Jounbi Seugui, tourné ${SENS[capDe(n)]}`;
+  return `Mouvement ${n}, ${nomCoreen(n).nom}, tourné ${SENS[capDe(n)]}`;
 }
 
 // Après la réponse, le côté exact : une phrase par mouvement.

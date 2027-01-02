@@ -17,6 +17,7 @@ import { suivreMission } from '../moteur/mission.js';
 import { joursAvantPassage } from '../moteur/pret_examen.js';
 import { ajouterJours } from '../moteur/dates.js';
 import { semaineDe, serieCourante, texteSerie } from '../moteur/serie.js';
+import { annoncerLesBadges } from './badges.js';
 import { annoncerLesEtapes } from './etapes.js';
 import { garderLArrivee } from './examen_blanc.js';
 import { nomDuMouvement } from './gestes.js';
@@ -151,6 +152,13 @@ function jourDeLaSemaine(j, nom) {
   return colonne;
 }
 
+/** La semaine en sept ronds dans `liste`, et la ligne `cours` (« Cours au club : ça compte. ») quand un cours y est. */
+export function dessinerLaSemaine(liste, cours, semaine) {
+  liste.replaceChildren(...semaine.map((j, i) => jourDeLaSemaine(j, NOMS_DES_JOURS[i])));
+  cours.querySelector('.fin-cours-pastille').innerHTML = DOJANG;
+  cours.hidden = !semaine.some((j) => j.marque?.includes('c'));
+}
+
 let racineBranchee = null;
 let serieArriveeA = -Infinity; // l'heure où le panneau de la série est arrivé : un double appui ne le saute pas
 
@@ -178,9 +186,10 @@ export function afficherFin(racine) {
   if (racineBranchee !== racine) {
     racineBranchee = racine;
     garderLArrivee(racine, () => serieArriveeA);
-    // Le dernier « Continuer » : une étape neuve s'annonce d'abord (ecrans/etapes.js), l'accueil vient après la fenêtre.
+    // Le dernier « Continuer » : une étape neuve s'annonce d'abord (ecrans/etapes.js), sinon un badge gagné ; une seule
+    // fenêtre, l'accueil vient après elle.
     racine.querySelector('#fin-accueil').addEventListener('click', (e) => {
-      if (annoncerLesEtapes()) e.preventDefault();
+      if (annoncerLesEtapes() || annoncerLesBadges('#accueil')) e.preventDefault();
     });
     // L'app rouverte sur cet écran un autre jour : le routeur ne redessine pas la fin, la phrase se relit seule.
     document.addEventListener('visibilitychange', () => {
@@ -206,12 +215,9 @@ export function afficherFin(racine) {
 
   const etat = etatCourant();
   const serie = serieCourante(etat, jour);
-  const semaine = semaineDe(etat, jour);
   racine.querySelector('#fin-serie-chiffre').textContent = serie;
   racine.querySelector('#fin-serie-mot').textContent = serie > 1 ? 'jours d\'affilée' : 'jour d\'affilée';
-  racine.querySelector('#fin-semaine').replaceChildren(...semaine.map((j, i) => jourDeLaSemaine(j, NOMS_DES_JOURS[i])));
-  racine.querySelector('#fin-cours .fin-cours-pastille').innerHTML = DOJANG;
-  racine.querySelector('#fin-cours').hidden = !semaine.some((j) => j.marque?.includes('c'));
+  dessinerLaSemaine(racine.querySelector('#fin-semaine'), racine.querySelector('#fin-cours'), semaineDe(etat, jour));
   ecrireLesLignesDeFin(racine);
 
   racine.querySelector('#fin-suite').onclick = () => montrer(racine, 2, avecFin2);

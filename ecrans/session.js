@@ -7,6 +7,7 @@
 // window.__kihappGraine (un entier) remplace la graine tirée au hasard.
 
 import { creerAlea } from '../moteur/aleatoire.js';
+import { joursGagnes, noterLeJour } from '../moteur/badges.js';
 import { jourLocal } from '../moteur/dates.js';
 import { cacher, compteurNeuf, montrer, tempsAuPremierPlan } from '../moteur/duree.js';
 import { inscrireLePassage, preparer } from '../moteur/etapes.js';
@@ -15,7 +16,7 @@ import { noterReponse } from '../moteur/exercices.js';
 import { composerLecon } from '../moteur/lecon_composer.js';
 import { pointsFaibles } from '../moteur/parcours_logique.js';
 import { marquerJour } from '../moteur/serie.js';
-import { estUneProgression } from '../moteur/sauvegarde_code.js';
+import { estUneProgression, manque } from '../moteur/sauvegarde_code.js';
 import { CLE, ecrire, estVide, lire, memeProgression, migrer, SCHEMA } from '../moteur/stockage.js';
 import { ELEMENTS } from '../contenu/elements.js';
 import { DATE_DU_PASSAGE, UNITES } from '../contenu/parcours.js';
@@ -51,7 +52,8 @@ function magasinEnMemoire() {
 
 const magasin = ouvrirMagasin();
 const lu = lire(magasin, aujourdhui());
-let etat = lu.etat;
+// Une progression abîmée : « elements: null » empêchait l'app de s'ouvrir, « jours: null » arrêtait une leçon.
+let etat = lu.etat.elements === null || lu.etat.jours === null ? { ...lu.etat, elements: lu.etat.elements ?? {}, jours: lu.etat.jours ?? {} } : lu.etat;
 let enregistrable = true;
 let courante = null; // { lecon, avant, debut, pauses } : la leçon en cours, l'état d'avant la première réponse, l'heure de départ (Date.now()), les pauses de l'app cachée (moteur/duree.js)
 let derniere = null; // { lecon, avant, duree, jour } : la leçon qui vient de finir, pour l'écran de fin : son temps au premier plan (ms) et le jour qu'elle a fait compter ; le temps ne va jamais dans le stockage
@@ -128,8 +130,10 @@ export const fautRecharger = (connu, range, tenue) => aChange(connu, range) && !
 /** Vrai si un autre onglet a écrit : il ne faut alors rien écrire ni redessiner avant que l'onglet se remette à jour. */
 export const unAutreOngletAEcrit = () => aChange(temoin, texteRange());
 
-// Ce qu'une progression a amassé. Continuée ailleurs, elle n'en a jamais moins : un mot, un jour, un examen ne s'enlèvent pas.
-const amas = ({ elements = {}, jours = {}, examens = [] }) => [Object.keys(elements).length, Object.keys(jours).length, examens.length];
+// Ce qu'une progression a amassé. Continuée ailleurs, elle n'en a jamais moins : un mot, un jour, un examen, un jour de
+// badge ne s'enlèvent pas.
+const amas = ({ elements = {}, jours = {}, examens = [], badges }) =>
+  [Object.keys(elements).length, Object.keys(jours).length, examens.length, joursGagnes({ badges })];
 
 // Vrai si ce qui est rangé est plus pauvre que ce qu'on tient : ce n'est pas sa suite. Illisible compte pour pauvre.
 function plusPauvre(range, tenue) {
@@ -224,10 +228,19 @@ const pareille = ({ etapes: _a, ...a }, { etapes: _b, ...b }) => memeProgression
 
 // Avant un remplacement, la progression en place va de côté, sauf si elle est vide ou la même que celle qui arrive :
 // coller deux fois le même code n'écrase pas la bonne copie.
-const aGarder = (arrivante) => !estVide(etat) && !pareille(etat, arrivante);
+// Des badges que l'arrivante ou la copie portent déjà ne sont rien à garder de côté : sans cela, un code vide puis un autre
+// code écrasaient la bonne copie par une progression où il ne restait qu'eux.
+const badgesDejaDans = (autre) => autre !== null && manque({ badges: etat.badges }, { badges: autre.badges ?? {} }).badges === 0;
+const aGarder = (arrivante) =>
+  !(estVide({ ...etat, badges: null }) && (badgesDejaDans(arrivante) || badgesDejaDans(copieDAvant()))) && !pareille(etat, arrivante);
 
-/** La copie qu'un remplacement par `arrivante` écraserait avec une autre progression, ou null. */
-export function copieQuiSeraRemplacee(arrivante) {
+// Un code sans champ `badges` (app d'entraînement, ancien code) ne parle pas des badges : ceux en place restent.
+const garderLesBadges = (arrivante) =>
+  arrivante.badges == null && etat.badges != null ? { ...arrivante, badges: etat.badges } : arrivante;
+
+/** La copie qu'un remplacement par `recue` écraserait avec une autre progression, ou null. */
+export function copieQuiSeraRemplacee(recue) {
+  const arrivante = garderLesBadges(recue);
   const copie = copieDAvant();
   return copie !== null && aGarder(arrivante) && !pareille(copie, etat) ? copie : null;
 }
@@ -236,15 +249,17 @@ export function copieQuiSeraRemplacee(arrivante) {
  * Remplace la progression (un code collé, ou la copie gardée de côté). Rend vrai si c'est fait, et les leçons sont alors
  * oubliées. Lecture seule : faux. Tout ou rien : si une des deux écritures est refusée, les deux valeurs d'avant restent,
  * en mémoire comme sur le téléphone (une copie neuve, égale à la progression en place, reste : jamais de removeItem).
- * Les étapes de l'arrivante sont préparées avant d'écrire, comme au lancement.
+ * Les étapes de l'arrivante sont préparées avant d'écrire, comme au lancement. Sans champ `badges`, ceux en place restent.
  */
-export function remplacerLaProgression(arrivante) {
+export function remplacerLaProgression(recue) {
   if (lu.lectureSeule) return false;
+  const arrivante = garderLesBadges(recue);
   const avant = etat;
   const etaitEnregistrable = enregistrable;
   const ancienneCopie = texteRange(CLE_AVANT_IMPORT);
   const garder = aGarder(arrivante);
-  if (garder && !mettreDeCote(avant)) return false;
+  // Des badges arrivent sur un téléphone qui n'en avait pas : la copie les note à zéro, « Revenir » ne les gardera pas.
+  if (garder && !mettreDeCote((arrivante.badges || estVide(arrivante)) && !avant.badges ? { ...avant, badges: {} } : avant)) return false;
   if (!enregistrer(preparer(arrivante).etat)) {
     if (garder && typeof ancienneCopie === 'string') essayerDEcrire(CLE_AVANT_IMPORT, ancienneCopie);
     etat = avant;
@@ -391,17 +406,28 @@ export const estNouveauDansLaLecon = (id) => courante !== null && !Object.hasOwn
  * Note la réponse à l'exercice `index` de la leçon en cours et l'écrit aussitôt. La leçon repart de l'état courant : ce qui
  * a été écrit pendant qu'elle était laissée ouverte (examen blanc, record de Défi, réglage, jour) reste. Le mot porte le
  * jour de sa réponse, jamais plus tôt que celui du départ (une leçon reprise le lendemain ne le redemande pas aussitôt) ; le
- * jour compté pour la série, lui, reste celui du départ. À la dernière
- * réponse (aucun exercice sans réponse, rattrapages compris), le jour du départ est marqué dans la même écriture : l'app
- * fermée sur la correction ne perd pas le jour. « Continuer » le marque à nouveau, sans rien changer.
+ * jour compté pour la série, lui, reste celui du départ. La première réponse de la leçon sur un mouvement note aussi son
+ * badge, au jour du mot. À la dernière réponse (aucun exercice sans réponse, rattrapages compris), le jour du départ est
+ * marqué dans la même écriture : l'app fermée sur la correction ne perd pas le jour. « Continuer » le marque à nouveau,
+ * sans rien changer.
  */
 export function repondreALaLecon(index, choix) {
   const { lecon } = courante;
   lecon.etat = etat;
-  const jour = aujourdhui();
-  noterReponse(lecon, index, choix, jour > lecon.aujourdhui ? jour : lecon.aujourdhui);
+  const maintenant = aujourdhui();
+  const jour = maintenant > lecon.aujourdhui ? maintenant : lecon.aujourdhui;
+  const exercice = lecon.exercices[index];
+  const premiere = !lecon.decides[exercice?.id]; // un index faux : noterReponse le refuse avec son message
+  const { juste } = noterReponse(lecon, index, choix, jour);
+  if (premiere) lecon.etat = noterLeJour(lecon.etat, exercice.id, juste, jour);
   const fini = lecon.exercices.every((e) => e.repondu);
   enregistrer(fini ? marquerJour(lecon.etat, lecon.aujourdhui, 'l') : lecon.etat);
+}
+
+/** « Et après ? » : la première réponse sur ce mouvement, écrite tout de suite. Le jour déjà pris, rien n'est écrit. */
+export function noterMouvement(id, juste) {
+  const note = noterLeJour(etat, id, juste, aujourdhui());
+  if (note !== etat) enregistrer(note);
 }
 
 /** Laisse la leçon : ce qui a été répondu est déjà enregistré. */

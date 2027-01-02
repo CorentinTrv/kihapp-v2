@@ -66,7 +66,8 @@ export function etatUnites(etat, vocabulaire, unites) {
     const pourLeSeuil = vocabulaire.filter((e) => e.unite === unite.id && e.exercice && e.seuil !== false).map((e) => e.id);
     // Composition d'avant : un mot compte pour `uniteAvant ?? unite`, interrogeable d'avant (donc hors `seuil: false`).
     const pourLeSeuilAvant = vocabulaire.filter((e) => (e.uniteAvant ?? e.unite) === unite.id && e.exercice && e.seuil !== false).map((e) => e.id);
-    const commencee = ids.some((id) => (etat.elements[id]?.v ?? 0) > 0);
+    // Un mot hors de la feuille n'ouvre pas son unité : Bandé ou Baro vus dans une vieille sauvegarde (unité 8 alors) l'ouvriraient en avance.
+    const commencee = vocabulaire.some((e) => e.unite === unite.id && e.exercice && !e.horsFeuille && (etat.elements[e.id]?.v ?? 0) > 0);
     const ouverteAujourdhui = precedenteFranchie || commencee;
     // Une unité sans mot d'avant (l'unité 8) ne s'ouvre jamais par la chaîne d'avant : elle s'ouvre par la chaîne d'aujourd'hui ou si commencée.
     const aUneComposition = pourLeSeuilAvant.length > 0;

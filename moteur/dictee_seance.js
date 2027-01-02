@@ -94,7 +94,7 @@ export function lignes(evenement, niveau) {
   const [nom] = nomDuGeste(element).fftda.split(', ');
   const [premiere, seconde] = nom.split(' puis ');
   let mots = (seconde ?? premiere).split(' ');
-  if (element.nom) mots = [mots[0], mots.slice(1).join(' ')]; // les 7 et 9 : « Blocage » puis « au milieu », deux lignes
+  if (element.mot) mots = [mots[0], mots.slice(1).join(' ')]; // les 7 et 9 : « Montong » puis « An Maki », deux lignes
   if (seconde) mots.splice(0, 1, premiere, `puis ${mots[0]}`);
   return { ...rendu, mots, cote: element.cote };
 }

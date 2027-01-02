@@ -14,9 +14,9 @@
 // - arrivee : le retour Baro, qui n'est pas un mouvement numéroté.
 // - technique et position sont des ids de vocabulaire.js : le nom affiché, le
 //   hangeul et plus tard l'audio viennent de là, jamais recopiés dans un texte.
-// - nom : seulement aux mouvements 7 et 9. Leur technique `montong-an-maki` est l'id du mot « Montong Maki » (bras du côté
-//   de la jambe avant), trompeur à lire ; ici le bras est celui de la jambe arrière. La feuille de la jaune ne nomme pas ce
-//   blocage : il se dit en français (le nom coréen vient avec la barrette bleue).
+// - mot : seulement aux mouvements 7 et 9, le mot qui les nomme. Leur technique `montong-an-maki` (le geste dessiné) a l'id
+//   du mot « Montong Maki » (bras du côté de la jambe avant), trompeur à lire ; ici le bras est celui de la jambe arrière, et
+//   le nom, « Montong An Maki », vient du livret du club.
 // - rythme (M1) : les secondes du pas, de la frappe et de la tenue, mesurées sur la vidéo du Kukkiwon ; à ×1, 27,7 s du
 //   premier geste au dernier coup. Au coup de pied, kick.montee est la durée de la montée de la jambe et kick.pose le
 //   temps entre son repli et le pied posé ; les repères de la frappe sont dans chronologie.js (Q_ARME, Q_FRAPPE, Q_RETOUR).
@@ -90,7 +90,7 @@ export const TAEGEUK_IL_JANG = {
       txt: {
         B: "<b>Le pied droit avance d'un pas</b>, doucement, genoux souples, en passant près du pied gauche. Pendant le pas, <b>le bras gauche se relâche et remonte devant toi, à hauteur du plexus</b>. Le poing droit attend à la hanche.",
         C: "<b>Le pied droit se pose, plante d'abord : le poing droit part de la hanche</b>, tout droit, en frôlant la ceinture, et tourne paume vers le bas juste à l'arrivée, à hauteur du plexus. En même temps, le bras gauche revient à la hanche en frôlant la taille.",
-        H: "<b>Ap Seugui</b>, pied droit devant. Le poing qui frappe est du même côté que le pied avant. L'épaule du bras qui revient ne part pas en arrière.",
+        H: "<b>Ap Seugui</b>, pied droit devant. Le poing qui frappe est du côté de la jambe avant : c'est Montong Bandé Jileugui. L'épaule du bras qui revient ne part pas en arrière.",
       },
       verifie: verifie('1:31.3', '1:32.4'),
     },
@@ -149,13 +149,13 @@ export const TAEGEUK_IL_JANG = {
       txt: {
         B: "<b>Les pieds ne bougent pas. Le bras gauche quitte le blocage bas et monte au centre</b>, relâché, à hauteur du plexus. Le poing droit attend à la hanche.",
         C: "<b>Le poing droit part de la hanche</b>, tout droit, pendant que le bras gauche revient à la hanche.",
-        H: "Ici, le poing qui frappe est du côté opposé au pied avant. Fin de la première partie.",
+        H: "Ici, le poing qui frappe est du côté de la jambe arrière : c'est Montong Baro Jileugui. Fin de la première partie.",
       },
       verifie: verifie('1:37.7', '1:38.0'),
     },
     {
       id: 't1-07', numeroKukkiwon: 7, numerosFftda: [9],
-      technique: 'montong-an-maki', nom: 'Blocage au milieu, côté jambe arrière', position: 'ap-seugui', cote: 'gauche', precision: 'quart de tour à droite', kihap: false,
+      technique: 'montong-an-maki', mot: 'montong-an-maki-arriere', position: 'ap-seugui', cote: 'gauche', precision: 'quart de tour à droite', kihap: false,
       foot: 'R', turn: true, repere: { x: 0.18, z: 0.85 },
       rythme: { pas: 0.72, frappe: 0.27, tenue: 0.65 },
       trajet: { dep: 0.2, pose: 0.75, piv: 0.25, appui: [1.35, 2], talon: 0.01, deroule: [50, 1] },
@@ -164,7 +164,7 @@ export const TAEGEUK_IL_JANG = {
       txt: {
         B: "<b>Tu pousses sur le pied droit et passes ton poids à gauche ; la tête et les bras se tournent d'un même élan vers la droite.</b> Le pied droit quitte l'arrière et vient se placer à droite du pied gauche, à un pas. Pendant ce pas, le poing gauche s'arme en arrière, un poing au-dessus de l'épaule, et le bras droit s'avance devant toi, au niveau du plexus.",
         C: "<b>Le pied droit se pose et l'avant-bras gauche balaie de l'extérieur vers le centre</b> : le poing s'arrête sur la ligne du milieu, poignet au niveau du plexus, coude rentré près du corps. Le poing droit revient à la hanche, au ras de la taille.",
-        H: "<b>Ap Seugui</b>, pied droit devant : c'est le bras gauche qui bloque, du côté de la jambe arrière. Le Montong Maki de ta feuille se fait avec l'autre bras, du côté de la jambe avant. Ce blocage-ci n'a pas de nom sur ta feuille. Garde le coude près du corps, la force vient du buste qui tourne.",
+        H: "<b>Ap Seugui</b>, pied droit devant : c'est le bras gauche qui bloque, du côté de la jambe arrière. Ce blocage s'appelle Montong An Maki. Le Montong Maki de ta feuille se fait avec l'autre bras, du côté de la jambe avant. Garde le coude près du corps, la force vient du buste qui tourne.",
       },
       verifie: verifie('1:38.7', '1:39.6', '2026-10-24'),
     },
@@ -179,13 +179,13 @@ export const TAEGEUK_IL_JANG = {
       txt: {
         B: "<b>Le pied gauche avance d'un pas</b>, doucement. Pendant le pas, <b>le bras gauche se relâche et descend devant toi, à hauteur du plexus</b>. Le poing droit attend à la hanche.",
         C: "<b>Le pied gauche se pose : le poing droit part</b> de la hanche, tout droit, et le bras gauche revient à la hanche en même temps.",
-        H: "Pied gauche devant, poing droit qui frappe : côtés opposés. Relâche le bras qui vient de bloquer, ne le crispe pas.",
+        H: "Pied gauche devant, poing droit qui frappe : côté jambe arrière, donc Montong Baro Jileugui. Relâche le bras qui vient de bloquer, ne le crispe pas.",
       },
       verifie: verifie('1:39.9', '1:41.0', '2026-10-24'),
     },
     {
       id: 't1-09', numeroKukkiwon: 9, numerosFftda: [11],
-      technique: 'montong-an-maki', nom: 'Blocage au milieu, côté jambe arrière', position: 'ap-seugui', cote: 'droite', precision: 'demi-tour', kihap: false,
+      technique: 'montong-an-maki', mot: 'montong-an-maki-arriere', position: 'ap-seugui', cote: 'droite', precision: 'demi-tour', kihap: false,
       foot: 'L', turn: true, repere: { x: -0.16, z: 0.85 },
       rythme: { pas: 0.70, frappe: 0.32, tenue: 0.65 },
       trajet: { dep: 0.1, pose: 0.66, piv: 0.5, detour: [-0.1, 0.3], appui: [0.88, 1.6], talon: 0.02 },
@@ -238,7 +238,7 @@ export const TAEGEUK_IL_JANG = {
       txt: {
         B: "<b>Les pieds ne bougent pas. Le bras droit quitte le blocage bas et monte au centre</b>, relâché, à hauteur du plexus. Le poing gauche attend à la hanche.",
         C: "<b>Le poing gauche part de la hanche</b>, tout droit, pendant que le bras droit revient à la hanche.",
-        H: "Pied droit devant, poing gauche : côtés opposés. Fin de la deuxième partie.",
+        H: "Pied droit devant, poing gauche : côté jambe arrière, donc Montong Baro Jileugui. Fin de la deuxième partie.",
       },
       verifie: verifie('1:46.3', '1:46.7', '2026-10-24'),
     },
@@ -268,7 +268,7 @@ export const TAEGEUK_IL_JANG = {
       txt: {
         B: "<b>Les deux poings viennent devant la poitrine. Le genou droit monte</b>, la jambe passe au-dessus du genou gauche, <b>puis le pied droit frappe droit devant</b> et revient aussitôt, genou plié. Pendant que la jambe se replie, le bras gauche s'allonge devant toi à hauteur du plexus, relâché ; le poing droit retourne à la hanche.",
         C: "<b>Le pied droit se pose devant, plante d'abord : le poing droit part</b> de la hanche, et le bras gauche revient à la hanche.",
-        H: "<b>Ap Seugui</b>, pied droit devant, toujours face à la gauche : on ne tourne pas. Un seul numéro pour deux techniques. Le souffle et le geste finissent quand le talon est posé.",
+        H: "<b>Ap Seugui</b>, pied droit devant, toujours face à la gauche : on ne tourne pas. Un seul numéro pour deux techniques : Ap Tchagui, puis Montong Bandé Jileugui. Le souffle et le geste finissent quand le talon est posé.",
       },
       verifie: verifie('1:48.9', '1:50.3', '2026-10-24'),
     },
@@ -329,7 +329,7 @@ export const TAEGEUK_IL_JANG = {
       txt: {
         B: "<b>Le pied droit avance, toujours en position longue.</b> Reste bas, genou d'appui plié : ton corps remonte à peine en passant, puis revient à la même hauteur. Le bras gauche se relâche et monte devant toi, le poing droit attend à la hanche.",
         C: "<b>Le pied droit se pose : le poing droit part, et tu cries Kihap</b> au moment exact de la frappe. Le bras gauche revient à la hanche.",
-        H: "<b>Ap Koubi Seugui</b>, pied droit devant, poing droit. C'est le seul cri du poomsae.",
+        H: "<b>Ap Koubi Seugui</b>, pied droit devant, poing droit : Montong Bandé Jileugui. C'est le seul cri du poomsae.",
       },
       verifie: verifie('1:56.2', '1:57.4', '2026-10-24'),
     },

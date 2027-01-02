@@ -6,10 +6,9 @@
 //
 // Deux modes, mêmes instants de mouvement :
 // - 'compte' : on dit le numéro du mouvement (Hana, Doul, ... Yeul Yeudol) ;
-// - 'nomme'  : on dit la technique (Ale Maki, Montong Jileugui, ...). Les 7 et 9 n'ont pas de son.
+// - 'nomme'  : on dit la technique (Ale Maki, Montong Jileugui, ...). Aux 7 et 9, « Montong An Maki » (`mot`).
 
 import { VOCABULAIRE } from "../contenu/vocabulaire.js";
-import { motDit } from "../contenu/elements.js";
 
 // Écart entre deux commandements (Tchaliot, Kyongnye, ... et Baro). Il ne
 // dépend pas du rythme choisi, qui ne concerne que les mouvements.
@@ -74,8 +73,7 @@ export function planDictee(poomsae, options = {}, vocabulaire = VOCABULAIRE) {
     }
     if (m.avant) plan.push(evenement(t, elementDe(vocabulaire, m.avant), m.id, kihap));
     const tTechnique = m.avant ? t + intervalle / 2 : t;
-    const dit = evenement(tTechnique, elementDe(vocabulaire, motDit(m.technique)), m.id, kihap);
-    plan.push(m.nom ? { ...dit, audio: null, texte: m.nom } : dit); // les 7 et 9 : en français, le mot enregistré dirait « an »
+    plan.push(evenement(tTechnique, elementDe(vocabulaire, m.mot ?? m.technique), m.id, kihap));
   });
 
   const tApres = tPremier + (poomsae.mouvements.length - 1) * intervalle + intervalle;

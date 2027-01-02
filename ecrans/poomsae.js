@@ -188,15 +188,14 @@ function creerEcran(racine) {
     const numero = m && !m.fin ? `<span class="n">${m.numeroKukkiwon}</span>` : '';
     const coreen = technique?.hangeul ? ` <span class="ko" lang="ko">${technique.hangeul}</span>` : '';
     $('mvTitle').innerHTML = m ? `${numero}${technique.fftda}${coreen}` : 'Départ';
-    $('mvSub').textContent = !m ? `${voc('tchoumbi').fftda}, position prête`
+    $('mvSub').textContent = !m ? `${voc('jounbi-seugui').fftda}, position prête`
       : m.fin ? `${voc('jounbi-seugui').fftda}, retour à la position de départ`
         : `${voc(m.position).fftda}\n${m.precision[0].toUpperCase()}${m.precision.slice(1)}`;
     const { ecrit, lu } = numeroDuMouvement(m);
     $('grand-num').textContent = ecrit;
     $('grand-num').setAttribute('aria-label', lu);
     $('grand-nom').textContent = m ? technique.fftda : 'Départ';
-    $('grand-nom').classList.toggle('long', !!(m?.avant || m?.nom));
-    $('grand-nom').classList.toggle('francais', !!m?.nom);
+    $('grand-nom').classList.toggle('long', !!m?.avant);
     for (const [id, sens] of [['grand-prec', -1], ['grand-suiv', 1]]) $(id).setAttribute('aria-disabled', String(!mouvementVoisin(suite, m ? m.t0 : 0, sens)));
     $('depart').hidden = !!m;
     $('temps').innerHTML = !m ? '' : ['B', 'C', 'H'].map((ph) => `<li data-ph="${ph}"><span class="mot${ph === 'H' ? ' creux' : ''}">${MOTS[ph]}</span>${ph === 'H' ? '' : `<p class="quoi">${libelleDuTemps(m, ph)}</p>`}<p>${aLEcran(courtDe(m, ph))}</p></li>`).join('');

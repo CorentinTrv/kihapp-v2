@@ -18,7 +18,6 @@
       <dialog id="guide" class="guide-feuille" aria-labelledby="guide-titre"></dialog>
       <div class="acc-haut">
         <span id="acc-haut-ceinture" class="acc-haut-ceinture"><svg class="acc-ceinture-icone" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect x="2" y="12" width="28" height="7" rx="3"/><rect x="12" y="10" width="8" height="11" rx="2"/><path d="M13 21 L10 29 M19 21 L22 29" fill="none" stroke-width="3" stroke-linecap="round"/></svg>Blanche</span>
-        <span id="acc-haut-serie" class="acc-haut-serie" role="img"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" focusable="false"><path class="fin-flamme-corps" d="M16 3 C18 10 25 12 25 19 A9 9 0 0 1 7 19 C7 14 11 12 11 8 C13 10 14 11 16 3 Z"/><path class="fin-flamme-coeur" d="M16 15 C17 18 20 19 20 22 A4 4 0 0 1 12 22 C12 19 15 18 16 15 Z"/></svg><span id="acc-haut-nombre"></span></span>
       </div>
       <div id="acc-bandeaux"></div>
       <a id="acc-pret" class="acc-pret" href="#pret">
@@ -30,8 +29,11 @@
         <svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 7 L21 16 L12 25" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
       <div id="acc-mission" class="acc-mission" hidden>
-        <img id="acc-mission-buste" class="acc-buste" src="bustes/buste-concentre.webp" alt="" width="150" height="143">
-        <h2 id="acc-mission-titre" class="acc-mission-titre">Mission du jour</h2>
+        <div class="acc-mission-tete">
+          <img id="acc-mission-buste" class="acc-buste" src="bustes/buste-concentre.webp" alt="" width="150" height="143">
+          <h2 id="acc-mission-titre" class="acc-mission-titre">Mission du jour</h2>
+          <p id="acc-mission-pourquoi" class="acc-mission-pourquoi">À faire pour réussir ton passage.</p>
+        </div>
         <ul id="acc-mission-cases" class="acc-mission-cases" aria-labelledby="acc-mission-titre"></ul>
         <p id="acc-mission-remplie" class="acc-mission-remplie" hidden>Mission du jour remplie.</p>
       </div>
@@ -44,15 +46,6 @@
       <h2 id="acc-ceinture" class="ceinture"></h2>
       <div id="acc-banniere" class="acc-banniere"></div>
       <ul id="acc-unites" class="unites"></ul>
-      <div id="acc-actions" class="actions"></div>
-      <div class="cours">
-        <p id="acc-serie" class="serie"></p>
-        <button type="button" id="acc-cours" class="bouton">J'étais au cours</button>
-        <div id="acc-cours-choix" class="cours-choix" hidden>
-          <button type="button" class="bouton" data-jour="aujourdhui">Aujourd'hui</button>
-          <button type="button" class="bouton" data-jour="hier">Hier</button>
-        </div>
-      </div>
     </section>
     <section id="reviser" class="ecran" hidden>
       <div class="tete-service"><h2 id="reviser-titre">Réviser</h2></div>
@@ -68,6 +61,7 @@
       </ul>
     </section>
     <section id="moi" class="ecran" hidden>
+      <div id="moi-bandeaux"></div>
       <div class="moi-tete">
         <span id="moi-ti" class="moi-ti"></span>
         <div class="moi-tete-texte">
@@ -77,6 +71,23 @@
             <span id="moi-unite" class="moi-unite"></span>
           </div>
         </div>
+      </div>
+      <a id="moi-badges" class="bdg-entree" href="#badges" hidden>
+        <span class="bdg-entree-tete"><span>Mes badges d'Il&nbsp;Jang<small class="bdg-entree-compte"></small></span><svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 7 L21 16 L12 25" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="bdg-entree-images"></span>
+      </a>
+      <p class="moi-etiquette">Mes jours</p>
+      <div class="moi-jours">
+        <p class="moi-jours-tete"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" focusable="false"><path class="fin-flamme-corps" d="M16 3 C18 10 25 12 25 19 A9 9 0 0 1 7 19 C7 14 11 12 11 8 C13 10 14 11 16 3 Z"/><path class="fin-flamme-coeur" d="M16 15 C17 18 20 19 20 22 A4 4 0 0 1 12 22 C12 19 15 18 16 15 Z"/></svg><span id="moi-jours-texte"></span></p>
+        <p class="moi-jours-phrase">Un peu chaque jour, et tu retiens mieux. Une leçon ou un cours au club compte.</p>
+        <ul id="moi-semaine" class="fin-semaine" role="list"></ul>
+        <p id="moi-cours-ligne" class="fin-cours" hidden><span class="fin-cours-pastille"></span>Cours au club</p>
+        <button type="button" id="moi-cours" class="bouton" aria-expanded="false">Ajouter un cours au club</button>
+        <div id="moi-cours-choix" class="cours-choix" hidden>
+          <button type="button" class="bouton" data-jour="aujourdhui">Aujourd'hui</button>
+          <button type="button" class="bouton" data-jour="hier">Hier</button>
+        </div>
+        <p id="moi-cours-dit" class="moi-cours-dit" role="status"></p>
       </div>
       <nav class="liens-service" aria-label="Réglages">
         <p id="moi-etiquette-reglages" class="moi-etiquette">Réglages</p>
@@ -121,6 +132,14 @@
         <div id="lecon-ecoute" class="lecon-ecoute"></div>
         <button type="button" id="lecon-continuer" class="bouton principal" aria-describedby="lecon-retour lecon-retour-detail" hidden>Continuer</button>
       </div>
+    </section>
+    <section id="badges" class="ecran" hidden>
+      <div class="tete-service">
+        <p class="lien-retour"><a href="#moi" aria-label="Retour"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" focusable="false"><path d="M20 7 L11 16 L20 25" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+        <h2>Mes badges d'Il&nbsp;Jang</h2>
+      </div>
+      <p class="bdg-tete"><b id="bdg-gagnes"></b> <span id="bdg-comptes"></span></p>
+      <ul id="bdg-grille" class="bdg-grille"></ul>
     </section>
     <section id="fin" class="ecran" hidden>
       <div id="fin-bandeaux"></div>
@@ -558,7 +577,7 @@
           <div class="stagehead">
             <div>
               <div class="mvtitle" id="mvTitle">Départ</div>
-              <div class="mvsub" id="mvSub">Joumbi, position prête</div>
+              <div class="mvsub" id="mvSub">Jounbi Seugui, position prête</div>
             </div>
           </div>
           <div class="stills" id="stills" hidden>

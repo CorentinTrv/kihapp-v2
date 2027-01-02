@@ -75,7 +75,7 @@ export function semaineDe(etat, aujourdhui) {
 
 const jours = (n) => `${n} ${n === 1 ? "jour" : "jours"}`;
 
-/** Le texte de série de l'accueil. */
+/** Le texte de série (fin de leçon, et Moi quand la série est à 0). */
 export function texteSerie(etat, aujourdhui) {
   const serie = serieCourante(etat, aujourdhui);
   if (serie > 0) {
@@ -84,5 +84,5 @@ export function texteSerie(etat, aujourdhui) {
       : `Série : ${jours(serie)}. Fais une leçon aujourd'hui pour la garder.`;
   }
   if (etat.record > 0) return `Nouvelle série. Ton record : ${jours(etat.record)}.`;
-  return "Ta série commence avec ta première leçon.";
+  return "Commence ta série.";
 }
