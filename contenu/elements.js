@@ -14,6 +14,8 @@
 //   « avant+ » devant quand le mouvement porte deux techniques (le coup de pied
 //   puis le coup de poing). Deux mouvements de même signature sont indiscernables
 //   par le nom : les exercices ne les mettent jamais côte à côte.
+// - position : l'id de la position (ap-seugui, ap-koubi-seugui). Elle ne fait PAS partie du nom ni de la signature :
+//   elle s'affiche à part (positionDuGeste), jamais avant la réponse sauf là où deux noms seraient les mêmes.
 
 import { VOCABULAIRE } from "./vocabulaire.js";
 import { TAEGEUK_IL_JANG } from "./taegeuk_il_jang.js";
@@ -29,6 +31,7 @@ export function elementsDuPoomsae(poomsae) {
     technique: m.technique,
     avant: m.avant ?? null,
     cote: m.cote,
+    position: m.position,
     ...(m.mot ? { mot: m.mot } : {}),
     signature: `${m.avant ? `${m.avant}+` : ""}${m.mot ?? m.technique}|${m.cote}`,
     suivant: tous[i + 1]?.id ?? null,
@@ -82,4 +85,13 @@ export function nomDuGeste(element, vocabulaire = VOCABULAIRE) {
     fftda: `${avant ? `${avant.fftda} puis ` : ""}${technique.fftda}, ${element.cote}`,
     fr: `${avant ? `${avant.fr} puis ${minuscule(technique.fr)}` : technique.fr}, ${bras}`,
   };
+}
+
+/**
+ * La position d'un mouvement, d'après le vocabulaire : { courte: « Ap Seugui », longue: « Ap Seugui, position de marche » }.
+ * La suite de la définition (avant la première virgule) vient du mot, jamais recopiée.
+ */
+export function positionDuGeste(element, vocabulaire = VOCABULAIRE) {
+  const { fftda, fr } = motDe(vocabulaire, element.position);
+  return { courte: fftda, longue: `${fftda}, ${minuscule(fr.split(",")[0])}` };
 }

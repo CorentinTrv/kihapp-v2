@@ -3,6 +3,7 @@
 // « Vue et voix » sous la scène, et écrire la grille et le mode d'emploi. Les images, la carte vivante et ce que fait un
 // toucher restent à ecrans/poomsae.js, qui tient la figure et l'instant.
 
+import { positionDuGeste } from '../contenu/elements.js';
 import { aLEcran, EMPLOI, PRONONCIATION, SCHEMA, SOURCE_KUKKIWON } from '../contenu/il_jang_courts.js';
 
 const PAR_PARTIE = 6;
@@ -11,14 +12,16 @@ const PLACE_DE_LA_FEUILLE = 200;
 // La durée des gardes de app.js : un second appui arrivé avant n'a pas été visé.
 const GARDE_MS = 400;
 
-// « quart de tour » et « pas en avant » ne se coupent pas en bout de ligne.
-const insecables = (tour) => tour.replace(/quart de tour|pas en avant/g, (bout) => bout.replaceAll(' ', '\u00a0'));
+// « quart de tour » et « en avant » ne se coupent pas en bout de ligne.
+const insecables = (tour) => tour.replace(/quart de tour|en avant/g, (bout) => bout.replaceAll(' ', '\u00a0'));
 
-const tuile = (donnee, num, nom, tour) => `<button type="button" class="tuile" ${donnee} aria-current="false"><span class="photo"><span class="num">${num}</span></span><span>${nom}<small>${tour}</small></span></button>`;
+// La position a sa ligne entre le nom et le tour (pas sous « Baro »), dans le style du tour : en gras noir, elle se lirait
+// comme la fin du nom.
+const tuile = (donnee, num, nom, tour, position) => `<button type="button" class="tuile" ${donnee} aria-current="false"><span class="photo"><span class="num">${num}</span></span><span>${nom}${position ? `<small class="position">${position}</small>` : ''}<small>${tour}</small></span></button>`;
 
 /** La grille des mouvements, par parties de six, puis « Baro » ; `nomDe` rend le nom d'un mouvement. */
 export function htmlDeLaGrille(mouvements, nomDe) {
-  const tuiles = mouvements.map((m, i) => tuile(`data-i="${i}"`, m.numeroKukkiwon, nomDe(m), insecables(m.precision)));
+  const tuiles = mouvements.map((m, i) => tuile(`data-i="${i}"`, m.numeroKukkiwon, nomDe(m), insecables(m.precision), positionDuGeste(m).courte));
   tuiles.push(tuile('data-bout="fin"', 'Fin', 'Baro', 'demi-tour, retour à la position de départ'));
   let html = '';
   for (let debut = 0; debut < mouvements.length; debut += PAR_PARTIE) {

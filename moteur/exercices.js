@@ -192,7 +192,8 @@ function genererGesteSimple(element, type, elements, alea) {
  * l'élément, ou prend les 4 derniers du poomsae s'il en est trop près. L'exercice
  * garde l'id de l'ÉLÉMENT (c'est lui qu'on révise). `bonne` est le tableau des
  * index des choix dans l'ordre du poomsae ; `signatures` dit ce que vaut chaque
- * choix, pour que deux gestes indiscernables échangés ne soient pas une faute.
+ * choix (signature et position), pour que deux gestes indiscernables échangés ne
+ * soient pas une faute.
  */
 function genererRemiseEnOrdre(element, elements, alea) {
   const geste = elements.filter((e) => estMouvement(e) && e.poomsae === element.poomsae).sort((a, b) => a.numero - b.numero);
@@ -200,7 +201,9 @@ function genererRemiseEnOrdre(element, elements, alea) {
   if (rang === -1 || geste.length < FENETRE_G3) throw pasAssezDeGestes(element, geste.length, FENETRE_G3);
   const debut = Math.min(rang, geste.length - FENETRE_G3);
   const fenetre = geste.slice(debut, debut + FENETRE_G3);
-  const suite = (liste) => liste.map((e) => e.signature).join("\n");
+  // La position en plus de la signature : 6 et 8 portent le même nom, mais pas la même position, et leur ordre compte.
+  const aLaPlace = (e) => `${e.signature}|${e.position}`;
+  const suite = (liste) => liste.map(aLaPlace).join("\n");
 
   // Le mélange n'est jamais l'ordre juste : on décale d'un rang tant qu'il l'égale.
   let tous = melanger(fenetre, alea);
@@ -208,7 +211,7 @@ function genererRemiseEnOrdre(element, elements, alea) {
     tous = [...tous.slice(1), tous[0]];
   }
   if (suite(tous) === suite(fenetre)) {
-    throw pasAssezDeGestes(element, new Set(fenetre.map((e) => e.signature)).size, 2);
+    throw pasAssezDeGestes(element, new Set(fenetre.map(aLaPlace)).size, 2);
   }
 
   return {
@@ -217,7 +220,7 @@ function genererRemiseEnOrdre(element, elements, alea) {
     question: null,
     choix: tous.map((e) => e.id),
     bonne: fenetre.map((e) => tous.indexOf(e)),
-    signatures: tous.map((e) => e.signature),
+    signatures: tous.map(aLaPlace),
     audio: false,
   };
 }

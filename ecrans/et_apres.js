@@ -1,17 +1,18 @@
 // Kihapp, ecrans/et_apres.js : l'écran #et-apres, « Et après ? ». L'élève tient la pose, on choisit la suite parmi trois,
 // le bandeau corrige, l'élève fait le mouvement, et ainsi jusqu'au 18 ; puis il fait Baro, et la fin dit le score. « Revoir
 // ces passages » : pour chaque raté, il refait les deux mouvements d'avant (« Regarde bien »), puis la question revient.
-// Seuls les badges s'écrivent, à chaque première réponse (`noterMouvement`). La partie, elle, n'est pas gardée : quitter
+// Seuls les badges s'écrivent, à chaque première réponse (`noterMouvement`, un point si elle est juste). La partie, elle, n'est pas gardée : quitter
 // l'écran l'oublie, la rouvrir recommence à 1. Avant la réponse, rien dans la page ne désigne la bonne : ni classe, ni
 // attribut, ni texte.
 //
 // Les textes et les boutons fixes sont dans index.html. La partie est dans moteur/et_apres.js, les mots dans
 // contenu/et_apres.js, l'élève et les images des cartes dans ecrans/gestes.js. Le bandeau est celui de « Dis son nom ».
 
-import { BARO, COTE, dire, geste, nomCoreen, position, POURQUOI, TEXTES } from '../contenu/et_apres.js';
+import { BARO, COTE, dire, geste, nomCoreen, position, positionDe, POURQUOI, TEXTES } from '../contenu/et_apres.js';
 import { creerAlea } from '../moteur/aleatoire.js';
+import { AUCUN_POINT, compterLIssue } from '../moteur/badges.js';
 import { bilan, composerPartie, composerReprise, mouvementsAvant, premieresReponses, questionCourante, repondre, suivante } from '../moteur/et_apres.js';
-import { annoncerLesBadges } from './badges.js';
+import { annoncerLesBadges, noeudsDesPoints } from './badges.js';
 import { corriger, reserverSousLeBandeau } from './dis_son_nom.js';
 import { tropTotPourSuivant } from './examen_blanc.js';
 import { chronoIlJang, eleveDeSuite, imageDeCarte, mouvementReduit, poserLImage } from './gestes.js';
@@ -20,6 +21,7 @@ import { creer, graineNeuve, noterMouvement } from './session.js';
 let racineBranchee = null;
 let partie = null, eleve = null;
 let origine = null; // la partie des 18 : son score et ses ratés, que « Revoir ces passages » ne touche pas
+let points = AUCUN_POINT; // les points de badge gagnés pendant la partie des 18
 let depuis = null; // l'heure (performance.now) où s'est affiché ce qu'un double appui ne doit pas atteindre
 let minuterie = null; // la tenue d'une pose dans « Regarde bien », quand rien ne bouge
 const TENUE_REPRISE_MS = 1500;
@@ -191,7 +193,7 @@ function detail(n, juste) {
   const { nom: fftda, hangeul } = nomCoreen(n);
   const coreen = creer('span', '', hangeul);
   coreen.lang = 'ko';
-  nom.append(creer('strong', '', geste(n)), `, ${insecable(fftda)} `, coreen);
+  nom.append(creer('strong', '', geste(n)), `, ${insecable(fftda)} `, coreen, creer('span', 'eta-position', positionDe(n)));
   suite.append(creer('span', 'eta-numero', String(n)), creer('b', '', insecable(COTE[n])), nom);
   if (juste || !POURQUOI[n]) return [suite];
   const [phrase, quoi] = POURQUOI[n];
@@ -207,7 +209,7 @@ function repondreALaCarte(racine, choisi, evenement) {
   partie = repondre(partie, choisi);
   // Écrit à chaque réponse, pas à la fin : quitter effacerait les fautes du jour, et l'iPhone peut tuer l'app.
   const premiere = premieresReponses(partie).at(-1); // une reprise n'en a pas
-  if (premiere) noterMouvement(premiere.id, premiere.juste);
+  if (premiere) points = compterLIssue(points, noterMouvement(premiere.id, premiere.juste));
   // Avant le bandeau : les deux cartes prennent la place du titre, et la réserve se calcule sur elles.
   racine.className = 'ecran vu';
   racine.querySelector('#eta-titre').hidden = true;
@@ -291,6 +293,7 @@ function montrerFin(racine) {
   score.tabIndex = -1;
   haut.append(buste, score, creer('p', '', TEXTES.premier));
   if (!rates.length) haut.append(creer('p', 'eta-bravo', TEXTES.sansFaute));
+  haut.append(...noeudsDesPoints(points)); // ceux de la première passe : « Revoir ces passages » n'en donne pas
   const pied = creer('div', 'fin-pied');
   const recommencer = boutonDeFin(rates.length ? 'bouton' : 'bouton principal', TEXTES.recommencer, () => commencer(racine));
   const retour = creer('a', 'bouton', TEXTES.retour);
@@ -317,6 +320,7 @@ function montrerFin(racine) {
 function commencer(racine) {
   partie = composerPartie(creerAlea(graineNeuve()));
   origine = null;
+  points = AUCUN_POINT;
   montrerQuestion(racine);
 }
 

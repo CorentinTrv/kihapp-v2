@@ -7,7 +7,7 @@
 // window.__kihappGraine (un entier) remplace la graine tirée au hasard.
 
 import { creerAlea } from '../moteur/aleatoire.js';
-import { joursGagnes, noterLeJour } from '../moteur/badges.js';
+import { AUCUN_POINT, compterLIssue, noterUnPoint, pointsGagnes } from '../moteur/badges.js';
 import { jourLocal } from '../moteur/dates.js';
 import { cacher, compteurNeuf, montrer, tempsAuPremierPlan } from '../moteur/duree.js';
 import { inscrireLePassage, preparer } from '../moteur/etapes.js';
@@ -26,10 +26,15 @@ const AUDIO_DISPONIBLE = false;
 
 const MESSAGE_NON_ENREGISTRABLE = 'Ta progression ne peut pas être enregistrée sur ce téléphone.';
 
+/** L'heure qu'il est, celle du banc s'il en pose une. */
+export function maintenant() {
+  const simule = window.__kihappMaintenant;
+  return simule ? new Date(simule) : new Date();
+}
+
 /** Le jour local d'aujourd'hui, 'AAAA-MM-JJ'. Relu à chaque appel : l'app peut rester ouverte la nuit. */
 export function aujourdhui() {
-  const simule = window.__kihappMaintenant;
-  return jourLocal(simule ? new Date(simule) : new Date());
+  return jourLocal(maintenant());
 }
 
 // Un localStorage inaccessible (accès refusé par le navigateur) donne un magasin en mémoire :
@@ -55,8 +60,8 @@ const lu = lire(magasin, aujourdhui());
 // Une progression abîmée : « elements: null » empêchait l'app de s'ouvrir, « jours: null » arrêtait une leçon.
 let etat = lu.etat.elements === null || lu.etat.jours === null ? { ...lu.etat, elements: lu.etat.elements ?? {}, jours: lu.etat.jours ?? {} } : lu.etat;
 let enregistrable = true;
-let courante = null; // { lecon, avant, debut, pauses } : la leçon en cours, l'état d'avant la première réponse, l'heure de départ (Date.now()), les pauses de l'app cachée (moteur/duree.js)
-let derniere = null; // { lecon, avant, duree, jour } : la leçon qui vient de finir, pour l'écran de fin : son temps au premier plan (ms) et le jour qu'elle a fait compter ; le temps ne va jamais dans le stockage
+let courante = null; // { lecon, avant, debut, pauses, points } : la leçon en cours, l'état d'avant la première réponse, l'heure de départ (Date.now()), les pauses de l'app cachée (moteur/duree.js), les points de badge gagnés
+let derniere = null; // { lecon, avant, duree, jour, points } : la leçon qui vient de finir, pour l'écran de fin : son temps au premier plan (ms) et le jour qu'elle a fait compter ; le temps ne va jamais dans le stockage
 
 // Une seule écoute pour toute la vie de la page (pas une par leçon), posée au premier départ de leçon : l'app cachée
 // (écran verrouillé, autre app) n'est pas du temps passé sur la leçon. Sans leçon en cours, elle ne fait rien.
@@ -130,10 +135,10 @@ export const fautRecharger = (connu, range, tenue) => aChange(connu, range) && !
 /** Vrai si un autre onglet a écrit : il ne faut alors rien écrire ni redessiner avant que l'onglet se remette à jour. */
 export const unAutreOngletAEcrit = () => aChange(temoin, texteRange());
 
-// Ce qu'une progression a amassé. Continuée ailleurs, elle n'en a jamais moins : un mot, un jour, un examen, un jour de
+// Ce qu'une progression a amassé. Continuée ailleurs, elle n'en a jamais moins : un mot, un jour, un examen, un point de
 // badge ne s'enlèvent pas.
 const amas = ({ elements = {}, jours = {}, examens = [], badges }) =>
-  [Object.keys(elements).length, Object.keys(jours).length, examens.length, joursGagnes({ badges })];
+  [Object.keys(elements).length, Object.keys(jours).length, examens.length, pointsGagnes({ badges })];
 
 // Vrai si ce qui est rangé est plus pauvre que ce qu'on tient : ce n'est pas sa suite. Illisible compte pour pauvre.
 function plusPauvre(range, tenue) {
@@ -390,7 +395,7 @@ export function demarrerLecon(mode, unite = null, ids = null) {
     audioDisponible: AUDIO_DISPONIBLE,
   });
   ecouterLaVisibilite();
-  courante = { lecon, avant: etat, debut: Date.now(), pauses: compteurNeuf() };
+  courante = { lecon, avant: etat, debut: Date.now(), pauses: compteurNeuf(), points: AUCUN_POINT };
 }
 
 /** La leçon en cours, ou null. */
@@ -406,8 +411,8 @@ export const estNouveauDansLaLecon = (id) => courante !== null && !Object.hasOwn
  * Note la réponse à l'exercice `index` de la leçon en cours et l'écrit aussitôt. La leçon repart de l'état courant : ce qui
  * a été écrit pendant qu'elle était laissée ouverte (examen blanc, record de Défi, réglage, jour) reste. Le mot porte le
  * jour de sa réponse, jamais plus tôt que celui du départ (une leçon reprise le lendemain ne le redemande pas aussitôt) ; le
- * jour compté pour la série, lui, reste celui du départ. La première réponse de la leçon sur un mouvement note aussi son
- * badge, au jour du mot. À la dernière réponse (aucun exercice sans réponse, rattrapages compris), le jour du départ est
+ * jour compté pour la série, lui, reste celui du départ. La première réponse de la leçon sur un mouvement, si elle est
+ * juste, donne son point de badge, au jour du mot. À la dernière réponse (aucun exercice sans réponse, rattrapages compris), le jour du départ est
  * marqué dans la même écriture : l'app fermée sur la correction ne perd pas le jour. « Continuer » le marque à nouveau,
  * sans rien changer.
  */
@@ -419,15 +424,23 @@ export function repondreALaLecon(index, choix) {
   const exercice = lecon.exercices[index];
   const premiere = !lecon.decides[exercice?.id]; // un index faux : noterReponse le refuse avec son message
   const { juste } = noterReponse(lecon, index, choix, jour);
-  if (premiere) lecon.etat = noterLeJour(lecon.etat, exercice.id, juste, jour);
+  let issue = null;
+  if (premiere) ({ etat: lecon.etat, issue } = noterUnPoint(lecon.etat, exercice.id, juste, jour));
   const fini = lecon.exercices.every((e) => e.repondu);
-  enregistrer(fini ? marquerJour(lecon.etat, lecon.aujourdhui, 'l') : lecon.etat);
+  // Le point n'est annoncé à la fin que s'il a été écrit.
+  if (enregistrer(fini ? marquerJour(lecon.etat, lecon.aujourdhui, 'l') : lecon.etat)) {
+    courante.points = compterLIssue(courante.points, issue);
+  }
 }
 
-/** « Et après ? » : la première réponse sur ce mouvement, écrite tout de suite. Le jour déjà pris, rien n'est écrit. */
+/**
+ * « Et après ? » : la première réponse sur ce mouvement, son point écrit tout de suite. Rend 'point', 'plein' ou null
+ * (faute, ou rien ne s'enregistre sur ce téléphone).
+ */
 export function noterMouvement(id, juste) {
-  const note = noterLeJour(etat, id, juste, aujourdhui());
+  const { etat: note, issue } = noterUnPoint(etat, id, juste, aujourdhui());
   if (note !== etat) enregistrer(note);
+  return lu.lectureSeule || !enregistrable ? null : issue;
 }
 
 /** Laisse la leçon : ce qui a été répondu est déjà enregistré. */
@@ -443,12 +456,12 @@ export function quitterLecon() {
  * repondreALaLecon) : relire `lecon.etat` ici effacerait ce qui a été écrit pendant que la leçon était laissée ouverte.
  */
 export function terminerLecon() {
-  const { lecon, avant, debut, pauses } = courante;
+  const { lecon, avant, debut, pauses, points } = courante;
   const jour = lecon.aujourdhui;
-  derniere = { lecon, avant, duree: tempsAuPremierPlan(debut, Date.now(), pauses), jour };
+  derniere = { lecon, avant, duree: tempsAuPremierPlan(debut, Date.now(), pauses), jour, points };
   courante = null;
   enregistrer(marquerJour(etat, jour, 'l'));
 }
 
-/** La leçon qui vient de finir : { lecon, avant, duree, jour }, ou null. */
+/** La leçon qui vient de finir : { lecon, avant, duree, jour, points }, ou null. */
 export const leconTerminee = () => derniere;

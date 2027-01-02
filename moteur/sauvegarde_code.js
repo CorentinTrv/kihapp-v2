@@ -198,7 +198,7 @@ export function manque(ici, autre) {
 
 /**
  * « 1 jour, 8 mots, 1 examen et 2 Défis », les mouvements en dernier : seulement ce qui n'est pas nul, ou "". Chiffre et mot
- * ne se coupent pas. `badges` se dit « mouvements » : un badge n'existe qu'à partir de 50 jours, l'élève n'en a peut-être
+ * ne se coupent pas. `badges` se dit « mouvements » : un badge n'existe qu'au bronze, l'élève n'en a peut-être
  * vu aucun.
  */
 export function nommerLeManque({ jours, mots, examens, defis, badges }) {

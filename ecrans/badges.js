@@ -3,43 +3,46 @@
 // noms viennent de ecrans/gestes.js. Le détail et la fenêtre sont le <dialog id="etape-feuille"> des étapes.
 
 import {
-  compteDeJours, degrade, imageDe, MASQUE, motDeTuile, NOMS_DES_PALIERS, paliersComptes, resteAvant, texteDesGagnes,
+  CARTE_DU_JOUR, compteDePoints, degrade, imageDe, MASQUE, motDeTuile, NOMS_DES_PALIERS, paliersComptes, resteAvant, texteDesGagnes,
+  texteDesPoints,
 } from '../contenu/badges.js';
 import { ELEMENTS } from '../contenu/elements.js';
-import { annoncer, enAttente, joursGagnes, lireBadge, PALIERS, palierDe } from '../moteur/badges.js';
+import { annoncer, enAttente, lireBadge, PALIERS, palierDe, POINTS_PAR_JOUR, pointsDuJour, pointsGagnes } from '../moteur/badges.js';
 import { avalerLeDoubleAppui, bouton, CROIX, defile, estOuverte, fermerLeDialogue, focaliserALArrivee, ouvrirLeDialogue, titre } from './etapes.js';
-import { nomColore, nomDuMouvement } from './gestes.js';
-import { creer, enregistrer, etatCourant } from './session.js';
+import { nomColore, nomDuMouvement, positionDuMouvement } from './gestes.js';
+import { aujourdhui, creer, enregistrer, etatCourant } from './session.js';
 
 const MOUVEMENTS = ELEMENTS.filter((e) => e.categorie === 'mouvement');
 const IDS = MOUVEMENTS.map((e) => e.id);
 const elementDe = (id) => MOUVEMENTS.find((e) => e.id === id);
-const joursDe = (id) => lireBadge(etatCourant(), id).n;
+const pointsDe = (id) => lireBadge(etatCourant(), id).n;
+const pointsDuJourDe = (id) => pointsDuJour(etatCourant(), id, aujourdhui());
 const AU_PLUS_DANS_LA_FENETRE = 3;
 
 // ---------------------------------------------------------------- les textes (purs)
 
-/** Ce que le détail dit du mouvement après n jours. `pied` : il a un coup de pied, la peinture ne montre que lui. */
+/** Ce que le détail dit du mouvement après n points. `pied` : il a un coup de pied, la peinture ne montre que lui. */
 export function detailDe(id, n) {
   const { numero, avant } = elementDe(id);
   const palier = NOMS_DES_PALIERS[palierDe(n)];
   return {
     rang: `Mouvement\u00a0${numero}`,
     titre: nomDuMouvement(id).fftda,
-    compte: palier ? `${palier}, ${compteDeJours(n)}` : compteDeJours(n),
+    position: positionDuMouvement(id).longue,
+    compte: palier ? `${palier}, ${compteDePoints(n)}` : compteDePoints(n),
     reste: resteAvant(n),
     pied: Boolean(avant),
   };
 }
 
-/** Le nom lu d'une peinture de la grille : le numéro toujours, deux mouvements pouvant porter le même nom. */
-export function nomDeTuile(id, n) {
+/** Le nom lu d'une peinture de la grille : le numéro toujours, deux mouvements pouvant porter le même nom. `p` : les points du jour. */
+export function nomDeTuile(id, n, p) {
   const { rang, titre: nom, compte } = detailDe(id, n);
-  return `${rang}, ${nom}, ${compte}`;
+  return `${rang}, ${nom}, ${positionDuMouvement(id).courte}, ${compte}, aujourd'hui ${p} sur ${POINTS_PAR_JOUR}`;
 }
 
 /** La carte de Moi : pas pour un débutant, qui n'y verrait que des zéros. */
-export const carteDeMoiVisible = (etat, dicteeOuverte) => dicteeOuverte || joursGagnes(etat) > 0;
+export const carteDeMoiVisible = (etat, dicteeOuverte) => dicteeOuverte || pointsGagnes(etat) > 0;
 
 export const titreDeLaFenetre = (combien) => `Tu as gagné ${combien > 1 ? `${combien}\u00a0badges` : 'un badge'}`;
 
@@ -50,7 +53,7 @@ export function autresBadges(combien) {
 
 // ---------------------------------------------------------------- une peinture
 
-/** La peinture d'un mouvement après n jours. Une image absente ou illisible : le numéro en grand, à sa place. */
+/** La peinture d'un mouvement après n points. Une image absente ou illisible : le numéro en grand, à sa place. */
 function peinture(id, n) {
   const etat = imageDe(n);
   const cadre = creer('span', 'bdg-peinture');
@@ -80,37 +83,83 @@ function peinture(id, n) {
 export function dessinerLaCarteDeMoi(carte) {
   carte.hidden = !carteDeMoiVisible(etatCourant(), estOuverte('dictee'));
   if (carte.hidden) return;
-  const jours = IDS.map(joursDe);
-  carte.querySelector('.bdg-entree-compte').textContent = texteDesGagnes(jours, IDS.length);
-  carte.querySelector('.bdg-entree-images').replaceChildren(...IDS.slice(0, 4).map((id, i) => peinture(id, jours[i])));
+  const points = IDS.map(pointsDe);
+  carte.querySelector('.bdg-entree-compte').textContent = texteDesGagnes(points, IDS.length);
+  carte.querySelector('.bdg-entree-images').replaceChildren(...IDS.slice(0, 4).map((id, i) => peinture(id, points[i])));
+}
+
+/** Les points du jour en ronds : autant de pleins. Le texte les dit à côté, ils sont muets. */
+function ronds(p) {
+  const r = creer('span', 'bdg-ronds');
+  r.setAttribute('aria-hidden', 'true');
+  r.append(...Array.from({ length: POINTS_PAR_JOUR }, (_, i) => creer('i', i < p ? 'plein' : '')));
+  return r;
 }
 
 export function afficherBadges(racine) {
-  const jours = IDS.map(joursDe);
-  racine.querySelector('#bdg-gagnes').textContent = texteDesGagnes(jours, IDS.length);
-  racine.querySelector('#bdg-comptes').textContent = paliersComptes(jours);
+  const points = IDS.map(pointsDe);
+  racine.querySelector('#bdg-gagnes').textContent = texteDesGagnes(points, IDS.length);
+  racine.querySelector('#bdg-comptes').textContent = paliersComptes(points);
   racine.querySelector('#bdg-grille').replaceChildren(...IDS.map((id, i) => {
-    const tuile = bouton(palierDe(jours[i]) ? 'bdg-tuile' : 'bdg-tuile attend', '', () => ouvrirLeDetail(id, tuile));
-    tuile.setAttribute('aria-label', nomDeTuile(id, jours[i]));
-    tuile.append(peinture(id, jours[i]), creer('span', 'bdg-mot', motDeTuile(jours[i])));
+    const tuile = bouton(palierDe(points[i]) ? 'bdg-tuile' : 'bdg-tuile attend', '', () => ouvrirLeDetail(id, tuile));
+    const p = pointsDuJourDe(id);
+    tuile.setAttribute('aria-label', nomDeTuile(id, points[i], p));
+    tuile.append(peinture(id, points[i]), creer('span', 'bdg-mot', motDeTuile(points[i])), ronds(p));
     const ligne = creer('li', '');
     ligne.append(tuile);
     return ligne;
   }));
 }
 
+/** Le lendemain, l'app restée ouverte : le détail ouvert (ses ronds sont ceux d'hier) se ferme, la grille se redessine. */
+export function redessinerLeJour(racine) {
+  fermerLeDialogue(); // sans effet s'il est déjà fermé
+  afficherBadges(racine);
+}
+
 // ---------------------------------------------------------------- le détail
+
+const COCHE = 'M5 12.5l4.5 4.5L19 7.5';
+const NON = 'M6 6l12 12M18 6L6 18';
+
+// Une ligne « compte » ou « ne compte pas » : le dessin, et le mot caché que lit un lecteur d'écran.
+function ligneDeRegle(classe, trait, [lu, texte]) {
+  const ligne = creer('li', classe);
+  ligne.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${trait}" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const mots = creer('span', '');
+  mots.append(creer('span', 'bdg-lu', `${lu} `), texte);
+  ligne.append(mots);
+  return ligne;
+}
+
+/** La carte « Aujourd'hui » : les ronds, puis la règle tant qu'il reste un point à prendre, sinon « c'est plein ». */
+function carteDuJour(id) {
+  const p = pointsDuJourDe(id);
+  const carte = creer('div', 'bdg-jour');
+  const compte = creer('p', 'bdg-jour-compte', CARTE_DU_JOUR.titre);
+  compte.append(ronds(p), `${p} sur ${POINTS_PAR_JOUR}`);
+  if (p === POINTS_PAR_JOUR) {
+    const plein = creer('p', 'bdg-regle-texte');
+    plein.append(...CARTE_DU_JOUR.plein.map((phrase) => creer('span', '', phrase)));
+    carte.append(compte, plein);
+    return carte;
+  }
+  const regles = creer('ul', 'bdg-regles');
+  regles.append(ligneDeRegle('oui', COCHE, CARTE_DU_JOUR.compte), ligneDeRegle('non', NON, CARTE_DU_JOUR.neComptePas));
+  carte.append(compte, creer('p', 'bdg-regle-texte', CARTE_DU_JOUR.regle), regles);
+  return carte;
+}
 
 /** La barre jusqu'à l'or, avec un trait à chaque palier d'avant, et sa légende dessous. */
 function barre(n) {
   const or = PALIERS.at(-1);
-  const place = (element, jours) => {
-    element.style.left = `${(100 * jours) / or}%`;
+  const place = (element, points) => {
+    element.style.left = `${(100 * points) / or}%`;
     return element;
   };
   const regle = creer('div', 'bdg-regle');
   regle.setAttribute('role', 'img');
-  regle.setAttribute('aria-label', `${compteDeJours(n)} sur ${or}`);
+  regle.setAttribute('aria-label', `${compteDePoints(n)} sur ${or}`);
   const rempli = creer('i', '');
   rempli.style.width = `${Math.min(100, (100 * n) / or)}%`;
   regle.append(rempli, ...PALIERS.slice(0, -1).map((p) => place(creer('u', ''), p)));
@@ -124,7 +173,7 @@ function barre(n) {
 }
 
 function ouvrirLeDetail(id, declencheur) {
-  const n = joursDe(id);
+  const n = pointsDe(id);
   const detail = detailDe(id, n);
   const croix = bouton('guide-croix etape-croix', '', () => {
     avalerLeDoubleAppui(); // sinon le second appui rouvre la peinture qui est dessous
@@ -134,12 +183,17 @@ function ouvrirLeDetail(id, declencheur) {
   croix.innerHTML = CROIX;
   const nom = titre('');
   nom.append(...nomColore(detail.titre));
-  const texte = [
-    creer('p', 'etape-rang', detail.rang), nom, peinture(id, n),
-    creer('p', 'bdg-compte', detail.compte), creer('p', 'bdg-reste', detail.reste), ...barre(n),
-  ];
-  if (detail.pied) texte.push(creer('p', 'bdg-aide', 'Ici, le coup de pied. Le coup de poing suit.'));
-  texte.push(creer('p', 'bdg-aide', 'Un jour compte quand ta première réponse sur ce mouvement est juste.'));
+  const compte = creer('p', 'bdg-compte', detail.compte);
+  compte.append(' ', creer('small', '', 'en tout'));
+  const total = creer('div', 'bdg-total');
+  total.append(compte, creer('p', 'bdg-reste', detail.reste));
+  const tableau = creer('div', 'bdg-tableau');
+  tableau.append(peinture(id, n));
+  if (detail.pied) tableau.append(creer('p', 'bdg-aide', 'Ici, le coup de pied. Le coup de poing suit, dans cette position.'));
+  tableau.append(total);
+  const jauge = creer('div', 'bdg-jauge');
+  jauge.append(...barre(n));
+  const texte = [creer('p', 'etape-rang', detail.rang), nom, creer('p', 'bdg-position', detail.position), tableau, jauge, carteDuJour(id)];
   const noeuds = [croix, defile(...texte)];
   // « Et après ? » est la porte qui fait avancer le compte ; elle s'ouvre avec la dictée, comme sa tuile de Poomsae.
   if (estOuverte('dictee')) {
@@ -152,6 +206,16 @@ function ouvrirLeDetail(id, declencheur) {
     noeuds.push(boutons);
   }
   ouvrirLeDialogue(noeuds, { classe: 'bdg-detail', retour: declencheur });
+}
+
+// ---------------------------------------------------------------- les points gagnés
+
+/** La pastille des points, à la fin de « Et après ? » et d'une leçon. Rien à dire : aucun nœud. */
+export function noeudsDesPoints(points) {
+  const texte = texteDesPoints(points);
+  if (!texte) return [];
+  const pastille = creer('p', 'points-badges', texte.pastille);
+  return texte.dessous ? [pastille, creer('p', 'points-pleins', texte.dessous)] : [pastille];
 }
 
 // ---------------------------------------------------------------- la fenêtre
@@ -167,7 +231,7 @@ export function annoncerLesBadges(suite) {
   enregistrer(annoncer(etatCourant(), ids));
   const peintures = creer('ul', ids.length > 1 ? 'bdg-fete' : 'bdg-fete un');
   peintures.append(...ids.slice(0, AU_PLUS_DANS_LA_FENETRE).map((id) => {
-    const n = joursDe(id);
+    const n = pointsDe(id);
     const ligne = creer('li', '');
     ligne.append(peinture(id, n), creer('b', '', detailDe(id, n).rang), creer('span', '', motDeTuile(n)));
     return ligne;
@@ -178,7 +242,7 @@ export function annoncerLesBadges(suite) {
   if (ids.length === 1) {
     const nom = creer('p', 'bdg-nom');
     nom.append(...nomColore(nomDuMouvement(ids[0]).fftda));
-    texte.push(nom);
+    texte.push(nom, creer('p', 'bdg-position', positionDuMouvement(ids[0]).longue));
   }
   const boutons = creer('div', 'etape-boutons');
   boutons.append(

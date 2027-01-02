@@ -26,12 +26,13 @@
 // V2 : #badges (les peintures, sous l'onglet Moi) ; #lexique et #images aussi ; sur #images, également entre les carrés et une famille.
 // V2 : #fin et #defi-fin aussi, et l'accueil et la barre d'onglets quand on arrive de la fin d'une leçon.
 // v24 : un écran neuf s'ouvre en haut de page, sauf la leçon, qui garde sa place.
-// v24 : au retour dans l'app un autre jour, l'écran qui parle du jour ou de la série se redessine.
+// v24 : au retour dans l'app un autre jour, l'écran qui parle du jour ou de la série se redessine. #badges aussi, et à minuit
+// s'il est resté à l'écran (ses ronds sont ceux du jour).
 // Étapes (ecrans/etapes.js) : tant que « Tu débutes ? » n'a pas de réponse, tout écran sauf #reglages montre #premiere ; un
 // écran encore fermé ramène à #accueil ; arriver sur un écran d'étape l'inscrit ; la barre ne montre que les onglets ouverts.
 
 import { afficherAccueil } from "./ecrans/accueil.js";
-import { afficherBadges } from "./ecrans/badges.js";
+import { afficherBadges, redessinerLeJour } from "./ecrans/badges.js";
 import { afficherFinDefi } from "./ecrans/defi_fin.js";
 import { afficherDefi, arreterDefi, defiCourant, defiTermine } from "./ecrans/defi_jeu.js";
 import { afficherDefis } from "./ecrans/defis.js";
@@ -52,7 +53,7 @@ import { afficherPret } from "./ecrans/pret.js";
 import { afficherReglages } from "./ecrans/reglages.js";
 import { afficherReviser } from "./ecrans/reviser.js";
 import { afficherSeance, arreterSeance } from "./ecrans/seance.js";
-import { aujourdhui, contexteDesEtapes, etatCourant, leconCourante, leconTerminee, unAutreOngletAEcrit } from "./ecrans/session.js";
+import { aujourdhui, contexteDesEtapes, etatCourant, leconCourante, leconTerminee, maintenant, unAutreOngletAEcrit } from "./ecrans/session.js";
 import { afficherSources } from "./ecrans/sources.js";
 
 const ECRAN_PAR_DEFAUT = "accueil";
@@ -103,6 +104,7 @@ for (const type of ["touchstart", "mousedown", "click"]) {
 }
 
 let jourDuDessin; // le jour du dernier changement d'écran ou redessin
+let minuit; // la minuterie de #badges
 let lienAttendu = null; // un lien de défi reçu avant la réponse à « Tu débutes ? »
 
 function afficherEcran() {
@@ -183,6 +185,7 @@ function afficherEcran() {
   else arreterDictee();
   if (cible === "seance") afficherSeance(racine);
   else arreterSeance();
+  attendreMinuit();
 }
 
 addEventListener("hashchange", afficherEcran);
@@ -192,7 +195,7 @@ afficherEcran();
 // Au retour au premier plan, on ne redessine que l'écran : ni la hauteur de page ni la garde du double appui ne bougent.
 // Jamais une leçon, un défi, un examen, la dictée, Poomsae ni la fin. Et rien si un autre onglet a écrit : session.js
 // recharge, et l'accueil dessiné d'abord écrirait sa mission par-dessus.
-const ECRANS_DU_JOUR = { accueil: afficherAccueil, moi: afficherMoi, defis: afficherDefis, pret: afficherPret };
+const ECRANS_DU_JOUR = { accueil: afficherAccueil, moi: afficherMoi, defis: afficherDefis, pret: afficherPret, badges: redessinerLeJour };
 
 function redessinerSiLeJourAChange() {
   const ecran = document.body.dataset.ecran;
@@ -204,6 +207,17 @@ function redessinerSiLeJourAChange() {
 }
 document.addEventListener("visibilitychange", redessinerSiLeJourAChange);
 addEventListener("pageshow", redessinerSiLeJourAChange);
+
+// Sur #badges resté allumé, rien d'autre ne dirait que le jour a changé : une minuterie jusqu'à minuit passé d'une seconde.
+function attendreMinuit() {
+  clearTimeout(minuit);
+  if (document.body.dataset.ecran !== "badges") return;
+  const m = maintenant();
+  minuit = setTimeout(() => {
+    redessinerSiLeJourAChange();
+    attendreMinuit();
+  }, new Date(m.getFullYear(), m.getMonth(), m.getDate() + 1, 0, 0, 1) - m);
+}
 
 // ---- Hors connexion et mise à jour (lot K10) ----------------------------------------
 // Le service worker (sw.js) garde l'app en cache. Quand une nouvelle version est

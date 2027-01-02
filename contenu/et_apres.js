@@ -3,7 +3,7 @@
 // choix, le geste, son nom, le sens d'une image) se calcule depuis la chronologie et le vocabulaire. Module pur.
 
 import { TAEGEUK_IL_JANG as T } from './taegeuk_il_jang.js';
-import { nomCoreenDe } from './elements.js';
+import { nomCoreenDe, positionDuGeste } from './elements.js';
 import { posesDuMouvement } from './images.js';
 
 // Par mouvement à trouver, les mouvements d'Il Jang proposés à tort. La PREMIÈRE est le piège, toujours montré ; l'autre est
@@ -42,6 +42,9 @@ export function nomCoreen(n) {
   return { nom: fftda, hangeul };
 }
 
+/** La position du mouvement n, courte : « Ap Seugui ». À part de son nom, jamais sur les cartes (elle aiderait à deviner). */
+export const positionDe = (n) => positionDuGeste(mouvement(n)).courte;
+
 /** Le sens de la carte « le geste `g` à la place du mouvement `n` » : un blocage garde le sien, un coup de poing celui du moment. */
 export const capDuChoix = (g, n) => (HAUTEUR[mouvement(g).technique] ? capDe(g) : capDe(n - 1));
 export const imageDuChoix = (g, n) => `images/suites/${g}_${capDuChoix(g, n)}.webp`;
@@ -57,7 +60,7 @@ const SENS = { 0: "vers l'avant de la salle", 90: 'vers la droite', '-90': 'vers
 /** Lu par le lecteur d'écran sur l'élève en grand : là où il est (0 : Jounbi Seugui), jamais la suite. */
 export function position(n) {
   if (!n) return `Jounbi Seugui, tourné ${SENS[capDe(n)]}`;
-  return `Mouvement ${n}, ${nomCoreen(n).nom}, tourné ${SENS[capDe(n)]}`;
+  return `Mouvement ${n}, ${nomCoreen(n).nom}, ${positionDe(n)}, tourné ${SENS[capDe(n)]}`;
 }
 
 // Après la réponse, le côté exact : une phrase par mouvement.

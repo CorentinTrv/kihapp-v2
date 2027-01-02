@@ -17,10 +17,10 @@ import { suivreMission } from '../moteur/mission.js';
 import { joursAvantPassage } from '../moteur/pret_examen.js';
 import { ajouterJours } from '../moteur/dates.js';
 import { semaineDe, serieCourante, texteSerie } from '../moteur/serie.js';
-import { annoncerLesBadges } from './badges.js';
+import { annoncerLesBadges, noeudsDesPoints } from './badges.js';
 import { annoncerLesEtapes } from './etapes.js';
 import { garderLArrivee } from './examen_blanc.js';
-import { nomDuMouvement } from './gestes.js';
+import { nomDuMouvement, positionDuMouvement } from './gestes.js';
 import { afficherBandeaux, aujourdhui, creer, etatCourant, leconTerminee } from './session.js';
 import { nomDeLaBoite } from './lexique.js';
 import { svgTi } from './ti.js';
@@ -36,11 +36,12 @@ const NOMS_DES_JOURS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'same
 const LIBELLES_DES_MARQUES = { l: 'leçon', c: 'cours au club', lc: 'leçon et cours au club' };
 const SOUS_TITRES = { revision: 'Révision', 'points-faibles': 'Mes points faibles', ciblee: 'À voix haute' };
 
-// Le nom d'un élément monté de boîte : un mot par sa graphie FFTDA, un geste par son nom de geste suivi du numéro
-// du mouvement (trois mouvements s'appellent « Ale Maki, gauche » : le numéro les distingue).
+// Le nom d'un élément monté de boîte : un mot par sa graphie FFTDA, un geste par son nom de geste, sa position, puis le
+// numéro du mouvement (deux mouvements peuvent porter le même nom et la même position : le numéro les distingue).
 const nomDe = (id) => {
   const element = ELEMENTS.find((e) => e.id === id);
-  return element.categorie === 'mouvement' ? `${nomDuMouvement(id).fftda} (mouvement ${element.numero})` : element.fftda;
+  if (element.categorie !== 'mouvement') return element.fftda;
+  return `${nomDuMouvement(id).fftda}, ${positionDuMouvement(id).courte} (mouvement ${element.numero})`;
 };
 
 /**
@@ -208,6 +209,8 @@ export function afficherFin(racine) {
   racine.querySelector('#fin-precision-valeur').textContent = `${precision(resume)}${ESPACE_INSECABLE}%`;
   racine.querySelector('#fin-temps-valeur').textContent = formaterDuree(terminee.duree);
   racine.querySelector('#fin-score').textContent = texteScore(resume);
+  racine.querySelectorAll('.points-badges, .points-pleins').forEach((n) => n.remove()); // ceux de la leçon d'avant
+  racine.querySelector('#fin-score').after(...noeudsDesPoints(terminee.points));
   racine.querySelector('#fin-montes-titre').hidden = montes.length === 0;
   racine.querySelector('#fin-montes').replaceChildren(
     ...montes.map((m) => creer('li', '', `${m.nom} : ${nomDeLaBoite(m.boite)} (boîte ${m.boite})`)),

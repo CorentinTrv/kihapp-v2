@@ -28,7 +28,7 @@
 
 import { construireSegments, frameAt, Q_FRAPPE } from '../animation/chronologie.js';
 import { renderScene } from '../animation/rendu.js';
-import { ELEMENTS, nomDuGeste } from '../contenu/elements.js';
+import { ELEMENTS, nomDuGeste, positionDuGeste } from '../contenu/elements.js';
 import { capDuChoix, imagesDuChoix, imagesDuNumero } from '../contenu/et_apres.js';
 import { disposerLesPoses, imageDeLecon, imagesDeLecon, posesDuMouvement } from '../contenu/images.js';
 import { TAEGEUK_IL_JANG } from '../contenu/taegeuk_il_jang.js';
@@ -71,6 +71,15 @@ const mouvementDe = (id, c = chronoIlJang) => {
 
 /** { fftda, fr } du geste d'id `id`. */
 export const nomDuMouvement = (id) => nomDuGeste(elementDe(id));
+
+/** { courte, longue } : la position du geste d'id `id`. Elle ne fait pas partie de son nom. */
+export const positionDuMouvement = (id) => positionDuGeste(elementDe(id));
+
+/** Parmi ces gestes, les ids de ceux qu'un autre porte le même nom : seule la position les sépare à l'écrit (G3). */
+export function nomsEnDouble(ids) {
+  const noms = ids.map((id) => nomDuMouvement(id).fftda);
+  return new Set(ids.filter((_, i) => noms.indexOf(noms[i]) !== noms.lastIndexOf(noms[i])));
+}
 
 /**
  * Les morceaux d'un nom FFTDA, à poser dans un élément : le mot de côté final (« gauche » ou « droite »,
@@ -578,28 +587,33 @@ export function boutonNom(id) {
   return b;
 }
 
-/** Le nom d'un geste affiché comme question : fftda en grand (mot de côté coloré), français dessous. */
-export function blocNom(id) {
+/** Le nom d'un geste affiché comme question : fftda en grand (mot de côté coloré), français dessous, puis la position
+ *  courte si on la demande (G2 seulement : l'image la montre déjà, et on cherche le geste d'après). */
+export function blocNom(id, avecPosition = false) {
   const nom = nomDuMouvement(id);
   const fftda = creer('p', 'geste-fftda-grand');
   fftda.append(...nomColore(nom.fftda));
   const bloc = creer('div');
   bloc.append(fftda, creer('p', 'geste-fr', nom.fr));
+  if (avecPosition) bloc.append(creer('p', 'geste-position', positionDuMouvement(id).courte));
   return bloc;
 }
 
 /**
  * Une tuile de G3 : l'image fixe en petit à gauche, le nom FFTDA à côté (mot de côté coloré).
- * Le nom est écrit, donc c'est aussi son nom accessible (question 5, tranchée le 26/10).
+ * Le nom est écrit, donc c'est aussi son nom accessible (question 5, tranchée le 26/10). `avecPosition` : la position
+ * courte dessous, quand une autre tuile porte le même nom.
  */
-export function boutonOrdre(id) {
+export function boutonOrdre(id, avecPosition = false) {
   const nom = nomDuMouvement(id);
   const b = creer('button', 'reponse reponse-image reponse-ordre');
   b.type = 'button';
   b.dataset.geste = id;
-  b.setAttribute('aria-label', nom.fftda);
+  const position = avecPosition ? positionDuMouvement(id).courte : '';
+  b.setAttribute('aria-label', position ? `${nom.fftda}, ${position}` : nom.fftda);
   const texte = creer('span', 'geste-nom');
   texte.append(...nomColore(nom.fftda));
+  if (position) texte.append(' ', creer('span', 'geste-position', position));
   const vignette = imageDuGeste(id);
   b.append(vignette, texte);
   return b;

@@ -41,7 +41,9 @@
 // Kihapp 2 : ses rangements sont à elle (« kihapp2 »), pour ne rien toucher à ceux de l'app d'entraînement (« kihapp »).
 // 01/01/2027 : kihapp2-v2, les badges, et les noms complets d'Il Jang (Montong An Maki, Bandé et Baro Jileugui, leurs
 // voix ; cache des sons inchangé).
-const CACHE_NAME = 'kihapp2-v2';
+// 02/01/2027 : kihapp2-v3, les points des badges (un par bonne première réponse, trois par jour et par mouvement ; paliers
+// 30, 65, 100), la position Ap Seugui ou Ap Koubi Seugui, « Remets dans l'ordre » juste sur l'ordre des positions.
+const CACHE_NAME = 'kihapp2-v3';
 
 // ---- DEBUT bloc pur ----
 // Pas d'accès à self ici : sw_test.js extrait ce bloc du texte de ce fichier et

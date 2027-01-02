@@ -1,20 +1,20 @@
 // Kihapp 2, contenu/badges.js : les peintures des badges « La peinture ». Les mots qui les accompagnent, et le masque
-// qui fait avancer l'encre avec les jours. Module PUR. Les noms des mouvements ne sont pas ici : ils viennent de
+// qui fait avancer l'encre avec les points. Module PUR. Les noms des mouvements ne sont pas ici : ils viennent de
 // nomDuMouvement (ecrans/gestes.js), qui suit les renommages.
 //
 // Cinq images par mouvement, images/badges/t1-02-{nu,encre,bronze,argent,or}.webp :
-//   0 jour : « nu » (l'élève sans son trait), pâle ; 1 à 49 : « nu », et « encre » par-dessus, découverte par un masque ;
-//   à partir de 50, 100, 200 : la peinture du palier.
+//   0 point : « nu » (l'élève sans son trait), pâle ; avant le bronze : « nu », et « encre » par-dessus, découverte par un
+//   masque ; à partir de chaque palier (moteur/badges.js, PALIERS) : la peinture du palier.
 // La table MASQUE est celle de maquette/v2-badges/images-de-face/masque.json, calculée par l'atelier : changer de jeu
 // d'images, c'est recopier les fichiers et cette table.
 
-import { palierDe, palierSuivant } from '../moteur/badges.js';
+import { PALIERS, palierDe, palierSuivant, POINTS_PAR_JOUR } from '../moteur/badges.js';
 
-export const NOMS_DES_PALIERS = { 50: 'Bronze', 100: 'Argent', 200: 'Or' };
+export const NOMS_DES_PALIERS = Object.fromEntries(PALIERS.map((p, i) => [p, ['Bronze', 'Argent', 'Or'][i]]));
 
 // Par mouvement, un dégradé droit : son angle, et les pourcentages du début et de la fin du trait.
 export const MASQUE = {
-  jours: 50, fondu: 5, fantome: 0.2, pale: 0.5, papier: '#F5EFE6',
+  jours: PALIERS[0], fondu: 5, fantome: 0.2, pale: 0.5, papier: '#F5EFE6',
   traits: {
     't1-01': { angle: 162, debut: 27.9, fin: 60.2 },
     't1-02': { angle: 74, debut: 50.4, fin: 74.0 },
@@ -36,19 +36,19 @@ export const MASQUE = {
     't1-18': { angle: 282, debut: 55.3, fin: 78.0 },
   },
 };
-// Dès le premier jour, un petit bout de trait se voit.
+// Dès le premier point, un petit bout de trait se voit.
 const PART_DU_DEBUT = 0.08;
 
 const ESPACE = '\u00a0';
 
-/** Le nom de fichier de la peinture à montrer pour n jours : 'nu', 'encre', 'bronze', 'argent' ou 'or'. */
+/** Le nom de fichier de la peinture à montrer pour n points : 'nu', 'encre', 'bronze', 'argent' ou 'or'. */
 export function imageDe(n) {
   const palier = palierDe(n);
   if (palier) return NOMS_DES_PALIERS[palier].toLowerCase();
   return n > 0 ? 'encre' : 'nu';
 }
 
-/** Le masque de l'image « encre » après n jours : ce qui est découvert du trait, puis le reste en fantôme. */
+/** Le masque de l'image « encre » après n points : ce qui est découvert du trait, puis le reste en fantôme. */
 export function degrade(id, n) {
   const { angle, debut, fin } = MASQUE.traits[id];
   const part = PART_DU_DEBUT + (1 - PART_DU_DEBUT) * Math.min(n, MASQUE.jours) / MASQUE.jours;
@@ -58,24 +58,40 @@ export function degrade(id, n) {
 
 const pluriel = (n, mot) => `${n}${ESPACE}${mot}${n > 1 ? 's' : ''}`;
 
-/** « 63 jours ». */
-export const compteDeJours = (n) => pluriel(n, 'jour');
+/** « 63 points ». */
+export const compteDePoints = (n) => pluriel(n, 'point');
 
-/** Sous une peinture de la grille : le palier, ou « 12 sur 50 », qui passe à la ligne quand le texte est agrandi. */
-export const motDeTuile = (n) => NOMS_DES_PALIERS[palierDe(n)] ?? `${n} sur ${MASQUE.jours}`;
+/** Sous une peinture de la grille : le palier, ou « 12 sur 30 », qui passe à la ligne quand le texte est agrandi. */
+export const motDeTuile = (n) => NOMS_DES_PALIERS[palierDe(n)] ?? `${n} sur ${PALIERS[0]}`;
 
-/** « Argent à 100 : encore 37 bonnes journées. » */
+/** « Argent à 65 : encore 20 points. » */
 export function resteAvant(n) {
   const suivant = palierSuivant(n);
   if (suivant === null) return "Tu as l'or. Le compte continue.";
-  const reste = suivant - n;
-  const s = reste > 1 ? 's' : '';
-  return `${NOMS_DES_PALIERS[suivant]} à ${suivant}${ESPACE}: encore ${reste}${ESPACE}bonne${s} journée${s}.`;
+  return `${NOMS_DES_PALIERS[suivant]} à ${suivant}${ESPACE}: encore ${compteDePoints(suivant - n)}.`;
+}
+
+/** La carte « Aujourd'hui » du détail. `compte` et `neComptePas` : le mot que lit un lecteur d'écran, puis la ligne. */
+export const CARTE_DU_JOUR = {
+  titre: "Aujourd'hui",
+  regle: `Juste du premier coup${ESPACE}: 1${ESPACE}point.`,
+  compte: ['Compte :', `«${ESPACE}Et après${ESPACE}?${ESPACE}», leçons d'Il Jang`],
+  neComptePas: ['Aucun point :', 'Ni leçons de mots, ni séance, ni dictée'],
+  plein: ["C'est plein pour aujourd'hui.", `Demain, ${POINTS_PAR_JOUR} nouveaux points.`],
+};
+
+/** À la fin de « Et après ? » ou d'une leçon : { pastille, dessous }, ou null quand il n'y a rien à dire. */
+export function texteDesPoints({ gagnes, pleins }) {
+  if (!gagnes && !pleins) return null;
+  const pastille = gagnes ? `+${ESPACE}${compteDePoints(gagnes)} pour tes badges` : 'Aucun point pour tes badges';
+  const plein = `Déjà ${POINTS_PAR_JOUR} sur ${POINTS_PAR_JOUR}`;
+  if (!pleins) return { pastille, dessous: '' };
+  return { pastille, dessous: gagnes ? `${plein} pour ${pluriel(pleins, 'mouvement')}.` : `${plein} aujourd'hui.` };
 }
 
 /** « 4 gagnés sur 18 » : les mouvements qui ont au moins le bronze. */
-export function texteDesGagnes(jours, total) {
-  const gagnes = jours.filter((n) => palierDe(n)).length;
+export function texteDesGagnes(points, total) {
+  const gagnes = points.filter((n) => palierDe(n)).length;
   return `${pluriel(gagnes, 'gagné')} sur ${total}`;
 }
 
@@ -83,8 +99,8 @@ export function texteDesGagnes(jours, total) {
 const PLURIELS = { Bronze: 'bronzes', Argent: 'en argent', Or: 'en or' };
 
 /** « 1 or, 2 bronzes » : chaque mouvement à son plus haut palier ; "" tant qu'il n'y en a aucun. */
-export const paliersComptes = (jours) => Object.entries(NOMS_DES_PALIERS).reverse()
-  .map(([palier, nom]) => [jours.filter((n) => palierDe(n) === Number(palier)).length, nom])
+export const paliersComptes = (points) => Object.entries(NOMS_DES_PALIERS).reverse()
+  .map(([palier, nom]) => [points.filter((n) => palierDe(n) === Number(palier)).length, nom])
   .filter(([combien]) => combien > 0)
   .map(([combien, nom]) => `${combien}${ESPACE}${combien > 1 ? PLURIELS[nom] : nom.toLowerCase()}`)
   .join(', ');

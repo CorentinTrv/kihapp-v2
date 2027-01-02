@@ -8,7 +8,7 @@
 //
 // Le guide s'ouvre par le bouton « Guide » de l'étape ou de la bannière ; la croix ou Échap ferment, rien n'est écrit.
 
-import { ELEMENTS, nomDuGeste } from '../contenu/elements.js';
+import { ELEMENTS, nomDuGeste, positionDuGeste } from '../contenu/elements.js';
 import { GUIDES } from '../contenu/guides.js';
 import { UNITES } from '../contenu/parcours.js';
 import { estOuverte } from './etapes.js';
@@ -49,7 +49,7 @@ function liste(classe, textes) {
 
 /**
  * Une phrase clé : un mot (la graphie FFTDA, son hangeul, son français) ou un mouvement (« 14 · » puis son
- * nom FFTDA, son français dessous, sans hangeul). Le mot de côté d'un mouvement garde sa couleur, comme en leçon.
+ * nom FFTDA, son français et sa position dessous, sans hangeul). Le mot de côté d'un mouvement garde sa couleur, comme en leçon.
  */
 function phrase(element) {
   const fftda = creer('span', 'guide-fftda');
@@ -59,7 +59,7 @@ function phrase(element) {
     const geste = nomDuGeste(element);
     fftda.append(`${element.numero} · `, ...nomColore(geste.fftda));
     nom.append(fftda);
-    fr = geste.fr;
+    fr = `${geste.fr}. ${positionDuGeste(element).longue}.`;
   } else {
     fftda.textContent = element.fftda;
     const ko = creer('span', 'guide-ko', element.hangeul);

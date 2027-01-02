@@ -34,7 +34,7 @@
 import { VOCABULAIRE } from '../contenu/vocabulaire.js';
 import { arreterLeMot, boutonEcouter, SONS_DISPONIBLES } from './ecouter.js';
 import { tropTotPourSuivant } from './examen_blanc.js';
-import { blocNom, boutonImage, boutonNom, boutonOrdre, cadreEnBoucle, imageDuGeste, nomDuMouvement, preparerLEleve } from './gestes.js';
+import { blocNom, boutonImage, boutonNom, boutonOrdre, cadreEnBoucle, imageDuGeste, nomDuMouvement, nomsEnDouble, positionDuMouvement, preparerLEleve } from './gestes.js';
 import { corrigerEnImages, decouvrir, estEnImages, habiller, montrerLesNotes, prechargerLesImages, tuileEnImage } from './lecon_geste.js';
 import { svgTi } from './ti.js';
 import { creer, estNouveauDansLaLecon, leconCourante, marquerSiLongue, quitterLecon, repondreALaLecon, terminerLecon } from './session.js';
@@ -132,16 +132,21 @@ function corrigerOrdre(exercice) {
 }
 
 // La réponse en entier, sous le titre du bandeau. Mots : « Kyongnye : Saluez » si juste, « Bonne réponse : Saluez »
-// sinon. Gestes : « Ale Maki, gauche : Blocage bas, bras gauche » si juste, « Bonne réponse : Ale Maki, gauche
-// (Blocage bas, bras gauche) » sinon ; G3 : le bon ordre, « 1 Ale Maki, gauche, 2 ... », précédé de « Bon ordre : » si faux.
-function detailDe(exercice) {
+// sinon. Gestes : « Ale Maki, gauche : Blocage bas, bras gauche. Ap Seugui, position de marche. » si juste, « Bonne
+// réponse : Ale Maki, gauche (Blocage bas, bras gauche). Ap Seugui, position de marche. » sinon ; G3 : le bon ordre,
+// « 1 Ale Maki, gauche, 2 ... », précédé de « Bon ordre : » si faux, la position entre parenthèses sur les noms en double.
+export function detailDe(exercice) {
   if (exercice.type === 'G3') {
-    const ordre = exercice.bonne.map((i, rang) => `${rang + 1} ${nomDuMouvement(exercice.choix[i]).fftda}`).join(', ');
+    const doubles = nomsEnDouble(exercice.choix);
+    const nom = (id) => (doubles.has(id) ? `${nomDuMouvement(id).fftda} (${positionDuMouvement(id).courte})` : nomDuMouvement(id).fftda);
+    const ordre = exercice.bonne.map((i, rang) => `${rang + 1} ${nom(exercice.choix[i])}`).join(', ');
     return exercice.juste ? ordre : `Bon ordre : ${ordre}`;
   }
   if (estGeste(exercice)) {
-    const { fftda, fr } = nomDuMouvement(exercice.choix[exercice.bonne]);
-    return exercice.juste ? `${fftda} : ${fr}` : `Bonne réponse : ${fftda} (${fr})`;
+    const id = exercice.choix[exercice.bonne];
+    const { fftda, fr } = nomDuMouvement(id);
+    const { longue } = positionDuMouvement(id);
+    return exercice.juste ? `${fftda} : ${fr}. ${longue}.` : `Bonne réponse : ${fftda} (${fr}). ${longue}.`;
   }
   const bonne = exercice.choix[exercice.bonne];
   return exercice.juste ? `${exercice.question} : ${bonne}` : `Bonne réponse : ${bonne}`;
@@ -262,7 +267,7 @@ function afficherGeste(racine, exercice) {
     image.classList.add('geste-cadre');
     image.setAttribute('role', 'img');
     image.setAttribute('aria-label', 'Le geste');
-    zone.replaceChildren(image, blocNom(exercice.question));
+    zone.replaceChildren(image, blocNom(exercice.question, true));
     choix.replaceChildren(...images(exercice.choix));
   } else {
     afficherOrdre(racine, exercice);
@@ -271,8 +276,9 @@ function afficherGeste(racine, exercice) {
 
 function afficherOrdre(racine, exercice) {
   rangees = exercice.repondu ? [...exercice.choisi] : [];
+  const doubles = nomsEnDouble(exercice.choix);
   imagesOrdre = exercice.choix.map((id, i) => {
-    const b = boutonOrdre(id);
+    const b = boutonOrdre(id, doubles.has(id));
     b.addEventListener('click', (evenement) => deplacerImage(racine, i, evenement));
     return b;
   });

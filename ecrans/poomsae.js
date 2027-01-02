@@ -35,7 +35,7 @@ import { flechesDuPersonnage } from '../personnage/fleches.js';
 import { chronologieDesPaumes } from '../personnage/paumes.js';
 import { vueDuMouvement } from '../personnage/regle.js';
 import { renderMap } from '../animation/carte.js';
-import { nomCoreenDe } from '../contenu/elements.js';
+import { nomCoreenDe, positionDuGeste } from '../contenu/elements.js';
 import { TAEGEUK_IL_JANG } from '../contenu/taegeuk_il_jang.js';
 import { VOCABULAIRE } from '../contenu/vocabulaire.js';
 import { choisirFigure, suitAuDepart } from '../moteur/figure.js';
@@ -371,7 +371,7 @@ function creerEcran(racine) {
   const pas = (nom, num, donnee, classe = 'pas') => `<button type="button" class="${classe}" ${donnee} aria-current="false" aria-label="${nom}"><span class="num">${num}</span></button>`;
   bande.innerHTML = [
     pas('0, Départ', 0, 'data-bout="depart"'),
-    ...mouvements.map((m, i) => pas(`${m.numeroKukkiwon}, ${nomCoreenDe(m).fftda}`, m.numeroKukkiwon, `data-i="${i}"`, 'pas mvbtn')),
+    ...mouvements.map((m, i) => pas(`${m.numeroKukkiwon}, ${nomCoreenDe(m).fftda}, ${positionDuGeste(m).courte}`, m.numeroKukkiwon, `data-i="${i}"`, 'pas mvbtn')),
     pas('Fin, Baro', 'Fin', 'data-bout="fin"'),
   ].join('');
 
